@@ -259,7 +259,7 @@
       transform: scale(0.97);
     }
 
-    /* Contenedor de sesión (Escritorio + Taskbar) afectado por Brillo / Contraste / Tema Oscuro */
+    /* Contenedor de sesión (Escritorio + Taskbar) */
     #os-session-shell {
       position: relative;
       width: 100%;
@@ -511,6 +511,458 @@
 
     .app-window.dragging .window-iframe {
       pointer-events: none;
+    }
+
+    /* ==================== PANEL DE WIDGETS DE WINDOWS 11 ==================== */
+    #widgets-board {
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 12px;
+      width: min(680px, calc(100% - 24px));
+      background: rgba(240, 244, 249, 0.86);
+      backdrop-filter: blur(28px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 14px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28);
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: #0f172a;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(-28px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, visibility 0.18s ease;
+      z-index: 935;
+      overflow: hidden;
+    }
+
+    body.dark-theme #widgets-board {
+      background: rgba(28, 30, 34, 0.88);
+      border-color: rgba(255, 255, 255, 0.13);
+      color: #f4f4f5;
+    }
+
+    #widgets-board.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .wb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .wb-greeting-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .wb-time-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    .wb-date-sub {
+      font-size: 11.5px;
+      color: #475569;
+    }
+
+    body.dark-theme .wb-date-sub {
+      color: #a1a1aa;
+    }
+
+    .wb-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wb-pill-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+      color: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    body.dark-theme .wb-pill-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .wb-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    body.dark-theme .wb-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .wb-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(15, 23, 42, 0.15);
+    }
+
+    .wb-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      flex-shrink: 0;
+    }
+
+    body.dark-theme .wb-search-bar {
+      background: rgba(42, 44, 50, 0.92);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .wb-search-bar img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    .wb-search-bar input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: inherit;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+
+    .wb-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .wb-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wb-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    body.dark-theme .wb-card {
+      background: rgba(40, 42, 48, 0.82);
+      border-color: rgba(255, 255, 255, 0.09);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+    }
+
+    .wb-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+    }
+
+    .wb-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    body.dark-theme .wb-card-top {
+      color: #a1a1aa;
+    }
+
+    .wb-card-action {
+      border: none;
+      background: transparent;
+      color: #0067c0;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    body.dark-theme .wb-card-action {
+      color: #60a5fa;
+    }
+
+    /* Tarjeta El Tiempo */
+    .wb-weather-card {
+      background: linear-gradient(135deg, rgba(224, 242, 254, 0.92), rgba(255, 255, 255, 0.88));
+    }
+
+    body.dark-theme .wb-weather-card {
+      background: linear-gradient(135deg, rgba(30, 58, 95, 0.72), rgba(38, 41, 48, 0.9));
+    }
+
+    .wb-weather-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wb-weather-temp-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wb-weather-temp-wrap img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .wb-weather-big-temp {
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .wb-weather-cond {
+      font-size: 12px;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .wb-weather-forecast {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      text-align: center;
+      font-size: 11px;
+    }
+
+    body.dark-theme .wb-weather-forecast {
+      border-top-color: rgba(255, 255, 255, 0.09);
+    }
+
+    .wb-forecast-day {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 2px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    body.dark-theme .wb-forecast-day {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Tarjeta Mercados / Watchlist */
+    .wb-stock-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .wb-stock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.03);
+    }
+
+    body.dark-theme .wb-stock-row {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .wb-stock-sym {
+      font-weight: 700;
+    }
+
+    .wb-stock-name {
+      font-size: 10.5px;
+      color: #64748b;
+    }
+
+    .wb-badge-up {
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(22, 163, 74, 0.16);
+      color: #15803d;
+    }
+
+    body.dark-theme .wb-badge-up {
+      color: #4ade80;
+    }
+
+    .wb-badge-down {
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(220, 38, 38, 0.15);
+      color: #b91c1c;
+    }
+
+    body.dark-theme .wb-badge-down {
+      color: #f87171;
+    }
+
+    /* Tarjeta Calendario */
+    .wb-cal-hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wb-cal-day-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: #0067c0;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wb-cal-day-box span:first-child {
+      font-size: 10px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .wb-cal-day-box span:last-child {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .wb-cal-events {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+    }
+
+    /* Tarjeta Notas Rápidas */
+    .wb-quick-note {
+      width: 100%;
+      min-height: 76px;
+      resize: none;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: rgba(254, 249, 195, 0.78);
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+
+    body.dark-theme .wb-quick-note {
+      background: rgba(66, 56, 24, 0.55);
+      border-color: rgba(250, 204, 21, 0.25);
+      color: #fef08a;
+    }
+
+    /* Tarjeta Noticias */
+    .wb-news-card {
+      grid-column: 1 / -1;
+    }
+
+    .wb-news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .wb-news-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wb-news-item {
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    body.dark-theme .wb-news-item {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .wb-news-item:hover {
+      background: rgba(0, 103, 192, 0.1);
+    }
+
+    .wb-news-source {
+      font-size: 10px;
+      font-weight: 700;
+      color: #0067c0;
+      text-transform: uppercase;
+    }
+
+    body.dark-theme .wb-news-source {
+      color: #60a5fa;
+    }
+
+    .wb-news-headline {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
     }
 
     /* App nativa: Ajustes */
@@ -1883,12 +2335,14 @@
       transition: background 0.15s ease;
     }
 
-    #weather-widget:hover {
-      background: rgba(255, 255, 255, 0.55);
+    #weather-widget:hover,
+    #weather-widget.active {
+      background: rgba(255, 255, 255, 0.68);
     }
 
-    body.dark-theme #weather-widget:hover {
-      background: rgba(255, 255, 255, 0.09);
+    body.dark-theme #weather-widget:hover,
+    body.dark-theme #weather-widget.active {
+      background: rgba(255, 255, 255, 0.12);
     }
 
     #weather-icon {
@@ -2138,6 +2592,137 @@
       <!-- Contenedor donde se montan las ventanas con sus iframes o apps nativas -->
       <div id="windows-layer"></div>
 
+      <!-- Tablero de Widgets de Windows 11 (al tocar el clima de la barra de tareas) -->
+      <aside id="widgets-board" aria-hidden="true">
+        <div class="wb-header">
+          <div class="wb-greeting-group">
+            <span id="wb-clock-title" class="wb-time-title">--:--</span>
+            <span id="wb-date-sub" class="wb-date-sub">Cargando fecha...</span>
+          </div>
+          <div class="wb-header-actions">
+            <button id="wb-open-weather-app" class="wb-pill-btn" type="button">Abrir El Tiempo</button>
+            <img class="wb-avatar" src="public/img/apps/settings/defAccount.png" alt="Usuario">
+          </div>
+        </div>
+
+        <form id="wb-search-form" class="wb-search-bar">
+          <img src="public/img/taskbar/search.png" alt="Buscar">
+          <input id="wb-web-search" type="text" placeholder="Buscar en la web o abrir una app...">
+        </form>
+
+        <div class="wb-scroll-area">
+          <div class="wb-grid">
+            <!-- Tarjeta 1: El Tiempo -->
+            <div class="wb-card wb-weather-card">
+              <div class="wb-card-top">
+                <span>El Tiempo · Local</span>
+                <button class="wb-card-action" type="button" data-open-app="weather">Ver más</button>
+              </div>
+              <div class="wb-weather-main">
+                <div class="wb-weather-temp-wrap">
+                  <img id="wb-weather-icon" src="public/img/taskbar/taskbar-left/sunny.png" alt="Clima">
+                  <span id="wb-weather-temp" class="wb-weather-big-temp">--°C</span>
+                </div>
+                <div class="wb-weather-cond">
+                  <div id="wb-weather-desc">Soleado</div>
+                  <div style="font-size:10.5px;opacity:0.75;">Humedad 54% · Viento 14 km/h</div>
+                </div>
+              </div>
+              <div class="wb-weather-forecast">
+                <div class="wb-forecast-day"><span>Hoy</span><strong>26°</strong><span style="opacity:0.7;">16°</span></div>
+                <div class="wb-forecast-day"><span>Lun</span><strong>28°</strong><span style="opacity:0.7;">17°</span></div>
+                <div class="wb-forecast-day"><span>Mar</span><strong>24°</strong><span style="opacity:0.7;">15°</span></div>
+                <div class="wb-forecast-day"><span>Mié</span><strong>27°</strong><span style="opacity:0.7;">16°</span></div>
+              </div>
+            </div>
+
+            <!-- Tarjeta 2: Lista de seguimiento (Mercados) -->
+            <div class="wb-card">
+              <div class="wb-card-top">
+                <span>Lista de seguimiento · Mercados</span>
+                <button class="wb-card-action" type="button" data-open-app="edge">Finanzas</button>
+              </div>
+              <div class="wb-stock-list">
+                <div class="wb-stock-row">
+                  <div>
+                    <div class="wb-stock-sym">MSFT</div>
+                    <div class="wb-stock-name">Microsoft Corp.</div>
+                  </div>
+                  <span class="wb-badge-up">+1.42%</span>
+                </div>
+                <div class="wb-stock-row">
+                  <div>
+                    <div class="wb-stock-sym">NVDA</div>
+                    <div class="wb-stock-name">NVIDIA Corp.</div>
+                  </div>
+                  <span class="wb-badge-up">+2.85%</span>
+                </div>
+                <div class="wb-stock-row">
+                  <div>
+                    <div class="wb-stock-sym">NASDAQ</div>
+                    <div class="wb-stock-name">Índice Compuesto</div>
+                  </div>
+                  <span class="wb-badge-down">-0.34%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta 3: Calendario -->
+            <div class="wb-card">
+              <div class="wb-card-top">
+                <span>Calendario</span>
+                <button class="wb-card-action" type="button" data-open-app="outlook">Outlook</button>
+              </div>
+              <div class="wb-cal-hero">
+                <div class="wb-cal-day-box">
+                  <span id="wb-cal-weekday">DOM</span>
+                  <span id="wb-cal-daynum">29</span>
+                </div>
+                <div class="wb-cal-events">
+                  <strong>Sin eventos pendientes</strong>
+                  <span style="opacity:0.75;">Tu agenda de hoy está despejada.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta 4: Sugerencias / Notas rápidas -->
+            <div class="wb-card">
+              <div class="wb-card-top">
+                <span>Notas rápidas</span>
+                <button class="wb-card-action" type="button" data-open-app="notes">Abrir Notas</button>
+              </div>
+              <textarea id="wb-quick-note-input" class="wb-quick-note" placeholder="Escribe una nota rápida aquí..."></textarea>
+            </div>
+
+            <!-- Tarjeta 5: Noticias principales -->
+            <div class="wb-card wb-news-card">
+              <div class="wb-card-top">
+                <span>Noticias principales · MSN</span>
+                <button class="wb-card-action" type="button" data-open-app="edge">Abrir Edge</button>
+              </div>
+              <div class="wb-news-grid">
+                <div class="wb-news-item" data-open-app="edge">
+                  <span class="wb-news-source">Tecnología</span>
+                  <span class="wb-news-headline">Nuevas mejoras de rendimiento y diseño llegan a la experiencia de escritorio web</span>
+                </div>
+                <div class="wb-news-item" data-open-app="edge">
+                  <span class="wb-news-source">Ciencia y Espacio</span>
+                  <span class="wb-news-headline">Observatorios registran actividad solar inusual durante el cierre de noviembre</span>
+                </div>
+                <div class="wb-news-item" data-open-app="edge">
+                  <span class="wb-news-source">Deportes</span>
+                  <span class="wb-news-headline">Resumen completo de la jornada deportiva del fin de semana y tabla de posiciones</span>
+                </div>
+                <div class="wb-news-item" data-open-app="edge">
+                  <span class="wb-news-source">Robótica e IA</span>
+                  <span class="wb-news-headline">Avances en robots humanoides y asistentes autónomos marcan la agenda del año</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
       <!-- Menú de Inicio -->
       <aside id="start-menu" aria-hidden="true">
         <div id="start-search-trigger" class="start-search-box">Buscar aplicaciones, archivos y configuración</div>
@@ -2311,9 +2896,9 @@
     </div>
 
     <footer id="taskbar">
-      <!-- Taskbar Left (Weather Widget) -->
+      <!-- Taskbar Left (Weather Widget -> Abre el panel de Widgets de Windows 11) -->
       <div class="taskbar-left-wrap">
-        <div id="weather-widget" data-open-app="weather" title="El Tiempo">
+        <div id="weather-widget" title="Widgets" role="button" tabindex="0">
           <img id="weather-icon" src="public/img/taskbar/taskbar-left/sunny.png" alt="Weather">
           <div class="weather-text">
             <span id="weather-temp">--°C</span>
@@ -2390,7 +2975,7 @@
     })();
   </script>
 
-  <!-- Gestor de Ventanas, Quick Settings (Theme / Night Light / Brillo), App Nativa de Ajustes e Iframes -->
+  <!-- Gestor de Ventanas, Widgets Board, Quick Settings, App Nativa de Ajustes e Iframes -->
   <script>
     const WALLPAPERS = [
       { id: "default", name: "Clásico (Windows 11)", src: "public/img/wallpaper/default/img0.jpg" },
@@ -2439,6 +3024,7 @@
 
     const WALLPAPER_STORAGE_KEY = "win11_html_wallpaper_v1";
     const TRASH_STORAGE_KEY = "win11_html_trash_v1";
+    const WIDGET_NOTE_KEY = "win11_html_widget_note_v1";
 
     const settingsState = {
       brightness: 100,
@@ -2483,6 +3069,9 @@
       const lockUserName = document.getElementById("lock-user-name");
       const datetimeWidget = document.getElementById("datetime-widget");
       const calendarFlyout = document.getElementById("calendar-flyout");
+
+      const weatherWidget = document.getElementById("weather-widget");
+      const widgetsBoard = document.getElementById("widgets-board");
 
       const trayClusterBtn = document.getElementById("tray-cluster-btn");
       const quickSettingsFlyout = document.getElementById("quick-settings-flyout");
@@ -2701,6 +3290,120 @@
           btn.addEventListener("pointercancel", finishPointer);
 
           desktopIconsEl.appendChild(btn);
+        });
+      }
+
+      /* ==================== WIDGETS BOARD SYNC & EVENTS ==================== */
+      function syncWidgetsBoardData() {
+        const now = new Date();
+        const wbClock = document.getElementById("wb-clock-title");
+        const wbDate = document.getElementById("wb-date-sub");
+        const wbWeekday = document.getElementById("wb-cal-weekday");
+        const wbDayNum = document.getElementById("wb-cal-daynum");
+
+        if (wbClock) {
+          wbClock.textContent = now.toLocaleTimeString(settingsState.locale, {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: !settingsState.time24h
+          });
+        }
+
+        if (wbDate) {
+          const raw = now.toLocaleDateString("es-ES", {
+            weekday: "long",
+            day: "numeric",
+            month: "long"
+          });
+          wbDate.textContent = raw.charAt(0).toUpperCase() + raw.slice(1);
+        }
+
+        if (wbWeekday) {
+          wbWeekday.textContent = now
+            .toLocaleDateString("es-ES", { weekday: "short" })
+            .replace(".", "")
+            .toUpperCase();
+        }
+        if (wbDayNum) {
+          wbDayNum.textContent = String(now.getDate());
+        }
+
+        const tbTemp = document.getElementById("weather-temp")?.textContent;
+        const tbDesc = document.getElementById("weather-desc")?.textContent;
+        const tbIcon = document.getElementById("weather-icon")?.getAttribute("src");
+
+        const wbTemp = document.getElementById("wb-weather-temp");
+        const wbDesc = document.getElementById("wb-weather-desc");
+        const wbIcon = document.getElementById("wb-weather-icon");
+
+        if (wbTemp && tbTemp && tbTemp !== "--°C") wbTemp.textContent = tbTemp;
+        if (wbDesc && tbDesc && tbDesc !== "Loading...") wbDesc.textContent = tbDesc;
+        if (wbIcon && tbIcon) wbIcon.setAttribute("src", tbIcon);
+      }
+
+      const wbNoteInput = document.getElementById("wb-quick-note-input");
+      if (wbNoteInput) {
+        try {
+          wbNoteInput.value = localStorage.getItem(WIDGET_NOTE_KEY) || "";
+        } catch {}
+        wbNoteInput.addEventListener("input", () => {
+          try {
+            localStorage.setItem(WIDGET_NOTE_KEY, wbNoteInput.value);
+          } catch {}
+        });
+      }
+
+      document.getElementById("wb-open-weather-app")?.addEventListener("click", () => {
+        openAppWindow("weather");
+      });
+
+      document.getElementById("wb-search-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = document.getElementById("wb-web-search")?.value.trim();
+        if (!q) {
+          openAppWindow("edge");
+          return;
+        }
+        const matchedApp = APPS_REGISTRY.find((a) => a.name.toLowerCase().includes(q.toLowerCase()));
+        if (matchedApp) {
+          openAppWindow(matchedApp.id);
+        } else {
+          openAppWindow("edge");
+        }
+      });
+
+      if (weatherWidget && widgetsBoard) {
+        const toggleWidgetsBoard = (e) => {
+          e.stopPropagation();
+          const willOpen = !widgetsBoard.classList.contains("open");
+          closeSystemPanels();
+          if (willOpen) {
+            syncWidgetsBoardData();
+            widgetsBoard.classList.add("open");
+            widgetsBoard.setAttribute("aria-hidden", "false");
+            weatherWidget.classList.add("active");
+          }
+        };
+
+        weatherWidget.addEventListener("click", toggleWidgetsBoard);
+        weatherWidget.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") toggleWidgetsBoard(e);
+        });
+
+        widgetsBoard.addEventListener("click", (e) => {
+          e.stopPropagation();
+        });
+
+        document.addEventListener("click", (e) => {
+          if (
+            widgetsBoard.classList.contains("open") &&
+            !widgetsBoard.contains(e.target) &&
+            !weatherWidget.contains(e.target)
+          ) {
+            widgetsBoard.classList.remove("open");
+            widgetsBoard.setAttribute("aria-hidden", "true");
+            weatherWidget.classList.remove("active");
+          }
         });
       }
 
@@ -3341,6 +4044,12 @@
         if (typeof window.win11PowerActions?.hideMenu === "function") {
           window.win11PowerActions.hideMenu();
         }
+
+        if (widgetsBoard) {
+          widgetsBoard.classList.remove("open");
+          widgetsBoard.setAttribute("aria-hidden", "true");
+        }
+        if (weatherWidget) weatherWidget.classList.remove("active");
 
         if (startMenu) {
           startMenu.classList.remove("open");
