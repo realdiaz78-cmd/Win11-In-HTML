@@ -46,7 +46,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 48px 24px 56px;
+      padding: clamp(44px, 11vh, 96px) 24px clamp(52px, 10vh, 88px);
       opacity: 1;
       visibility: visible;
       transition: opacity 0.35s ease, visibility 0.35s ease;
@@ -58,24 +58,19 @@
       pointer-events: none;
     }
 
-    .startup-spacer {
-      height: 24px;
-      flex-shrink: 0;
-    }
-
     #startup-logo {
-      width: clamp(92px, 18vw, 136px);
+      width: clamp(104px, 18vw, 148px);
       height: auto;
-      max-height: 160px;
+      max-height: 170px;
       object-fit: contain;
-      margin: auto;
-      transform: translateY(-28px);
+      margin-top: clamp(16px, 6vh, 64px);
+      margin-bottom: auto;
       display: block;
     }
 
     #startup-loader {
-      width: 44px;
-      height: 44px;
+      width: 76px;
+      height: 76px;
       object-fit: contain;
       flex-shrink: 0;
       display: block;
@@ -2557,7 +2552,6 @@
 
   <!-- Pantalla de arranque (2000 ms) -->
   <section id="startup-screen" aria-label="Iniciando sistema">
-    <div class="startup-spacer" aria-hidden="true"></div>
     <img id="startup-logo" src="public/img/startup/asset/bootLogo.png" alt="Logo de inicio">
     <img id="startup-loader" src="public/img/startup/asset/loader.gif" alt="Cargando...">
   </section>
