@@ -2119,6 +2119,64 @@
       color: #64748b;
     }
 
+    /* ==================== MINI-MENÚ DE BANDEJA OCULTA (FLECHITA) ==================== */
+    #tray-overflow-menu {
+      position: absolute;
+      right: 118px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(44, 44, 48, 0.94);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.15s ease, transform 0.17s ease, visibility 0.15s ease;
+      z-index: 952;
+    }
+
+    #tray-overflow-menu.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .tray-overflow-item {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .tray-overflow-item:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .tray-overflow-item:active {
+      transform: scale(0.94);
+    }
+
+    .tray-overflow-item img {
+      width: 19px;
+      height: 19px;
+      object-fit: contain;
+      display: block;
+    }
+
     /* ==================== QUICK SETTINGS FLYOUT ==================== */
     #quick-settings-flyout {
       position: absolute;
@@ -2434,9 +2492,51 @@
     #taskbar-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       padding: 0 4px;
       height: 100%;
+    }
+
+    /* Botón de flechita para iconos ocultos de bandeja */
+    #tray-chevron-btn {
+      width: 22px;
+      height: 34px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #1e293b;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+      flex-shrink: 0;
+    }
+
+    body.dark-theme #tray-chevron-btn {
+      color: #e4e4e7;
+    }
+
+    #tray-chevron-btn:hover,
+    #tray-chevron-btn.active {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark-theme #tray-chevron-btn:hover,
+    body.dark-theme #tray-chevron-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    #tray-chevron-icon {
+      width: 12px;
+      height: 12px;
+      transition: transform 0.16s ease;
+    }
+
+    #tray-chevron-btn.active #tray-chevron-icon {
+      transform: rotate(180deg);
     }
 
     /* Cluster único de WiFi + Volumen + Batería */
@@ -2796,6 +2896,19 @@
         </div>
       </section>
 
+      <!-- Mini-menú de bandeja oculta (Edge, Notepad y Ajustes) -->
+      <aside id="tray-overflow-menu" aria-label="Iconos ocultos de la bandeja" aria-hidden="true">
+        <button class="tray-overflow-item" type="button" data-open-app="edge" title="Microsoft Edge" aria-label="Microsoft Edge">
+          <img src="public/img/apps/icons/edge.png" alt="Edge" onerror="this.src='public/img/taskbar/edge.png'">
+        </button>
+        <button class="tray-overflow-item" type="button" data-open-app="notepad" title="Notepad" aria-label="Notepad">
+          <img src="public/img/apps/icons/notepad.png" alt="Notepad" onerror="this.src='public/img/taskbar/home.png'">
+        </button>
+        <button class="tray-overflow-item" type="button" data-open-app="settings" title="Ajustes" aria-label="Ajustes">
+          <img src="public/img/apps/icons/settings.png" alt="Ajustes" onerror="this.src='public/img/apps/settings/Personalisation.png'">
+        </button>
+      </aside>
+
       <!-- Mini Calendario al tocar fecha y hora -->
       <aside id="calendar-flyout" aria-hidden="true">
         <div class="cal-flyout-header">
@@ -2932,8 +3045,14 @@
         </button>
       </div>
 
-      <!-- Taskbar Right (Cluster único WiFi + Volumen + Batería y Date/Time) -->
+      <!-- Taskbar Right (Flechita + Cluster WiFi/Volumen/Batería y Date/Time) -->
       <div id="taskbar-right">
+        <button id="tray-chevron-btn" type="button" title="Mostrar iconos ocultos" aria-label="Mostrar iconos ocultos">
+          <svg id="tray-chevron-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="2.5 7.75 6 4.25 9.5 7.75"></polyline>
+          </svg>
+        </button>
+
         <button id="tray-cluster-btn" type="button" title="Configuración rápida" aria-label="Configuración rápida">
           <img id="tray-wifi-icon" class="tray-cluster-icon" src="public/img/taskbar/taskbar-right/iconos-de-bandeja/wifi.png" alt="WiFi">
           <img id="tray-volume-icon" class="tray-cluster-icon" src="public/img/taskbar/taskbar-right/iconos-de-bandeja/volume.png" alt="Volumen">
@@ -2969,7 +3088,7 @@
     })();
   </script>
 
-  <!-- Gestor de Ventanas, Widgets Board, Quick Settings, App Nativa de Ajustes e Iframes -->
+  <!-- Gestor de Ventanas, Widgets Board, Tray Chevron Menu, Quick Settings, App Nativa de Ajustes e Iframes -->
   <script>
     const WALLPAPERS = [
       { id: "default", name: "Clásico (Windows 11)", src: "public/img/wallpaper/default/img0.jpg" },
@@ -3063,6 +3182,9 @@
       const lockUserName = document.getElementById("lock-user-name");
       const datetimeWidget = document.getElementById("datetime-widget");
       const calendarFlyout = document.getElementById("calendar-flyout");
+
+      const trayChevronBtn = document.getElementById("tray-chevron-btn");
+      const trayOverflowMenu = document.getElementById("tray-overflow-menu");
 
       const weatherWidget = document.getElementById("weather-widget");
       const widgetsBoard = document.getElementById("widgets-board");
@@ -4063,6 +4185,12 @@
         }
         if (taskViewBtn) taskViewBtn.classList.remove("active");
 
+        if (trayOverflowMenu) {
+          trayOverflowMenu.classList.remove("open");
+          trayOverflowMenu.setAttribute("aria-hidden", "true");
+        }
+        if (trayChevronBtn) trayChevronBtn.classList.remove("active");
+
         if (calendarFlyout) {
           calendarFlyout.classList.remove("open");
           calendarFlyout.setAttribute("aria-hidden", "true");
@@ -4077,6 +4205,36 @@
       }
 
       window.closeWin11SystemPanels = closeSystemPanels;
+
+      /* ==================== EVENTOS DE LA FLECHITA DE BANDEJA ==================== */
+      if (trayChevronBtn && trayOverflowMenu) {
+        trayChevronBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !trayOverflowMenu.classList.contains("open");
+          closeSystemPanels();
+          if (willOpen) {
+            trayOverflowMenu.classList.add("open");
+            trayOverflowMenu.setAttribute("aria-hidden", "false");
+            trayChevronBtn.classList.add("active");
+          }
+        });
+
+        trayOverflowMenu.addEventListener("click", (e) => {
+          e.stopPropagation();
+        });
+
+        document.addEventListener("click", (e) => {
+          if (
+            trayOverflowMenu.classList.contains("open") &&
+            !trayOverflowMenu.contains(e.target) &&
+            !trayChevronBtn.contains(e.target)
+          ) {
+            trayOverflowMenu.classList.remove("open");
+            trayOverflowMenu.setAttribute("aria-hidden", "true");
+            trayChevronBtn.classList.remove("active");
+          }
+        });
+      }
 
       /* ==================== EVENTOS DEL CLUSTER Y QUICK SETTINGS ==================== */
       if (trayClusterBtn && quickSettingsFlyout) {
