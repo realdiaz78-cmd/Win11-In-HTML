@@ -1,36 +1,69 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const OPENWEATHER_API_KEY = "YOUR_API_KEY_HERE";
   const ICON_BASE_PATH = "public/img/taskbar/taskbar-left/";
 
   const weatherIcon = document.getElementById("weather-icon");
   const weatherTemp = document.getElementById("weather-temp");
   const weatherDesc = document.getElementById("weather-desc");
 
-  function selectWeatherImage(weatherId, iconCode) {
-    const isNight = iconCode && iconCode.endsWith("n");
+  function mapWeatherCode(code, isDay) {
+    const isNight = isDay === 0;
 
-    // Códigos de tormenta en OpenWeather (200 - 232)
-    if (weatherId >= 200 && weatherId < 300) {
-      // 210-221 son tormentas eléctricas secas/aisladas -> lightning.png
-      if (weatherId >= 210 && weatherId <= 221) {
-        return `${ICON_BASE_PATH}lightning.png`;
-      }
-      // Tormentas con lluvia fuerte -> storm.png
-      return `${ICON_BASE_PATH}storm.png`;
+    // Despejado (0)
+    if (code === 0) {
+      return {
+        label: isNight ? "Clear" : "Sunny",
+        icon: isNight ? `${ICON_BASE_PATH}moon.png` : `${ICON_BASE_PATH}sunny.png`
+      };
     }
 
-    // Llovizna (300 - 321) y Lluvia (500 - 531)
-    if ((weatherId >= 300 && weatherId < 400) || (weatherId >= 500 && weatherId < 600)) {
-      return `${ICON_BASE_PATH}rain.png`;
+    // Principalmente despejado / algo nublado (1 - 2)
+    if (code === 1 || code === 2) {
+      return {
+        label: "Partly Cloudy",
+        icon: `${ICON_BASE_PATH}cloudy.png`
+      };
     }
 
-    // Despejado (800)
-    if (weatherId === 800) {
-      return isNight ? `${ICON_BASE_PATH}moon.png` : `${ICON_BASE_PATH}sunny.png`;
+    // Nublado y niebla (3, 45, 48)
+    if (code === 3 || code === 45 || code === 48) {
+      return {
+        label: code === 45 || code === 48 ? "Fog" : "Cloudy",
+        icon: `${ICON_BASE_PATH}cloudy.png`
+      };
     }
 
-    // Nublado, neblina, nieve o atmósfera (700 - 781 y 801 - 804)
-    return `${ICON_BASE_PATH}cloudy.png`;
+    // Llovizna (51 - 57) y Lluvia (61 - 67, 80 - 82)
+    if (
+      (code >= 51 && code <= 67) ||
+      (code >= 80 && code <= 82)
+    ) {
+      return {
+        label: code >= 51 && code <= 57 ? "Drizzle" : "Rain",
+        icon: `${ICON_BASE_PATH}rain.png`
+      };
+    }
+
+    // Nieve (71 - 77, 85 - 86) -> usa cloudy.png como fallback sin ícono de nieve
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
+      return {
+        label: "Snow",
+        icon: `${ICON_BASE_PATH}cloudy.png`
+      };
+    }
+
+    // Tormentas eléctricas (95, 96, 99)
+    if (code >= 95) {
+      const hasHail = code === 96 || code === 99;
+      return {
+        label: hasHail ? "Thunderstorm" : "Lightning",
+        icon: hasHail ? `${ICON_BASE_PATH}storm.png` : `${ICON_BASE_PATH}lightning.png`
+      };
+    }
+
+    return {
+      label: "Cloudy",
+      icon: `${ICON_BASE_PATH}cloudy.png`
+    };
   }
 
   async function detectLocation() {
@@ -56,29 +89,22 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function updateWeather() {
-    if (!OPENWEATHER_API_KEY || OPENWEATHER_API_KEY === "TU_API_KEY_DE_OPENWEATHER_AQUI") {
-      weatherTemp.textContent = "24°C";
-      weatherDesc.textContent = "Sunny";
-      weatherIcon.src = `${ICON_BASE_PATH}sunny.png`;
-      console.info("Win11 Weather: Agrega tu API Key de OpenWeather en weather.js para clima en vivo.");
-      return;
-    }
-
     try {
       const location = await detectLocation();
-      const url = `https://api.openweathermap.org/data/2.5/weather?lat=${location.lat}&lon=${location.lon}&units=metric&appid=${OPENWEATHER_API_KEY}`;
-      
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.lon}&current=temperature_2m,weather_code,is_day&timezone=auto`;
+
       const response = await fetch(url);
-      if (!response.ok) throw new Error("OpenWeather API error");
-      
-      const weatherData = await response.json();
-      const temp = Math.round(weatherData.main.temp);
-      const condition = weatherData.weather[0];
+      if (!response.ok) throw new Error("Open-Meteo API error");
+
+      const data = await response.json();
+      const current = data.current;
+      const temp = Math.round(current.temperature_2m);
+      const condition = mapWeatherCode(current.weather_code, current.is_day);
 
       weatherTemp.textContent = `${temp}°C`;
-      weatherDesc.textContent = condition.main;
-      weatherIcon.src = selectWeatherImage(condition.id, condition.icon);
-      weatherIcon.alt = condition.description;
+      weatherDesc.textContent = condition.label;
+      weatherIcon.src = condition.icon;
+      weatherIcon.alt = condition.label;
     } catch (error) {
       console.error("Error obteniendo el clima:", error);
       weatherTemp.textContent = "--°C";
