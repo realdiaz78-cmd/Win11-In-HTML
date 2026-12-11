@@ -71,6 +71,15 @@
                     <span>Este equipo > Inicio</span>
                 </div>
                 <div class="action-buttons">
+                    <button id="btn-new-file" class="icon-action-btn" title="Nuevo archivo">
+                        <img src="apps/explorador/new.png" alt="Nuevo archivo" onerror="this.outerHTML='📄'">
+                    </button>
+                    <button id="btn-rename" class="icon-action-btn" title="Renombrar">
+                        <img src="apps/explorador/rename.png" alt="Renombrar" onerror="this.outerHTML='✏️'">
+                    </button>
+                    <button id="btn-delete" class="icon-action-btn" title="Borrar">
+                        <img src="apps/explorador/delete.png" alt="Borrar" onerror="this.outerHTML='🗑️'">
+                    </button>
                     <button id="btn-new-folder" class="toolbar-btn">+ Nueva carpeta</button>
                 </div>
             </div>
@@ -86,8 +95,15 @@
     <div id="context-menu" class="context-menu hidden">
         <ul>
             <li id="ctx-open">Abrir</li>
-            <li id="ctx-rename">Renombrar</li>
-            <li id="ctx-delete">Eliminar</li>
+            <li id="ctx-new-file">
+                <img src="apps/explorador/new.png" class="ctx-icon" alt="" onerror="this.outerHTML='📄'">
+            </li>
+            <li id="ctx-rename">
+                <img src="apps/explorador/rename.png" class="ctx-icon" alt="" onerror="this.outerHTML='✏️'">
+            </li>
+            <li id="ctx-delete">
+                <img src="apps/explorador/delete.png" class="ctx-icon" alt="" onerror="this.outerHTML='🗑️'">
+            </li>
             <li id="ctx-new-folder">Nueva carpeta</li>
         </ul>
     </div>
