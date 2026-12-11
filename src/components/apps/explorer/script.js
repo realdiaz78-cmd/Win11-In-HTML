@@ -1,4 +1,4 @@
-const ICON_PATH = 'public/img/explorer/';
+const ICON_PATH = 'public/img/apps/explorer/';
 
 // Sistema de archivos virtual interactivo para Brow11
 let fileSystem = {
