@@ -48,6 +48,7 @@ const contextMenu = document.getElementById('context-menu');
 function renderFiles() {
     filesGrid.innerHTML = '';
     const items = fileSystem[currentPath] || [];
+    selectedItem = null;
 
     items.forEach(item => {
         const div = document.createElement('div');
@@ -135,11 +136,11 @@ document.getElementById('btn-up').addEventListener('click', () => {
 // Crear nueva carpeta
 function createNewFolder() {
     const folderName = prompt("Nombre de la nueva carpeta:", "Nueva carpeta");
-    if (folderName) {
+    if (folderName && folderName.trim()) {
         if (!fileSystem[currentPath]) fileSystem[currentPath] = [];
         fileSystem[currentPath].push({
             id: 'folder_' + Date.now(),
-            name: folderName,
+            name: folderName.trim(),
             type: 'folder',
             icon: 'folder.png'
         });
@@ -147,44 +148,38 @@ function createNewFolder() {
     }
 }
 
-document.getElementById('btn-new-folder').addEventListener('click', createNewFolder);
-document.getElementById('ctx-new-folder').addEventListener('click', () => {
-    hideContextMenu();
-    createNewFolder();
-});
-
-// Menú contextual
-function showContextMenu(x, y) {
-    contextMenu.style.left = `${x}px`;
-    contextMenu.style.top = `${y}px`;
-    contextMenu.classList.remove('hidden');
-}
-
-function hideContextMenu() {
-    contextMenu.classList.add('hidden');
-}
-
-document.addEventListener('click', hideContextMenu);
-
-document.getElementById('ctx-open').addEventListener('click', () => {
-    hideContextMenu();
-    if (selectedItem && (selectedItem.type === 'folder' || selectedItem.type === 'drive')) {
-        navigateTo(selectedItem.id);
-    }
-});
-
-document.getElementById('ctx-delete').addEventListener('click', () => {
-    hideContextMenu();
-    if (selectedItem) {
-        fileSystem[currentPath] = fileSystem[currentPath].filter(i => i.id !== selectedItem.id);
+// Crear nuevo archivo
+function createNewFile() {
+    const fileName = prompt("Nombre del nuevo archivo:", "Nuevo archivo.txt");
+    if (fileName && fileName.trim()) {
+        if (!fileSystem[currentPath]) fileSystem[currentPath] = [];
+        fileSystem[currentPath].push({
+            id: 'file_' + Date.now(),
+            name: fileName.trim(),
+            type: 'file',
+            icon: 'docs.png'
+        });
         renderFiles();
-        selectedItem = null;
     }
-});
+}
 
-document.getElementById('ctx-rename').addEventListener('click', () => {
-    hideContextMenu();
-    if (!selectedItem) return;
+// Borrar elemento seleccionado
+function deleteSelectedItem() {
+    if (!selectedItem) {
+        alert("Selecciona un archivo o carpeta primero.");
+        return;
+    }
+    fileSystem[currentPath] = (fileSystem[currentPath] || []).filter(i => i.id !== selectedItem.id);
+    selectedItem = null;
+    renderFiles();
+}
+
+// Renombrar elemento seleccionado
+function renameSelectedItem() {
+    if (!selectedItem) {
+        alert("Selecciona un archivo o carpeta primero.");
+        return;
+    }
     const itemEl = document.querySelector(`.file-item[data-id="${selectedItem.id}"]`);
     if (!itemEl) return;
 
@@ -211,8 +206,58 @@ document.getElementById('ctx-rename').addEventListener('click', () => {
         if (e.key === 'Enter') saveRename();
         if (e.key === 'Escape') renderFiles();
     });
+}
+
+document.getElementById('btn-new-folder').addEventListener('click', createNewFolder);
+document.getElementById('btn-new-file').addEventListener('click', createNewFile);
+document.getElementById('btn-rename').addEventListener('click', renameSelectedItem);
+document.getElementById('btn-delete').addEventListener('click', deleteSelectedItem);
+
+// Menú contextual
+function showContextMenu(x, y) {
+    contextMenu.style.left = `${x}px`;
+    contextMenu.style.top = `${y}px`;
+    contextMenu.classList.remove('hidden');
+}
+
+function hideContextMenu() {
+    contextMenu.classList.add('hidden');
+}
+
+document.addEventListener('click', (e) => {
+    hideContextMenu();
+    if (!e.target.closest('.file-item')) {
+        document.querySelectorAll('.file-item').forEach(el => el.classList.remove('selected'));
+        selectedItem = null;
+    }
+});
+
+document.getElementById('ctx-open').addEventListener('click', () => {
+    hideContextMenu();
+    if (selectedItem && (selectedItem.type === 'folder' || selectedItem.type === 'drive')) {
+        navigateTo(selectedItem.id);
+    }
+});
+
+document.getElementById('ctx-new-file').addEventListener('click', () => {
+    hideContextMenu();
+    createNewFile();
+});
+
+document.getElementById('ctx-delete').addEventListener('click', () => {
+    hideContextMenu();
+    deleteSelectedItem();
+});
+
+document.getElementById('ctx-rename').addEventListener('click', () => {
+    hideContextMenu();
+    renameSelectedItem();
+});
+
+document.getElementById('ctx-new-folder').addEventListener('click', () => {
+    hideContextMenu();
+    createNewFolder();
 });
 
 // Inicializar vista
 renderFiles();
-      
