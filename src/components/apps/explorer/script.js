@@ -126,6 +126,23 @@ function updateActionButtons() {
     btnDelete.disabled = !hasSelection;
 }
 
+function setSelectedItem(item, element = null) {
+    document.querySelectorAll('.file-item.selected').forEach(el => {
+        el.classList.remove('selected');
+    });
+
+    selectedItem = item || null;
+
+    if (selectedItem) {
+        const targetEl = element || document.querySelector(`.file-item[data-id="${selectedItem.id}"]`);
+        if (targetEl) {
+            targetEl.classList.add('selected');
+        }
+    }
+
+    updateActionButtons();
+}
+
 function getIconForFile(fileName) {
     const ext = getFileExtension(fileName);
     if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext)) return `${ICON_PATH}pics.png`;
@@ -199,8 +216,7 @@ function openItem(item) {
 
 function renderFiles() {
     filesGrid.innerHTML = '';
-    selectedItem = null;
-    updateActionButtons();
+    setSelectedItem(null);
     const items = fileSystem[currentPath] || [];
 
     items.forEach(item => {
@@ -215,20 +231,18 @@ function renderFiles() {
 
         div.addEventListener('click', (e) => {
             e.stopPropagation();
-            document.querySelectorAll('.file-item').forEach(el => el.classList.remove('selected'));
-            div.classList.add('selected');
-            selectedItem = item;
-            updateActionButtons();
+            setSelectedItem(item, div);
         });
 
         div.addEventListener('dblclick', () => {
+            setSelectedItem(item, div);
             openItem(item);
         });
 
         div.addEventListener('contextmenu', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            div.click();
+            setSelectedItem(item, div);
             showContextMenu(e.clientX, e.clientY);
         });
 
@@ -240,17 +254,13 @@ function renderFiles() {
 
 // Deseleccionar al hacer clic en un área vacía del grid
 filesGrid.addEventListener('click', () => {
-    document.querySelectorAll('.file-item').forEach(el => el.classList.remove('selected'));
-    selectedItem = null;
-    updateActionButtons();
+    setSelectedItem(null);
 });
 
 // Menú contextual en espacio vacío del grid
 filesGrid.addEventListener('contextmenu', (e) => {
     e.preventDefault();
-    document.querySelectorAll('.file-item').forEach(el => el.classList.remove('selected'));
-    selectedItem = null;
-    updateActionButtons();
+    setSelectedItem(null);
     showContextMenu(e.clientX, e.clientY);
 });
 
@@ -338,57 +348,95 @@ function createNewFile() {
 // Renombrar elemento seleccionado
 function renameSelectedItem() {
     if (!selectedItem) return;
-    const itemEl = document.querySelector(`.file-item[data-id="${selectedItem.id}"]`);
+    const targetItem = selectedItem;
+    const itemEl = document.querySelector(`.file-item[data-id="${targetItem.id}"]`);
     if (!itemEl) return;
 
     const nameSpan = itemEl.querySelector('.file-name');
+    if (!nameSpan) return;
+
     const input = document.createElement('input');
     input.type = 'text';
     input.className = 'file-name-input';
-    input.value = selectedItem.name;
+    input.value = targetItem.name;
 
     nameSpan.replaceWith(input);
     input.focus();
     input.select();
 
+    let isFinished = false;
+
     const saveRename = () => {
+        if (isFinished) return;
+        isFinished = true;
+
         const newName = input.value.trim();
         if (newName) {
-            selectedItem.name = newName;
-            if (selectedItem.type === 'file') {
-                selectedItem.icon = getIconForFile(newName);
+            targetItem.name = newName;
+            if (targetItem.type === 'file') {
+                targetItem.icon = getIconForFile(newName);
             }
         }
         renderFiles();
     };
 
+    const cancelRename = () => {
+        if (isFinished) return;
+        isFinished = true;
+        renderFiles();
+    };
+
     input.addEventListener('blur', saveRename);
     input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') saveRename();
-        if (e.key === 'Escape') renderFiles();
+        e.stopPropagation();
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            saveRename();
+        } else if (e.key === 'Escape') {
+            e.preventDefault();
+            cancelRename();
+        }
     });
 }
 
 // Eliminar elemento seleccionado
 function deleteSelectedItem() {
     if (!selectedItem) return;
-    fileSystem[currentPath] = fileSystem[currentPath].filter(i => i.id !== selectedItem.id);
-    selectedItem = null;
+    const targetId = selectedItem.id;
+    fileSystem[currentPath] = (fileSystem[currentPath] || []).filter(i => i.id !== targetId);
+    setSelectedItem(null);
     renderFiles();
 }
 
 // Eventos de botones de acción (Barra superior)
-document.getElementById('btn-new-folder').addEventListener('click', createNewFolder);
-document.getElementById('btn-new-file').addEventListener('click', createNewFile);
-btnRename.addEventListener('click', renameSelectedItem);
-btnDelete.addEventListener('click', deleteSelectedItem);
+document.getElementById('btn-new-folder').addEventListener('click', (e) => {
+    e.stopPropagation();
+    createNewFolder();
+});
+
+document.getElementById('btn-new-file').addEventListener('click', (e) => {
+    e.stopPropagation();
+    createNewFile();
+});
+
+btnRename.addEventListener('click', (e) => {
+    e.stopPropagation();
+    renameSelectedItem();
+});
+
+btnDelete.addEventListener('click', (e) => {
+    e.stopPropagation();
+    deleteSelectedItem();
+});
 
 // Atajos de teclado (F2 para renombrar, Supr para eliminar)
 document.addEventListener('keydown', (e) => {
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.key === 'F2' && selectedItem) {
+        e.preventDefault();
         renameSelectedItem();
     } else if (e.key === 'Delete' && selectedItem) {
+        e.preventDefault();
         deleteSelectedItem();
     }
 });
