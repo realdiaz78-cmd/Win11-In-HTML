@@ -130,11 +130,13 @@ body, html {
     width: 18px;
     height: 18px;
     object-fit: contain;
+    pointer-events: none;
 }
 
 .toolbar-icon-btn:disabled {
     opacity: 0.35;
     cursor: not-allowed;
+    pointer-events: none;
 }
 
 .nav-buttons button:hover, 
@@ -194,6 +196,7 @@ body, html {
     height: 48px;
     object-fit: contain;
     margin-bottom: 6px;
+    pointer-events: none;
 }
 
 .fallback-svg {
@@ -201,6 +204,7 @@ body, html {
     height: 48px;
     fill: #0078d4;
     margin-bottom: 6px;
+    pointer-events: none;
 }
 
 .file-name {
@@ -212,6 +216,7 @@ body, html {
     -webkit-box-orient: vertical;
     overflow: hidden;
     width: 100%;
+    pointer-events: none;
 }
 
 .file-name-input {
@@ -232,6 +237,10 @@ body, html {
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     border-radius: 4px;
     z-index: 1000;
+}
+
+.context-menu.hidden {
+    display: none;
 }
 
 .context-menu ul {
