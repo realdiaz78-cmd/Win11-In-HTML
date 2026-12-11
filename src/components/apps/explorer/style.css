@@ -94,6 +94,12 @@ body, html {
     gap: 4px;
 }
 
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
 .nav-buttons button, .toolbar-btn {
     background: transparent;
     border: 1px solid transparent;
@@ -107,6 +113,30 @@ body, html {
 .nav-buttons button:hover, .toolbar-btn:hover {
     background-color: #f0f0f0;
     border-color: #d0d0d0;
+}
+
+.icon-action-btn {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.1s, border-color 0.1s;
+}
+
+.icon-action-btn:hover {
+    background-color: #f0f0f0;
+    border-color: #d0d0d0;
+}
+
+.icon-action-btn img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
 }
 
 .breadcrumb-bar {
@@ -213,10 +243,18 @@ body, html {
     font-size: 13px;
     cursor: pointer;
     color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .context-menu li:hover {
     background-color: #0078d4;
     color: #fff;
-  }
+}
 
+.ctx-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
