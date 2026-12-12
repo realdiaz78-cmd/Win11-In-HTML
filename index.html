@@ -76,6 +76,207 @@
       display: block;
     }
 
+    /* ==================== ASISTENTE OOBE (PRIMERA VISITA) ==================== */
+    #oobe-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 18% 18%, #1d4ed8 0%, #0f172a 52%, #070b14 100%);
+      color: #ffffff;
+      overflow-y: auto;
+    }
+
+    #oobe-screen.active {
+      display: flex;
+    }
+
+    .oobe-card {
+      width: min(860px, 100%);
+      min-height: 440px;
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: blur(26px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      padding: clamp(22px, 4vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .oobe-step-indicator {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+
+    .oobe-main-split {
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    @media (max-width: 700px) {
+      .oobe-main-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .oobe-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .oobe-heading {
+      font-size: clamp(22px, 3.6vw, 30px);
+      font-weight: 600;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .oobe-subcopy {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .oobe-input,
+    .oobe-select {
+      width: 100%;
+      max-width: 420px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .oobe-input:focus,
+    .oobe-select:focus {
+      border-color: #60a5fa;
+      background: rgba(15, 23, 42, 0.92);
+    }
+
+    .oobe-right-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+    }
+
+    .oobe-side-img {
+      width: clamp(112px, 18vw, 168px);
+      height: auto;
+      max-height: 168px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.4));
+    }
+
+    @keyframes oobeSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .oobe-spin-img {
+      animation: oobeSpin 2.2s linear infinite;
+    }
+
+    .oobe-update-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      width: fit-content;
+    }
+
+    .oobe-update-row span {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .oobe-update-row img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .oobe-wifi-skip-btn {
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px dashed rgba(147, 197, 253, 0.55);
+      background: rgba(59, 130, 246, 0.14);
+      color: #bfdbfe;
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .oobe-wifi-skip-btn:hover {
+      background: rgba(59, 130, 246, 0.26);
+      color: #ffffff;
+    }
+
+    .oobe-wifi-status {
+      font-size: 12px;
+      color: #86efac;
+      min-height: 18px;
+    }
+
+    .oobe-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .oobe-btn {
+      padding: 10px 24px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .oobe-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .oobe-btn:active {
+      transform: scale(0.98);
+    }
+
     /* Pantalla de bloqueo (Lock Screen) */
     #lock-screen {
       position: fixed;
@@ -2656,6 +2857,19 @@
     <img id="startup-loader" src="public/img/startup/asset/loader.gif" alt="Cargando...">
   </section>
 
+  <!-- Asistente de configuración inicial (OOBE - Primera visita) -->
+  <section id="oobe-screen" aria-label="Configuración inicial de Windows 11" aria-hidden="true">
+    <div class="oobe-card">
+      <div id="oobe-step-label" class="oobe-step-indicator">Paso 1 de 5</div>
+
+      <div id="oobe-step-content" class="oobe-main-split"></div>
+
+      <div class="oobe-footer">
+        <button id="oobe-next-btn" class="oobe-btn" type="button">Siguiente</button>
+      </div>
+    </div>
+  </section>
+
   <!-- Pantalla de bloqueo -->
   <section id="lock-screen" aria-label="Pantalla de bloqueo">
     <div class="lock-bg-layer" aria-hidden="true"></div>
@@ -3070,24 +3284,6 @@
     </footer>
   </div>
 
-  <!-- Temporizador de Startup (2000 ms) -->
-  <script>
-    (() => {
-      const STARTUP_DURATION_MS = 2000;
-
-      function finishStartup() {
-        const startupEl = document.getElementById("startup-screen");
-        if (!startupEl || startupEl.classList.contains("hidden")) return;
-        startupEl.classList.add("hidden");
-        startupEl.setAttribute("aria-hidden", "true");
-      }
-
-      window.addEventListener("DOMContentLoaded", () => {
-        setTimeout(finishStartup, STARTUP_DURATION_MS);
-      });
-    })();
-  </script>
-
   <!-- Gestor de Ventanas, Widgets Board, Tray Chevron Menu, Quick Settings, App Nativa de Ajustes e Iframes -->
   <script>
     const WALLPAPERS = [
@@ -3138,6 +3334,8 @@
     const WALLPAPER_STORAGE_KEY = "win11_html_wallpaper_v1";
     const TRASH_STORAGE_KEY = "win11_html_trash_v1";
     const WIDGET_NOTE_KEY = "win11_html_widget_note_v1";
+    const OOBE_DONE_KEY = "win11_html_oobe_done_v1";
+    const OOBE_DATA_KEY = "win11_html_oobe_data_v1";
 
     const settingsState = {
       brightness: 100,
@@ -3152,6 +3350,9 @@
       wifiOn: true,
       connectedWifi: "Win11_Fiber_5G",
       username: "Usuario",
+      pcName: "DESKTOP-WIN11",
+      region: "Argentina",
+      keyboardLang: "Español",
       accountRole: "Administrador local",
       locale: "es-AR",
       time24h: true,
@@ -3167,6 +3368,14 @@
     window.win11SettingsState = settingsState;
 
     document.addEventListener("DOMContentLoaded", () => {
+      const startupEl = document.getElementById("startup-screen");
+      const startupLogo = document.getElementById("startup-logo");
+      const startupLoader = document.getElementById("startup-loader");
+      const oobeScreen = document.getElementById("oobe-screen");
+      const oobeStepLabel = document.getElementById("oobe-step-label");
+      const oobeStepContent = document.getElementById("oobe-step-content");
+      const oobeNextBtn = document.getElementById("oobe-next-btn");
+
       const osSessionShell = document.getElementById("os-session-shell");
       const nightLightOverlay = document.getElementById("night-light-overlay");
       const desktopEl = document.getElementById("desktop");
@@ -3207,6 +3416,311 @@
       let topZIndex = 210;
       let cascadeOffset = 0;
       let activeSettingsSection = "personalisation";
+
+      // Cargar datos guardados del OOBE si existen
+      try {
+        const savedOobe = JSON.parse(localStorage.getItem(OOBE_DATA_KEY) || "null");
+        if (savedOobe && typeof savedOobe === "object") {
+          if (savedOobe.pcName) settingsState.pcName = String(savedOobe.pcName);
+          if (savedOobe.username) settingsState.username = String(savedOobe.username);
+          if (savedOobe.region) settingsState.region = String(savedOobe.region);
+          if (savedOobe.keyboardLang) settingsState.keyboardLang = String(savedOobe.keyboardLang);
+        }
+      } catch {}
+
+      function isOobeCompleted() {
+        try {
+          return localStorage.getItem(OOBE_DONE_KEY) === "true";
+        } catch {
+          return false;
+        }
+      }
+
+      /* ==================== STARTUP & OOBE FLOW ==================== */
+      const STARTUP_DURATION_MS = 2000;
+      let startupTimerId = null;
+
+      function runStartup(onDone) {
+        if (!startupEl) {
+          if (typeof onDone === "function") onDone();
+          return;
+        }
+        if (startupTimerId) clearTimeout(startupTimerId);
+
+        // Reinicia el GIF para que vuelva a animar si se muestra por segunda vez
+        if (startupLoader) {
+          const baseSrc = startupLoader.getAttribute("src") || "public/img/startup/asset/loader.gif";
+          startupLoader.setAttribute("src", "");
+          startupLoader.setAttribute("src", baseSrc);
+        }
+        if (startupLogo) {
+          const logoSrc = startupLogo.getAttribute("src") || "public/img/startup/asset/bootLogo.png";
+          startupLogo.setAttribute("src", logoSrc);
+        }
+
+        startupEl.classList.remove("hidden");
+        startupEl.setAttribute("aria-hidden", "false");
+
+        startupTimerId = setTimeout(() => {
+          startupEl.classList.add("hidden");
+          startupEl.setAttribute("aria-hidden", "true");
+          if (typeof onDone === "function") onDone();
+        }, STARTUP_DURATION_MS);
+      }
+
+      function buildAllCountriesList() {
+        try {
+          if (typeof Intl !== "undefined" && typeof Intl.DisplayNames === "function") {
+            const dn = new Intl.DisplayNames(["es"], { type: "region" });
+            const regionCodes = typeof Intl.supportedValuesOf === "function"
+              ? Intl.supportedValuesOf("region")
+              : [];
+            const names = [];
+            for (const code of regionCodes) {
+              if (/^\d+$/.test(code)) continue;
+              const name = dn.of(code);
+              if (name && name !== code && !names.includes(name)) {
+                names.push(name);
+              }
+            }
+            if (names.length > 50) {
+              return names.sort((a, b) => a.localeCompare(b, "es"));
+            }
+          }
+        } catch {}
+        return ["Argentina", "Chile", "Colombia", "España", "Estados Unidos", "México", "Perú", "Uruguay"];
+      }
+
+      function buildAllLanguagesList() {
+        try {
+          if (typeof Intl !== "undefined" && typeof Intl.DisplayNames === "function") {
+            const dn = new Intl.DisplayNames(["es"], { type: "language" });
+            const codes = [
+              "es", "es-AR", "es-MX", "es-ES", "es-CO", "es-CL", "en", "en-US", "en-GB",
+              "pt", "pt-BR", "fr", "de", "it", "ja", "ko", "zh", "ru", "ar", "hi",
+              "nl", "sv", "no", "da", "fi", "pl", "tr", "uk", "el", "he", "th", "vi", "id", "cs", "ro", "hu"
+            ];
+            const set = new Set();
+            codes.forEach((c) => {
+              const label = dn.of(c);
+              if (label && label !== c) {
+                set.add(label.charAt(0).toUpperCase() + label.slice(1));
+              }
+            });
+            if (set.size > 10) {
+              return Array.from(set).sort((a, b) => a.localeCompare(b, "es"));
+            }
+          }
+        } catch {}
+        return ["Español", "English", "Português", "Français", "Deutsch", "Italiano", "日本語", "한국어"];
+      }
+
+      const ALL_COUNTRIES = buildAllCountriesList();
+      const ALL_LANGUAGES = buildAllLanguagesList();
+
+      let oobeStep = 1;
+      let oobePcNameDraft = settingsState.pcName || "DESKTOP-WIN11";
+      let oobeRegionDraft = settingsState.region || (ALL_COUNTRIES.includes("Argentina") ? "Argentina" : ALL_COUNTRIES[0]);
+      let oobeLangDraft = settingsState.keyboardLang || (ALL_LANGUAGES.includes("Español") ? "Español" : ALL_LANGUAGES[0]);
+      let oobeWifiSkipped = false;
+
+      function renderOobeStep() {
+        if (!oobeStepLabel || !oobeStepContent || !oobeNextBtn) return;
+        oobeStepLabel.textContent = `Paso ${oobeStep} de 5`;
+
+        if (oobeStep === 1) {
+          oobeStepContent.innerHTML = `
+            <div class="oobe-left-col">
+              <h1 class="oobe-heading">Vamos a ponerle un nombre a este PC!</h1>
+              <p class="oobe-subcopy">Este nombre identificará tu equipo y se mostrará en Ajustes → Sistema.</p>
+              <input
+                id="oobe-pc-name-input"
+                class="oobe-input"
+                type="text"
+                maxlength="32"
+                placeholder="Ej: PC-GAMER o WIN11-PC"
+                value="${oobePcNameDraft.replace(/"/g, "&quot;")}"
+              >
+            </div>
+            <div class="oobe-right-art">
+              <img class="oobe-side-img" src="public/img/setup/oobe/pc.png" alt="PC">
+            </div>
+          `;
+          oobeNextBtn.textContent = "Siguiente";
+          const inputEl = document.getElementById("oobe-pc-name-input");
+          if (inputEl) {
+            inputEl.addEventListener("input", (e) => {
+              oobePcNameDraft = e.target.value;
+            });
+          }
+          return;
+        }
+
+        if (oobeStep === 2) {
+          const optionsHtml = ALL_COUNTRIES.map((country) => {
+            const sel = country === oobeRegionDraft ? "selected" : "";
+            return `<option value="${country.replace(/"/g, "&quot;")}" ${sel}>${country}</option>`;
+          }).join("");
+
+          oobeStepContent.innerHTML = `
+            <div class="oobe-left-col">
+              <h1 class="oobe-heading">Esta es la región país correctos?</h1>
+              <p class="oobe-subcopy">Selecciona tu país o región actual para configurar los servicios locales.</p>
+              <select id="oobe-region-select" class="oobe-select">${optionsHtml}</select>
+            </div>
+            <div class="oobe-right-art">
+              <img class="oobe-side-img" src="public/img/setup/oobe/region-and-country.png" alt="Región y país">
+            </div>
+          `;
+          oobeNextBtn.textContent = "Siguiente";
+          document.getElementById("oobe-region-select")?.addEventListener("change", (e) => {
+            oobeRegionDraft = e.target.value;
+          });
+          return;
+        }
+
+        if (oobeStep === 3) {
+          const langOptionsHtml = ALL_LANGUAGES.map((lang) => {
+            const sel = lang === oobeLangDraft ? "selected" : "";
+            return `<option value="${lang.replace(/"/g, "&quot;")}" ${sel}>${lang}</option>`;
+          }).join("");
+
+          oobeStepContent.innerHTML = `
+            <div class="oobe-left-col">
+              <h1 class="oobe-heading">Es este el diseño de teclado o método de entrada correcto?</h1>
+              <p class="oobe-subcopy">Elige el idioma o diseño de teclado que vas a utilizar.</p>
+              <select id="oobe-keyboard-select" class="oobe-select">${langOptionsHtml}</select>
+            </div>
+            <div class="oobe-right-art">
+              <img class="oobe-side-img" src="public/img/setup/oobe/keyboard.png" alt="Diseño de teclado">
+            </div>
+          `;
+          oobeNextBtn.textContent = "Siguiente";
+          document.getElementById("oobe-keyboard-select")?.addEventListener("change", (e) => {
+            oobeLangDraft = e.target.value;
+          });
+          return;
+        }
+
+        if (oobeStep === 4) {
+          oobeStepContent.innerHTML = `
+            <div class="oobe-left-col">
+              <h1 class="oobe-heading">Preparando tu equipo</h1>
+              <div class="oobe-update-row">
+                <span>Checking for updates</span>
+                <img src="public/img/setup/oobe/updates-checking.png" alt="Buscando actualizaciones">
+              </div>
+              <p class="oobe-subcopy">Presiona <strong>Yes</strong> para continuar con la configuración de red.</p>
+            </div>
+            <div class="oobe-right-art">
+              <img class="oobe-side-img oobe-spin-img" src="public/img/setup/oobe/region-and-country.png" alt="Cargando actualizaciones">
+            </div>
+          `;
+          oobeNextBtn.textContent = "Yes";
+          return;
+        }
+
+        oobeStepContent.innerHTML = `
+          <div class="oobe-left-col">
+            <h1 class="oobe-heading">Vamos a conectarte a un Wifi</h1>
+            <button id="oobe-wifi-skip-btn" class="oobe-wifi-skip-btn" type="button">
+              No estás Wifi-htmlleando? Haz click en omitir
+            </button>
+            <div id="oobe-wifi-status" class="oobe-wifi-status">${oobeWifiSkipped ? "Conexión WiFi omitida." : ""}</div>
+          </div>
+          <div class="oobe-right-art">
+            <img class="oobe-side-img" src="public/img/setup/oobe/wifi.png" alt="WiFi">
+          </div>
+        `;
+        oobeNextBtn.textContent = "Terminar setup";
+
+        document.getElementById("oobe-wifi-skip-btn")?.addEventListener("click", () => {
+          oobeWifiSkipped = true;
+          settingsState.wifiOn = false;
+          applySystemDisplayAndTheme();
+          const stEl = document.getElementById("oobe-wifi-status");
+          if (stEl) stEl.textContent = "Conexión WiFi omitida.";
+        });
+      }
+
+      function openOobe() {
+        if (!oobeScreen) return;
+        oobeStep = 1;
+        oobeWifiSkipped = false;
+        renderOobeStep();
+        oobeScreen.classList.add("active");
+        oobeScreen.setAttribute("aria-hidden", "false");
+      }
+
+      function finishOobe() {
+        const cleanName = (oobePcNameDraft || "").trim() || "DESKTOP-WIN11";
+        settingsState.pcName = cleanName;
+        settingsState.username = cleanName;
+        settingsState.region = oobeRegionDraft;
+        settingsState.keyboardLang = oobeLangDraft;
+
+        try {
+          localStorage.setItem(OOBE_DONE_KEY, "true");
+          localStorage.setItem(
+            OOBE_DATA_KEY,
+            JSON.stringify({
+              pcName: settingsState.pcName,
+              username: settingsState.username,
+              region: settingsState.region,
+              keyboardLang: settingsState.keyboardLang,
+              wifiSkipped: oobeWifiSkipped
+            })
+          );
+        } catch {}
+
+        syncUserLabels();
+
+        if (oobeScreen) {
+          oobeScreen.classList.remove("active");
+          oobeScreen.setAttribute("aria-hidden", "true");
+        }
+
+        // Reinicia el lock screen para que pida iniciar sesión después del startup
+        const lockEl = document.getElementById("lock-screen");
+        if (lockEl) {
+          lockEl.classList.remove("unlocked", "login-mode");
+          lockEl.setAttribute("aria-hidden", "false");
+        }
+
+        runStartup(() => {
+          if (typeof window.updateLockClock === "function") {
+            window.updateLockClock();
+          }
+        });
+      }
+
+      oobeNextBtn?.addEventListener("click", () => {
+        if (oobeStep === 1) {
+          const inp = document.getElementById("oobe-pc-name-input");
+          if (inp) oobePcNameDraft = inp.value;
+        } else if (oobeStep === 2) {
+          const sel = document.getElementById("oobe-region-select");
+          if (sel) oobeRegionDraft = sel.value;
+        } else if (oobeStep === 3) {
+          const sel = document.getElementById("oobe-keyboard-select");
+          if (sel) oobeLangDraft = sel.value;
+        }
+
+        if (oobeStep < 5) {
+          oobeStep += 1;
+          renderOobeStep();
+        } else {
+          finishOobe();
+        }
+      });
+
+      runStartup(() => {
+        if (!isOobeCompleted()) {
+          openOobe();
+        } else if (typeof window.updateLockClock === "function") {
+          window.updateLockClock();
+        }
+      });
 
       let trashedItems = [];
       try {
@@ -3733,6 +4247,13 @@
             <div class="settings-card-list">
               <div class="settings-row-card">
                 <div class="settings-row-meta">
+                  <span class="settings-row-title">Nombre del dispositivo</span>
+                  <span class="settings-row-desc">Configurado en el asistente inicial</span>
+                </div>
+                <span class="settings-preview-name">${settingsState.pcName}</span>
+              </div>
+              <div class="settings-row-card">
+                <div class="settings-row-meta">
                   <span class="settings-row-title">Brillo del sistema</span>
                   <span class="settings-row-desc">Ajusta la luminosidad general</span>
                 </div>
@@ -3940,6 +4461,7 @@
             const val = contentEl.querySelector("#set-username-input").value.trim();
             if (val) {
               settingsState.username = val;
+              settingsState.pcName = val;
               syncUserLabels();
               renderSettingsBody(containerEl);
             }
@@ -3969,6 +4491,12 @@
                   <span class="settings-row-desc">${nowStr}</span>
                 </div>
                 <span class="settings-preview-label">SINCRONIZADO</span>
+              </div>
+              <div class="settings-row-card">
+                <div class="settings-row-meta">
+                  <span class="settings-row-title">Región y teclado inicial</span>
+                  <span class="settings-row-desc">${settingsState.region} · ${settingsState.keyboardLang}</span>
+                </div>
               </div>
               <div class="settings-row-card">
                 <div class="settings-row-meta">
