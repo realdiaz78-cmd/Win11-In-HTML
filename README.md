@@ -44,6 +44,9 @@ Simulación modular de escritorio **Windows 11** hecha con HTML, CSS y JavaScrip
         ├── start-menu/
         ├── taskbar/
         └── task-view/
+
+## Guía para instalarlo
+
 **Guia como instalar Win11 in HTML, sube hasta arriba y haz click en code**
 Haz click en **Download ZIP** una vez que se descargue el .zip, ya pasarás al siguiente paso**
 **Ve a C:/Users/Usuario/Searches/Downloads/ luego selecciona el Win11-in-HTML-main.zip y haz click en extraer todo**
