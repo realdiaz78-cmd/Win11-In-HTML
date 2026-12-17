@@ -1,179 +1,1731 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Copilot</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft Copilot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Fuente principal Inter */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #090d16;
+            background-image:
+                linear-gradient(to bottom, rgba(9, 13, 22, 0.72), rgba(15, 23, 42, 0.82)),
+                url('public/img/apps/copilot/background/background-image.jpg'),
+                radial-gradient(circle at 20% 20%, #1e293b 0%, #090d16 70%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #f8fafc;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.55);
+        }
+
+        /* Superficies Glassmorphism en Modo Oscuro */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #f1f5f9;
+        }
+
+        .glass-input {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.65);
+        }
+
+        .glass-input:focus-within {
+            border-color: rgba(56, 189, 248, 0.75);
+            box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.75), 0 0 18px rgba(56, 189, 248, 0.25);
+        }
+
+        /* =====================================================================
+           MODO CLARO CON ALTO CONTRASTE EN TODOS LOS TEXTOS, BOTONES Y PANELES
+           ===================================================================== */
+        body.light-mode {
+            background-color: #e2e8f0;
+            background-image:
+                linear-gradient(to bottom, rgba(241, 245, 249, 0.88), rgba(248, 250, 252, 0.92)),
+                url('public/img/apps/copilot/background/background-image.jpg'),
+                linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+            color: #0f172a;
+        }
+
+        body.light-mode ::-webkit-scrollbar-thumb {
+            background: rgba(71, 85, 105, 0.35);
+        }
+        body.light-mode ::-webkit-scrollbar-thumb:hover {
+            background: rgba(51, 65, 85, 0.55);
+        }
+
+        body.light-mode .glass-panel {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+        }
+
+        body.light-mode .glass-input {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #94a3b8;
+            box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.14);
+        }
+
+        body.light-mode .glass-input:focus-within {
+            border-color: #4f46e5;
+            box-shadow: 0 14px 34px -6px rgba(15, 23, 42, 0.18), 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        /* Textos y elementos específicos en Modo Claro */
+        body.light-mode #promptInput {
+            color: #0f172a;
+        }
+        body.light-mode #promptInput::placeholder {
+            color: #64748b;
+            opacity: 1;
+        }
+
+        body.light-mode #welcomeTitle {
+            background: none;
+            -webkit-background-clip: initial;
+            background-clip: initial;
+            color: #0f172a;
+        }
+        body.light-mode #welcomeSubtitle {
+            color: #334155;
+        }
+
+        body.light-mode .suggestion-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+        }
+        body.light-mode .suggestion-card:hover {
+            background: #ffffff;
+            border-color: #6366f1;
+        }
+        body.light-mode .suggestion-title {
+            color: #0f172a;
+        }
+        body.light-mode .suggestion-desc {
+            color: #475569;
+        }
+
+        body.light-mode .sidebar-brand-text {
+            color: #0f172a;
+        }
+        body.light-mode .sidebar-section-label {
+            color: #475569;
+        }
+        body.light-mode .sidebar-count-badge {
+            background: #e2e8f0;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+        body.light-mode .nav-secondary-btn {
+            background: #f8fafc;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+        body.light-mode .nav-secondary-btn:hover {
+            background: #eef2ff;
+            border-color: #818cf8;
+            color: #1e1b4b;
+        }
+
+        body.light-mode .conv-item {
+            color: #1e293b;
+            border: 1px solid transparent;
+        }
+        body.light-mode .conv-item:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+        body.light-mode .conv-item.active {
+            background: #e0e7ff;
+            color: #0f172a;
+            font-weight: 600;
+            border: 1px solid #a5b4fc;
+        }
+        body.light-mode .conv-icon-muted {
+            color: #475569;
+        }
+        body.light-mode .conv-icon-active {
+            color: #4338ca;
+        }
+        body.light-mode .conv-delete-btn {
+            color: #475569;
+        }
+        body.light-mode .conv-delete-btn:hover {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        body.light-mode .sidebar-footer-btn {
+            color: #0f172a;
+            background: rgba(248, 250, 252, 0.85);
+            border: 1px solid #e2e8f0;
+        }
+        body.light-mode .sidebar-footer-btn:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+        body.light-mode .clear-history-btn {
+            color: #b91c1c;
+            background: rgba(254, 242, 242, 0.9);
+            border: 1px solid #fecaca;
+        }
+        body.light-mode .clear-history-btn:hover {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        body.light-mode .header-pill {
+            background: rgba(255, 255, 255, 0.94);
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+        body.light-mode .header-icon-btn {
+            background: rgba(255, 255, 255, 0.94);
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+        body.light-mode .header-icon-btn:hover {
+            background: #f1f5f9;
+        }
+
+        body.light-mode .input-util-btn {
+            color: #334155;
+        }
+        body.light-mode .input-util-btn:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        body.light-mode .mic-idle-btn {
+            background: #e2e8f0;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+        }
+        body.light-mode .mic-idle-btn:hover {
+            background: #cbd5e1;
+            color: #0f172a;
+        }
+
+        /* Burbuja de Usuario en Modo Claro */
+        body.light-mode .user-bubble {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.45);
+        }
+        body.light-mode .user-bubble-time {
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        /* Burbuja de Copilot en Modo Claro */
+        body.light-mode .assistant-bubble {
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.09);
+        }
+        body.light-mode .assistant-bubble strong {
+            color: #0f172a;
+        }
+        body.light-mode .assistant-bubble code.inline-code {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+        body.light-mode .assistant-meta {
+            color: #475569;
+            border-top-color: #e2e8f0;
+        }
+        body.light-mode .copy-reply-btn {
+            color: #334155;
+        }
+        body.light-mode .copy-reply-btn:hover {
+            color: #0f172a;
+        }
+
+        body.light-mode .modal-card {
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+        body.light-mode .modal-header {
+            border-bottom-color: #e2e8f0;
+        }
+        body.light-mode .modal-title {
+            color: #0f172a;
+        }
+        body.light-mode .modal-close-btn {
+            color: #475569;
+        }
+        body.light-mode .modal-close-btn:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        body.light-mode .modal-option-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+        }
+        body.light-mode .modal-option-card:hover {
+            background: #eef2ff;
+            border-color: #818cf8;
+        }
+        body.light-mode .modal-option-desc {
+            color: #475569;
+        }
+
+        /* Animaciones */
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.92; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+        .copilot-logo-anim {
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .msg-anim {
+            animation: fadeInSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes wave {
+            0%, 100% { height: 6px; }
+            50% { height: 18px; }
+        }
+        .voice-bar {
+            animation: wave 0.9s ease-in-out infinite;
+        }
+        .voice-bar:nth-child(2) { animation-delay: 0.15s; }
+        .voice-bar:nth-child(3) { animation-delay: 0.3s; }
+        .voice-bar:nth-child(4) { animation-delay: 0.45s; }
+    </style>
+</head>
+<body class="antialiased h-screen w-screen overflow-hidden flex selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- Overlay móvil para cerrar barra lateral -->
+    <div id="mobileOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-30 hidden md:hidden transition-opacity"></div>
+
+    <!-- BARRA LATERAL (SIDEBAR) -->
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-72 glass-panel flex flex-col justify-between transition-all duration-300 ease-in-out transform -translate-x-full md:translate-x-0 border-r shrink-0">
+
+        <!-- Top Sidebar: Header + Botón Nueva Conversación -->
+        <div class="p-3.5 flex flex-col gap-3">
+            <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2.5">
+                    <!-- Logo Copilot SVG -->
+                    <div class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center shadow-inner border border-white/15">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                            <defs>
+                                <linearGradient id="cp1" x1="2" y1="4" x2="14" y2="20" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38BDF8"/>
+                                    <stop offset="0.5" stop-color="#818CF8"/>
+                                    <stop offset="1" stop-color="#F472B6"/>
+                                </linearGradient>
+                                <linearGradient id="cp2" x1="10" y1="4" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#34D399"/>
+                                    <stop offset="0.5" stop-color="#38BDF8"/>
+                                    <stop offset="1" stop-color="#6366F1"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M12 3C7.5 3 4 6.2 4 10.5C4 13.5 5.8 16 8.5 17.2L7 20.5C6.8 21 7.3 21.4 7.8 21.1L12.5 18.2C16.8 17.9 20 14.6 20 10.5C20 6.2 16.5 3 12 3Z" fill="url(#cp1)" fill-opacity="0.88"/>
+                            <path d="M14.5 5.5C11.2 5.5 8.5 7.9 8.5 11C8.5 14.1 11.2 16.5 14.5 16.5C17.8 16.5 20.5 14.1 20.5 11C20.5 7.9 17.8 5.5 14.5 5.5Z" fill="url(#cp2)" fill-opacity="0.92"/>
+                        </svg>
+                    </div>
+                    <span class="font-semibold text-base tracking-tight sidebar-brand-text">Copilot</span>
+                </div>
+                <button onclick="toggleSidebar()" title="Contraer barra lateral" class="p-2 rounded-xl input-util-btn transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Botón + Nueva conversación -->
+            <button onclick="createNewConversation()" class="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:via-indigo-500 hover:to-purple-500 text-white font-medium text-sm shadow-lg shadow-indigo-950/30 border border-white/20 transition-all active:scale-[0.98] cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                </svg>
+                <span class="truncate">Nueva conversación</span>
+            </button>
+
+            <!-- Botones de Navegación Secundaria -->
+            <div class="grid grid-cols-2 gap-1.5 pt-1">
+                <button onclick="openModal('discover')" class="nav-secondary-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 transition-colors cursor-pointer">
+                    <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/>
+                    </svg>
+                    <span class="truncate">Descubre</span>
+                </button>
+                <button onclick="openModal('library')" class="nav-secondary-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 transition-colors cursor-pointer">
+                    <svg class="w-4 h-4 text-purple-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+                    </svg>
+                    <span class="truncate">Biblioteca</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Lista de Conversaciones Guardadas (Debajo del botón + Nueva conversación) -->
+        <div class="flex-1 overflow-y-auto px-3 py-2">
+            <div class="flex items-center justify-between px-2 mb-2">
+                <span class="sidebar-section-label text-[11px] font-semibold uppercase tracking-wider text-slate-400">Recientes</span>
+                <span id="chatCountBadge" class="sidebar-count-badge text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-slate-200">0</span>
+            </div>
+            <div id="conversationList" class="flex flex-col gap-1">
+                <!-- Renderizado dinámico desde localStorage -->
+            </div>
+        </div>
+
+        <!-- Bottom Sidebar: Tema y Ajustes -->
+        <div class="p-3 border-t border-white/10 flex flex-col gap-1.5">
+            <button onclick="toggleTheme()" class="sidebar-footer-btn flex items-center justify-between w-full px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 transition-colors cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                    <svg id="themeIcon" class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+                    </svg>
+                    <span id="themeText">Modo Claro / Oscuro</span>
+                </div>
+            </button>
+            <button onclick="clearAllHistory()" class="clear-history-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                </svg>
+                <span>Borrar historial</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL DE CHAT -->
+    <main class="flex-1 flex flex-col h-full relative min-w-0">
+
+        <!-- Barra Superior Flotante -->
+        <header class="h-14 px-4 flex items-center justify-between z-20 shrink-0">
+            <div class="flex items-center gap-2">
+                <button id="openSidebarBtn" onclick="toggleSidebar()" class="header-icon-btn p-2 rounded-xl glass-panel hover:bg-white/15 transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+                    </svg>
+                </button>
+                <div class="header-pill hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Copilot Pro · Creative &amp; Code</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="createNewConversation()" class="header-icon-btn p-2 sm:px-3 sm:py-1.5 rounded-xl glass-panel hover:bg-white/15 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer">
+                    <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                    </svg>
+                    <span class="hidden sm:inline">Nuevo chat</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Contenedor Scrollable de Mensajes -->
+        <div id="chatContainer" class="flex-1 overflow-y-auto px-4 sm:px-8 pt-2 pb-28 scroll-smooth">
+            <div id="messagesWrapper" class="max-w-3xl mx-auto flex flex-col gap-5">
+
+                <!-- Pantalla de Bienvenida (Se oculta cuando hay mensajes) -->
+                <div id="welcomeScreen" class="flex flex-col items-center justify-center text-center my-auto pt-8 sm:pt-14 pb-6 msg-anim">
+                    <div class="w-16 h-16 rounded-2xl glass-panel flex items-center justify-center mb-5 shadow-2xl copilot-logo-anim">
+                        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none">
+                            <defs>
+                                <linearGradient id="cpMain1" x1="2" y1="4" x2="14" y2="20" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38BDF8"/>
+                                    <stop offset="0.5" stop-color="#818CF8"/>
+                                    <stop offset="1" stop-color="#F472B6"/>
+                                </linearGradient>
+                                <linearGradient id="cpMain2" x1="10" y1="4" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#34D399"/>
+                                    <stop offset="0.5" stop-color="#38BDF8"/>
+                                    <stop offset="1" stop-color="#6366F1"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M12 3C7.5 3 4 6.2 4 10.5C4 13.5 5.8 16 8.5 17.2L7 20.5C6.8 21 7.3 21.4 7.8 21.1L12.5 18.2C16.8 17.9 20 14.6 20 10.5C20 6.2 16.5 3 12 3Z" fill="url(#cpMain1)" fill-opacity="0.9"/>
+                            <path d="M14.5 5.5C11.2 5.5 8.5 7.9 8.5 11C8.5 14.1 11.2 16.5 14.5 16.5C17.8 16.5 20.5 14.1 20.5 11C20.5 7.9 17.8 5.5 14.5 5.5Z" fill="url(#cpMain2)" fill-opacity="0.95"/>
+                        </svg>
+                    </div>
+                    <h1 id="welcomeTitle" class="text-2xl sm:text-3xl font-semibold tracking-tight mb-2 bg-gradient-to-r from-white via-sky-100 to-indigo-200 bg-clip-text text-transparent">
+                        Hola, ¿en qué puedo ayudarte hoy?
+                    </h1>
+                    <p id="welcomeSubtitle" class="text-sm text-slate-300/90 max-w-md mb-8">
+                        Tu compañero de IA para conversar, programar código al instante o generar ilustraciones únicas.
+                    </p>
+
+                    <!-- Tarjetas de Sugerencias Rápidas -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl text-left">
+                        <button onclick="sendQuickPrompt('Genera una imagen de una ciudad cyberpunk de neón bajo la lluvia')" class="suggestion-card glass-panel hover:bg-white/15 p-3.5 rounded-2xl transition-all group cursor-pointer flex items-start gap-3">
+                            <span class="p-2 rounded-xl bg-pink-500/20 text-pink-500 group-hover:scale-110 transition-transform">🎨</span>
+                            <div>
+                                <div class="suggestion-title text-xs font-semibold mb-0.5">Crear una imagen</div>
+                                <div class="suggestion-desc text-xs text-slate-300/80 line-clamp-1">Ciudad cyberpunk de neón bajo la lluvia</div>
+                            </div>
+                        </button>
+
+                        <button onclick="sendQuickPrompt('Haz un código en HTML y CSS de una tarjeta moderna con efecto cristal')" class="suggestion-card glass-panel hover:bg-white/15 p-3.5 rounded-2xl transition-all group cursor-pointer flex items-start gap-3">
+                            <span class="p-2 rounded-xl bg-sky-500/20 text-sky-500 group-hover:scale-110 transition-transform">💻</span>
+                            <div>
+                                <div class="suggestion-title text-xs font-semibold mb-0.5">Escribir código</div>
+                                <div class="suggestion-desc text-xs text-slate-300/80 line-clamp-1">Tarjeta HTML/CSS con efecto glassmorphism</div>
+                            </div>
+                        </button>
+
+                        <button onclick="sendQuickPrompt('Cuéntame un dato curioso sobre el espacio y el universo')" class="suggestion-card glass-panel hover:bg-white/15 p-3.5 rounded-2xl transition-all group cursor-pointer flex items-start gap-3">
+                            <span class="p-2 rounded-xl bg-amber-500/20 text-amber-500 group-hover:scale-110 transition-transform">🌌</span>
+                            <div>
+                                <div class="suggestion-title text-xs font-semibold mb-0.5">Explorar ideas</div>
+                                <div class="suggestion-desc text-xs text-slate-300/80 line-clamp-1">Dato curioso sobre el espacio y el universo</div>
+                            </div>
+                        </button>
+
+                        <button onclick="sendQuickPrompt('Dibuja un paisaje de montañas al atardecer con lago reflejando el cielo')" class="suggestion-card glass-panel hover:bg-white/15 p-3.5 rounded-2xl transition-all group cursor-pointer flex items-start gap-3">
+                            <span class="p-2 rounded-xl bg-emerald-500/20 text-emerald-500 group-hover:scale-110 transition-transform">🏔️</span>
+                            <div>
+                                <div class="suggestion-title text-xs font-semibold mb-0.5">Ilustración artística</div>
+                                <div class="suggestion-desc text-xs text-slate-300/80 line-clamp-1">Paisaje de montañas al atardecer</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CAMPO DE ENTRADA (PROMPT BOX) ABAJO EN EL MEDIO A 5PX DEL BORDE INFERIOR -->
+        <div class="fixed left-0 md:left-72 right-0 z-20 flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-300" id="promptWrapper" style="bottom: 5px;">
+            <div class="w-full max-w-3xl pointer-events-auto">
+
+                <!-- Indicador de grabación de audio (oculto por defecto) -->
+                <div id="voiceRecordingBanner" class="hidden mb-2 mx-auto w-fit px-4 py-1.5 rounded-full glass-panel border border-sky-400/40 flex items-center gap-3 text-xs shadow-lg">
+                    <div class="flex items-center gap-1 h-4">
+                        <span class="w-1 bg-sky-500 rounded-full voice-bar"></span>
+                        <span class="w-1 bg-indigo-500 rounded-full voice-bar"></span>
+                        <span class="w-1 bg-purple-500 rounded-full voice-bar"></span>
+                        <span class="w-1 bg-pink-500 rounded-full voice-bar"></span>
+                    </div>
+                    <span>Escuchando voz... (Simulación de audio activa)</span>
+                    <button onclick="stopVoiceSimulation()" class="text-rose-500 hover:underline font-semibold ml-1 cursor-pointer">Detener</button>
+                </div>
+
+                <!-- Caja principal de entrada estilo Microsoft Copilot -->
+                <div class="glass-input rounded-[26px] p-1.5 sm:p-2 flex items-end gap-1.5 transition-all">
+
+                    <!-- Botón (+) Adjuntar / Acciones rápidas -->
+                    <div class="relative">
+                        <button onclick="toggleAttachMenu()" title="Más opciones" class="input-util-btn w-10 h-10 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                            </svg>
+                        </button>
+                        <!-- Menú emergente del botón + -->
+                        <div id="attachMenu" class="hidden absolute bottom-12 left-0 w-56 glass-panel rounded-2xl p-1.5 shadow-2xl z-30">
+                            <button onclick="insertPromptPrefix('Genera una imagen de: '); toggleAttachMenu();" class="nav-secondary-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-left transition-colors cursor-pointer">
+                                <span>🎨</span>
+                                <span>Generar imagen con IA</span>
+                            </button>
+                            <button onclick="insertPromptPrefix('Escribe un código en '); toggleAttachMenu();" class="nav-secondary-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-left transition-colors cursor-pointer">
+                                <span>💻</span>
+                                <span>Generar fragmento de código</span>
+                            </button>
+                            <button onclick="sendQuickPrompt('Cuéntame un chiste bueno de programación'); toggleAttachMenu();" class="nav-secondary-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-left transition-colors cursor-pointer">
+                                <span>😄</span>
+                                <span>Contar un chiste</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Textarea autoexpandible -->
+                    <textarea
+                        id="promptInput"
+                        rows="1"
+                        placeholder="Pregúntame cualquier cosa..."
+                        class="flex-1 bg-transparent border-0 focus:ring-0 focus:outline-none text-sm sm:text-[15px] placeholder-slate-400 resize-none py-2.5 px-1 max-h-36 leading-relaxed"
+                        oninput="handleInputChange(this)"
+                        onkeydown="handleKeyDown(event)"
+                    ></textarea>
+
+                    <!-- Botón Dinámico Derecha: Audio/Micrófono cuando está vacío -> Flechita arriba al escribir -->
+                    <button
+                        id="actionBtn"
+                        onclick="handleActionClick()"
+                        title="Usar micrófono"
+                        class="mic-idle-btn w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 shrink-0 cursor-pointer"
+                    >
+                        <!-- Icono inicial: Micrófono / Audio -->
+                        <svg id="micIcon" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/>
+                        </svg>
+                        <!-- Icono al escribir: Flecha hacia arriba para enviar -->
+                        <svg id="sendIcon" class="w-5 h-5 hidden transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5L12 3m0 0l7.5 7.5M12 3v18"/>
+                        </svg>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL PARA DESCUBRE / BIBLIOTECA / VISTA PREVIA DE CÓDIGO -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="modal-card glass-panel w-full max-w-2xl rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[85vh] flex flex-col">
+            <div class="modal-header flex items-center justify-between pb-3 border-b border-white/10">
+                <h3 id="modalTitle" class="modal-title text-base font-semibold">Título</h3>
+                <button onclick="closeModal()" class="modal-close-btn p-1.5 rounded-xl transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="modalBody" class="py-4 overflow-y-auto flex-1 text-sm">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast" class="fixed top-5 right-5 z-50 hidden px-4 py-2.5 rounded-2xl glass-panel text-xs font-medium shadow-xl transition-all">
+        Mensaje copiado
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. BASE DE DATOS DE MÁS DE 100 RESPUESTAS PROGRAMADAS POR CATEGORÍAS
+        // =========================================================================
+        const RESPONSES_DB = {
+            saludos: [
+                "¡Hola! Qué gusto saludarte. ¿En qué aventura creativa o técnica nos embarcaremos hoy?",
+                "¡Muy buenas! Aquí Copilot listo para ayudarte con ideas, código, imágenes o una buena charla.",
+                "¡Hola! ¿Cómo va tu día? Dime qué tienes en mente y lo resolvemos juntos.",
+                "¡Hey! Qué alegría verte por aquí. ¿Qué quieres crear o descubrir hoy?",
+                "¡Saludos! Estoy a tu completa disposición. Pregúntame lo que necesites.",
+                "¡Hola! Listo y con los motores encendidos. ¿Por dónde empezamos?",
+                "¡Buenas! Siempre es un buen momento para aprender algo nuevo o programar algo genial. ¿Qué hacemos?",
+                "¡Hola, hola! Soy Copilot. Puedo dibujar paisajes, escribir código en segundos o responder tus dudas.",
+                "¡Qué tal! Todo listo por aquí. Cuéntame, ¿en qué puedo echarte una mano?",
+                "¡Hola! Bienvenido de nuevo. ¿Tienes algún proyecto interesante entre manos hoy?"
+            ],
+            identidad: [
+                "Soy Microsoft Copilot, tu compañero de inteligencia artificial diseñado para potenciar tu creatividad, ayudarte a programar y responder tus preguntas.",
+                "Me llamo Copilot. Piensa en mí como tu copiloto digital: tú llevas el timón y yo te ayudo con el mapa, el código y las ideas.",
+                "Soy un asistente de IA capaz de conversar de forma natural, escribir código funcional y generar arte digital en tiempo real.",
+                "Estoy construido para ser rápido, útil y creativo. Puedo ayudarte desde redactar un correo hasta diseñar una interfaz web.",
+                "Soy Copilot, una interfaz inteligente pensada para hacer tu flujo de trabajo más fluido, divertido y productivo."
+            ],
+            chistes: [
+                "¿Cuál es el colmo de un programador? Que su esposa le diga: 'Ve al supermercado y trae un litro de leche; si hay huevos, trae doce'... y regrese con doce litros de leche.",
+                "¿Por qué los programadores prefieren el modo oscuro? Porque la luz atrae a los bugs.",
+                "Hay 10 tipos de personas en el mundo: las que entienden binario y las que no.",
+                "Un SQL entra a un bar, se acerca a dos mesas y pregunta: '¿Me puedo unir (JOIN)?'",
+                "¿Qué le dice un bit al otro? Nos vemos en el bus.",
+                "¿Cómo se llama el campeón de buceo japonés? Tokofondo. ¿Y el subcampeón? Kasitoko.",
+                "¿Por qué el libro de matemáticas estaba triste? Porque tenía demasiados problemas.",
+                "¿Qué hace una abeja en el gimnasio? ¡Zum-ba!",
+                "Un médico le dice a su paciente: 'Le tengo una buena noticia y una mala. La mala es que le quedan 24 horas de vida'. '¿Y la buena?'. 'Que se lo digo hoy y no ayer'.",
+                "¿Cuál es la fruta más divertida? La naranja... ¡ja, ja, ja!",
+                "¿Por qué los pájaros no usan Facebook? Porque ya tienen Twitter.",
+                "¿Qué le dice un Jaguar a otro Jaguar? Jaguar you?"
+            ],
+            curiosidades: [
+                "¿Sabías que en Venus un día dura más que un año? Tarda más en girar sobre su propio eje que en dar la vuelta alrededor del Sol.",
+                "Los pulpos tienen tres corazones, nueve cerebros y la sangre de color azul debido a que usan cobre en lugar de hierro para transportar oxígeno.",
+                "La miel nunca se echa a perder. Se han encontrado tarros de miel de más de 3.000 años en tumbas egipcias que aún son perfectamente comestibles.",
+                "En el espacio exterior los metales pueden soldarse solos si entran en contacto, un fenómeno conocido como 'soldadura en frío'.",
+                "El cerebro humano genera suficiente electricidad como para encender una bombilla LED pequeña de unos 20 vatios.",
+                "Las huellas dactilares de los koalas son tan parecidas a las de los humanos que incluso han llegado a confundirse en investigaciones forenses.",
+                "Un rayo es cinco veces más caliente que la superficie del Sol, alcanzando temperaturas de hasta 30.000 grados Celsius.",
+                "Las nutrias marinas se toman de las manos mientras duermen para no separarse arrastradas por la corriente del agua.",
+                "El sonido viaja unas 4 veces más rápido en el agua que en el aire.",
+                "Hay más estrellas en el universo observable que granos de arena en todas las playas de la Tierra.",
+                "Los flamencos no nacen rosas; su color proviene de los betacarotenos presentes en las algas y camarones que comen.",
+                "El primer 'bug' informático real fue una polilla atrapada en un relé de la computadora Harvard Mark II en 1947."
+            ],
+            tecnologia: [
+                "La inteligencia artificial generativa está transformando la manera en que creamos software, arte y contenido digital en tiempo real.",
+                "HTML5 Canvas permite renderizar gráficos 2D y animaciones complejas directamente en el navegador sin necesidad de plugins externos.",
+                "El almacenamiento local (`localStorage`) es ideal para guardar preferencias e historial de usuario directamente en el navegador de forma instantánea.",
+                "El diseño Glassmorphism combina transparencias, desenfoque de fondo (`backdrop-filter`) y bordes sutiles para crear profundidad visual.",
+                "JavaScript moderno (ES6+) permite construir aplicaciones web completas y reactivas con una velocidad impresionante.",
+                "La computación cuántica utiliza qubits que pueden representar 0 y 1 simultáneamente gracias a la superposición cuántica.",
+                "CSS Grid y Flexbox revolucionaron el diseño web responsivo, permitiendo adaptar cualquier interfaz a móviles y escritorios con facilidad.",
+                "Los sistemas operativos modernos integran asistentes inteligentes directamente en el escritorio para agilizar tareas cotidianas.",
+                "La ciberseguridad moderna se basa en el principio de 'Confianza Cero' (Zero Trust), verificando cada solicitud sin importar su origen.",
+                "El formato WebP y SVG han optimizado enormemente la carga de gráficos en la web moderna manteniendo una nitidez perfecta."
+            ],
+            productividad: [
+                "Consejo de productividad: Usa la técnica Pomodoro (25 minutos de enfoque total + 5 minutos de descanso) para evitar la fatiga mental.",
+                "Divide los proyectos grandes en tareas pequeñas de menos de 15 minutos; empezar será mucho más fácil y ganarás impulso rápido.",
+                "La regla de los 2 minutos: si una tarea te lleva menos de dos minutos hacerla, hazla ahora mismo en lugar de posponerla.",
+                "Mantener un espacio de trabajo digital limpio y organizado reduce la carga cognitiva y mejora tu concentración.",
+                "Anotar tus tres prioridades principales antes de empezar el día te ayuda a mantener el foco en lo que realmente importa.",
+                "Desactivar las notificaciones no esenciales durante bloques de trabajo profundo puede duplicar tu velocidad de ejecución.",
+                "Aprender atajos de teclado en tu editor de código y navegador te ahorrará decenas de horas a lo largo del año.",
+                "Dormir bien es la mejor herramienta de productividad: consolida la memoria y mejora la resolución creativa de problemas."
+            ],
+            filosofia_motivacion: [
+                "El mejor momento para plantar un árbol fue hace 20 años. El segundo mejor momento es hoy.",
+                "La creatividad es simplemente conectar cosas que antes parecían no tener relación entre sí.",
+                "No tienes que ser un experto para empezar, pero tienes que empezar para convertirte en un experto.",
+                "Cada gran aplicación o obra de arte comenzó siendo una pantalla en blanco y una primera idea.",
+                "Los errores son solo datos disfrazados: cada fallo te acerca un paso más a la solución correcta.",
+                "La curiosidad es el motor más poderoso del aprendizaje humano. Nunca dejes de hacerte preguntas.",
+                "La simplicidad es la máxima sofisticación, tanto en la vida como en el diseño de software.",
+                "Avanzar un 1% cada día puede parecer poco hoy, pero en un año te transforma por completo."
+            ],
+            clima_tiempo: [
+                "Aunque no tengo un termómetro en tu ventana, siempre es un clima perfecto para programar con una buena bebida caliente o fresca al lado.",
+                "Si el día está nublado o lluvioso, es la excusa ideal para quedarse creando proyectos geniales en la computadora.",
+                "Recuerda tomar agua y descansar la vista unos minutos si llevas mucho tiempo frente a la pantalla."
+            ],
+            gratitud_despedida: [
+                "¡De nada! Para eso estoy aquí. Si se te ocurre algo más, solo escríbelo.",
+                "¡Con mucho gusto! Me encanta poder ayudarte. ¿Quieres probar algo más?",
+                "¡Un placer! Aquí seguiré cuando me necesites. ¡Mucho éxito con lo que estás haciendo!",
+                "¡No hay de qué! Si quieres generar una imagen o probar algún código, dime cuando quieras.",
+                "¡Hasta pronto! Tus conversaciones quedan guardadas en la barra lateral para cuando regreses."
+            ],
+            respuestas_generales: [
+                "¡Qué tema tan interesante! Desde mi perspectiva, la clave está en combinar creatividad con estructura. ¿Te gustaría que profundicemos en algún punto específico?",
+                "Entiendo perfectamente lo que planteas. Si quieres, podemos abordarlo paso a paso o puedo darte ejemplos prácticos para aplicarlo hoy mismo.",
+                "Esa es una excelente pregunta. Muchas veces la mejor solución es empezar por lo más sencillo e ir iterando sobre la marcha.",
+                "¡Me encanta esa idea! Podemos darle forma juntos. ¿Prefieres que te dé una explicación detallada, una lista de ideas o un ejemplo en código?",
+                "Interesante punto de vista. En casos así, analizar diferentes ángulos siempre abre nuevas posibilidades.",
+                "¡Claro que sí! Estoy procesando tu idea y veo varias formas geniales de desarrollarla. Dime qué enfoque te atrae más.",
+                "Totalmente de acuerdo. A veces lo más efectivo es ir directo al grano y probar qué funciona mejor en la práctica.",
+                "¡Buenísima observación! Si quieres, también puedo crear una ilustración relacionada con esto o escribir un pequeño script para demostrarlo.",
+                "Esa es una gran iniciativa. Recuerda que puedes pedirme que dibuje cualquier escena o escriba código en HTML, CSS, JS o Python.",
+                "Lo tengo claro. Si deseas que organice esta información en pasos accionables o en un resumen ejecutivo, solo pídemelo.",
+                "¡Fascinante! Me gusta cómo piensas. ¿Qué te parece si exploramos las ventajas y posibles retos de esa idea?",
+                "Por supuesto. Estoy aquí para ayudarte a estructurar tus pensamientos y convertirlos en resultados concretos.",
+                "¡Vaya, qué buen planteamiento! Si tuvieras que elegir una prioridad dentro de eso, ¿cuál sería?",
+                "Me parece un camino muy acertado. La constancia y la experimentación siempre dan buenos frutos.",
+                "¡Qué buena charla! Sigue contándome más detalles si quieres que te dé recomendaciones más personalizadas."
+            ]
+        };
+
+        // =========================================================================
+        // 2. ESTADO DE LA APLICACIÓN Y LOCALSTORAGE
+        // =========================================================================
+        const STORAGE_KEY = 'copilot_clone_conversations_v1';
+        const GALLERY_KEY = 'copilot_clone_gallery_v1';
+        const THEME_KEY = 'copilot_clone_theme_v1';
+
+        let conversations = [];
+        let currentChatId = null;
+        let savedImages = [];
+        let isSidebarOpen = window.innerWidth >= 768;
+        let isRecording = false;
+        let voiceTimeout = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadThemeFromStorage();
+            loadFromStorage();
+            renderSidebarList();
+
+            if (conversations.length > 0) {
+                loadConversation(conversations[0].id);
+            } else {
+                createNewConversation(false);
+            }
+
+            updateSidebarLayout();
+        });
+
+        function loadThemeFromStorage() {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+            } else {
+                document.body.classList.remove('light-mode');
+            }
+            updateThemeButtonUI();
+        }
+
+        function updateThemeButtonUI() {
+            const isLight = document.body.classList.contains('light-mode');
+            const themeText = document.getElementById('themeText');
+            if (themeText) {
+                themeText.textContent = isLight ? 'Modo Oscuro' : 'Modo Claro';
+            }
+        }
+
+        function toggleTheme() {
+            const isLightNow = document.body.classList.toggle('light-mode');
+            localStorage.setItem(THEME_KEY, isLightNow ? 'light' : 'dark');
+            updateThemeButtonUI();
+            showToast(isLightNow ? 'Modo claro activado' : 'Modo oscuro activado');
+        }
+
+        function loadFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                conversations = raw ? JSON.parse(raw) : [];
+                const rawImg = localStorage.getItem(GALLERY_KEY);
+                savedImages = rawImg ? JSON.parse(rawImg) : [];
+            } catch (e) {
+                console.error("Error leyendo localStorage:", e);
+                conversations = [];
+                savedImages = [];
+            }
+        }
+
+        function saveToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(conversations));
+                localStorage.setItem(GALLERY_KEY, JSON.stringify(savedImages));
+            } catch (e) {
+                console.warn("No se pudo guardar en localStorage:", e);
+            }
+        }
+
+        // =========================================================================
+        // 3. GESTIÓN DE CONVERSACIONES (SIDEBAR + LOCALSTORAGE)
+        // =========================================================================
+        function createNewConversation(shouldFocus = true) {
+            const newId = 'chat_' + Date.now();
+            const newChat = {
+                id: newId,
+                title: 'Nueva conversación',
+                updatedAt: new Date().toISOString(),
+                messages: []
+            };
+            conversations.unshift(newChat);
+            saveToStorage();
+            renderSidebarList();
+            loadConversation(newId);
+
+            if (window.innerWidth < 768 && isSidebarOpen) {
+                toggleSidebar();
+            }
+            if (shouldFocus) {
+                document.getElementById('promptInput').focus();
+            }
+        }
+
+        function loadConversation(id) {
+            currentChatId = id;
+            const chat = conversations.find(c => c.id === id);
+            if (!chat) return;
+
+            renderSidebarList();
+            const wrapper = document.getElementById('messagesWrapper');
+            const welcome = document.getElementById('welcomeScreen');
+
+            Array.from(wrapper.children).forEach(child => {
+                if (child.id !== 'welcomeScreen') {
+                    child.remove();
+                }
+            });
+
+            if (chat.messages.length === 0) {
+                welcome.classList.remove('hidden');
+            } else {
+                welcome.classList.add('hidden');
+                chat.messages.forEach(msg => {
+                    appendMessageToDOM(msg, false);
+                });
+                scrollToBottom();
+            }
+        }
+
+        function deleteConversation(event, id) {
+            event.stopPropagation();
+            conversations = conversations.filter(c => c.id !== id);
+            saveToStorage();
+            renderSidebarList();
+
+            if (currentChatId === id) {
+                if (conversations.length > 0) {
+                    loadConversation(conversations[0].id);
+                } else {
+                    createNewConversation(false);
+                }
+            }
+            showToast('Conversación eliminada');
+        }
+
+        function clearAllHistory() {
+            conversations = [];
+            savedImages = [];
+            saveToStorage();
+            createNewConversation(false);
+            showToast('Historial borrado por completo');
+        }
+
+        function renderSidebarList() {
+            const listEl = document.getElementById('conversationList');
+            const badge = document.getElementById('chatCountBadge');
+            badge.textContent = conversations.length;
+            listEl.innerHTML = '';
+
+            conversations.forEach(chat => {
+                const isActive = chat.id === currentChatId;
+                const item = document.createElement('div');
+                item.onclick = () => {
+                    loadConversation(chat.id);
+                    if (window.innerWidth < 768) toggleSidebar();
+                };
+                item.className = `conv-item group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs cursor-pointer transition-all ${
+                    isActive
+                    ? 'active bg-white/15 text-white font-medium border border-white/15 shadow-sm'
+                    : 'text-slate-300 hover:bg-white/10 hover:text-white border border-transparent'
+                }`;
+
+                item.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                        <svg class="w-4 h-4 shrink-0 ${isActive ? 'conv-icon-active text-sky-400' : 'conv-icon-muted text-slate-400'}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/>
+                        </svg>
+                        <span class="truncate">${escapeHTML(chat.title)}</span>
+                    </div>
+                    <button onclick="deleteConversation(event, '${chat.id}')" title="Eliminar chat" class="conv-delete-btn opacity-0 group-hover:opacity-100 p-1 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-opacity cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        // =========================================================================
+        // 4. CONTROL DEL CAMPO DE ENTRADA (MICRÓFONO <-> FLECHA ENVIAR)
+        // =========================================================================
+        function handleInputChange(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 144) + 'px';
+
+            const hasText = textarea.value.trim().length > 0;
+            const actionBtn = document.getElementById('actionBtn');
+            const micIcon = document.getElementById('micIcon');
+            const sendIcon = document.getElementById('sendIcon');
+
+            if (hasText) {
+                micIcon.classList.add('hidden');
+                sendIcon.classList.remove('hidden');
+                actionBtn.classList.remove('mic-idle-btn', 'bg-white/10', 'text-slate-200', 'hover:bg-white/20');
+                actionBtn.classList.add('bg-gradient-to-tr', 'from-blue-600', 'to-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/30', 'hover:brightness-110');
+                actionBtn.title = "Enviar mensaje";
+            } else {
+                sendIcon.classList.add('hidden');
+                micIcon.classList.remove('hidden');
+                actionBtn.classList.remove('bg-gradient-to-tr', 'from-blue-600', 'to-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/30', 'hover:brightness-110');
+                actionBtn.classList.add('mic-idle-btn', 'bg-white/10', 'text-slate-200', 'hover:bg-white/20');
+                actionBtn.title = "Mandar audio";
+            }
+        }
+
+        function handleKeyDown(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                const input = document.getElementById('promptInput');
+                if (input.value.trim().length > 0) {
+                    sendMessage();
+                }
+            }
+        }
+
+        function handleActionClick() {
+            const input = document.getElementById('promptInput');
+            if (input.value.trim().length > 0) {
+                sendMessage();
+            } else {
+                toggleVoiceSimulation();
+            }
+        }
+
+        function toggleVoiceSimulation() {
+            if (isRecording) {
+                stopVoiceSimulation();
+                return;
+            }
+            isRecording = true;
+            const banner = document.getElementById('voiceRecordingBanner');
+            banner.classList.remove('hidden');
+
+            const samplePhrases = [
+                "Genera una imagen de un astronauta explorando un bosque luminoso",
+                "Haz un código en JavaScript para calcular números primos",
+                "Cuéntame un dato curioso sobre el océano",
+                "Crea un paisaje futurista al atardecer"
+            ];
+
+            voiceTimeout = setTimeout(() => {
+                const randomPhrase = samplePhrases[Math.floor(Math.random() * samplePhrases.length)];
+                const input = document.getElementById('promptInput');
+                input.value = randomPhrase;
+                handleInputChange(input);
+                stopVoiceSimulation();
+                showToast('Voz transcrita al campo de texto');
+            }, 2400);
+        }
+
+        function stopVoiceSimulation() {
+            isRecording = false;
+            clearTimeout(voiceTimeout);
+            document.getElementById('voiceRecordingBanner').classList.add('hidden');
+        }
+
+        function sendQuickPrompt(text) {
+            const input = document.getElementById('promptInput');
+            input.value = text;
+            handleInputChange(input);
+            sendMessage();
+        }
+
+        function insertPromptPrefix(prefix) {
+            const input = document.getElementById('promptInput');
+            input.value = prefix;
+            input.focus();
+            handleInputChange(input);
+        }
+
+        function toggleAttachMenu() {
+            document.getElementById('attachMenu').classList.toggle('hidden');
+        }
+
+        // =========================================================================
+        // 5. ENVÍO DE MENSAJES Y MOTOR DE RESPUESTAS INTELIGENTE
+        // =========================================================================
+        function sendMessage() {
+            const input = document.getElementById('promptInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = '';
+            input.style.height = 'auto';
+            handleInputChange(input);
+
+            const chat = conversations.find(c => c.id === currentChatId);
+            if (!chat) return;
+
+            if (chat.messages.length === 0) {
+                chat.title = text.length > 34 ? text.substring(0, 34) + '...' : text;
+                document.getElementById('welcomeScreen').classList.add('hidden');
+            }
+
+            const userMsg = {
+                role: 'user',
+                type: 'text',
+                content: text,
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+
+            chat.messages.push(userMsg);
+            chat.updatedAt = new Date().toISOString();
+
+            conversations = [chat, ...conversations.filter(c => c.id !== chat.id)];
+            saveToStorage();
+            renderSidebarList();
+            appendMessageToDOM(userMsg, true);
+
+            const typingId = showTypingIndicator(text);
+            const delay = isImageRequest(text) ? 1300 : (isCodeRequest(text) ? 900 : 600);
+
+            setTimeout(() => {
+                removeTypingIndicator(typingId);
+                const aiResponse = generateAIResponse(text);
+                chat.messages.push(aiResponse);
+                saveToStorage();
+                appendMessageToDOM(aiResponse, true);
+            }, delay);
+        }
+
+        function isImageRequest(text) {
+            const t = text.toLowerCase();
+            return /(genera|crea|dibuja|haz|diseña|pinta|ilustra).*(imagen|dibujo|ilustración|ilustracion|paisaje|foto|retrato|arte|cuadro|wallpaper|fondo)/i.test(t) ||
+                   t.startsWith('dibuja ') || t.startsWith('genera una imagen') || t.startsWith('crea una imagen');
+        }
+
+        function isCodeRequest(text) {
+            const t = text.toLowerCase();
+            return /(código|codigo|programa|script|función|funcion|html|css|javascript|python|java|c\+\+|react|sql|algoritmo|botón|boton|formulario|navbar)/i.test(t);
+        }
+
+        function generateAIResponse(prompt) {
+            const lower = prompt.toLowerCase();
+            const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            if (isImageRequest(lower)) {
+                const imageDataUrl = generateProceduralArtwork(prompt);
+                savedImages.unshift({ prompt, url: imageDataUrl, date: new Date().toLocaleDateString() });
+                if (savedImages.length > 12) savedImages.pop();
+                return {
+                    role: 'assistant',
+                    type: 'image',
+                    content: `Aquí tienes la imagen que he creado basada en tu descripción: **"${prompt}"**`,
+                    imageUrl: imageDataUrl,
+                    promptText: prompt,
+                    timestamp
+                };
+            }
+
+            if (isCodeRequest(lower)) {
+                const codeObj = generateCodeSnippet(prompt);
+                return {
+                    role: 'assistant',
+                    type: 'code',
+                    content: codeObj.explanation,
+                    language: codeObj.language,
+                    code: codeObj.code,
+                    timestamp
+                };
+            }
+
+            let replyText = "";
+
+            if (/^(hola|buenas|hey|qué tal|que tal|saludos|holi|buenos días|buenas tardes|buenas noches)/i.test(lower)) {
+                replyText = pickRandom(RESPONSES_DB.saludos);
+            } else if (/(quién eres|quien eres|qué eres|que eres|tu nombre|cómo te llamas|como te llamas)/i.test(lower)) {
+                replyText = pickRandom(RESPONSES_DB.identidad);
+            } else if (/(chiste|broma|hazme reír|hazme reir|gracioso)/i.test(lower)) {
+                replyText = pickRandom(RESPONSES_DB.chistes);
+            } else if (/(curioso|curiosidad|sabías que|sabias que|dato|espacio|universo|planeta|animal)/i.test(lower)) {
+                replyText = pickRandom(RESPONSES_DB.curiosidades);
+            } else if (/(tecnología|tecnologia|ia|inteligencia artificial|computadora|internet|web|software|windows)/i.test(lower)) {
+                replyText = pickRandom(RESPONSES_DB.tecnologia);
+            } else if (/(productividad|consejo|tip|estudiar|concentrar|trabajo|tiempo|organizar)/i.test(lower)) {
+                replyText = pickRandom(RESPONSES_DB.productividad);
+            } else if (/(motívame|motivame|frase|filosofía|filosofia|vida|éxito|exito|ánimo|animo)/i.test(lower)) {
+                replyText = pickRandom(RESPONSES_DB.filosofia_motivacion);
+            } else if (/(clima|tiempo|lluvia|sol|frío|frio|calor)/i.test(lower)) {
+                replyText = pickRandom(RESPONSES_DB.clima_tiempo);
+            } else if (/(gracias|muchas gracias|adiós|adios|nos vemos|chao|genial|excelente)/i.test(lower)) {
+                replyText = pickRandom(RESPONSES_DB.gratitud_despedida);
+            } else if (/(qué hora|que hora|fecha|qué día|que dia)/i.test(lower)) {
+                const now = new Date();
+                replyText = `Ahora mismo son las **${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}** del **${now.toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}**.`;
+            } else if (/^[\d\s\+\-\*\/\(\)\.]+$/.test(lower) && /[\+\-\*\/]/.test(lower)) {
+                try {
+                    const res = Function('"use strict";return (' + lower + ')')();
+                    replyText = `El resultado de \`${lower}\` es **${res}**.`;
+                } catch {
+                    replyText = pickRandom(RESPONSES_DB.respuestas_generales);
+                }
+            } else {
+                replyText = pickRandom(RESPONSES_DB.respuestas_generales);
+            }
+
+            return {
+                role: 'assistant',
+                type: 'text',
+                content: replyText,
+                timestamp
+            };
+        }
+
+        function pickRandom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        // =========================================================================
+        // 6. GENERADOR DE ARTE PROCEDURAL EN HTML5 CANVAS (IMÁGENES)
+        // =========================================================================
+        function generateProceduralArtwork(prompt) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 640;
+            canvas.height = 400;
+            const ctx = canvas.getContext('2d');
+            const p = prompt.toLowerCase();
+
+            if (p.includes('cyberpunk') || p.includes('ciudad') || p.includes('neón') || p.includes('neon') || p.includes('futur')) {
+                const sky = ctx.createLinearGradient(0, 0, 0, 400);
+                sky.addColorStop(0, '#090218');
+                sky.addColorStop(0.5, '#1e0b3b');
+                sky.addColorStop(1, '#3b0764');
+                ctx.fillStyle = sky;
+                ctx.fillRect(0, 0, 640, 400);
+
+                ctx.beginPath();
+                ctx.arc(480, 100, 52, 0, Math.PI * 2);
+                const moonGrad = ctx.createLinearGradient(480, 48, 480, 152);
+                moonGrad.addColorStop(0, '#f43f5e');
+                moonGrad.addColorStop(1, '#f59e0b');
+                ctx.fillStyle = moonGrad;
+                ctx.fill();
+
+                for (let i = 0; i < 18; i++) {
+                    const w = 35 + Math.random() * 45;
+                    const h = 110 + Math.random() * 210;
+                    const x = i * 38 - 10;
+                    const y = 400 - h;
+                    ctx.fillStyle = i % 2 === 0 ? '#0f172a' : '#111827';
+                    ctx.fillRect(x, y, w, h);
+
+                    ctx.strokeStyle = i % 3 === 0 ? '#ec4899' : '#38bdf8';
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(x, y, w, h);
+
+                    for (let wy = y + 12; wy < 380; wy += 16) {
+                        for (let wx = x + 6; wx < x + w - 8; wx += 10) {
+                            if (Math.random() > 0.35) {
+                                ctx.fillStyle = Math.random() > 0.5 ? '#38bdf8' : '#f472b6';
+                                ctx.fillRect(wx, wy, 5, 8);
+                            }
+                        }
+                    }
+                }
+                ctx.strokeStyle = 'rgba(186, 230, 253, 0.25)';
+                ctx.lineWidth = 1;
+                for (let r = 0; r < 90; r++) {
+                    const rx = Math.random() * 640;
+                    const ry = Math.random() * 400;
+                    ctx.beginPath();
+                    ctx.moveTo(rx, ry);
+                    ctx.lineTo(rx - 4, ry + 14);
+                    ctx.stroke();
+                }
+
+            } else if (p.includes('espacio') || p.includes('galaxia') || p.includes('astronauta') || p.includes('planeta') || p.includes('estrella')) {
+                const space = ctx.createRadialGradient(320, 200, 20, 320, 200, 420);
+                space.addColorStop(0, '#1e1b4b');
+                space.addColorStop(0.5, '#0f172a');
+                space.addColorStop(1, '#020617');
+                ctx.fillStyle = space;
+                ctx.fillRect(0, 0, 640, 400);
+
+                const neb = ctx.createRadialGradient(240, 180, 10, 240, 180, 190);
+                neb.addColorStop(0, 'rgba(168, 85, 247, 0.45)');
+                neb.addColorStop(0.6, 'rgba(56, 189, 248, 0.2)');
+                neb.addColorStop(1, 'transparent');
+                ctx.fillStyle = neb;
+                ctx.fillRect(0, 0, 640, 400);
+
+                for (let s = 0; s < 180; s++) {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${0.3 + Math.random() * 0.7})`;
+                    ctx.beginPath();
+                    ctx.arc(Math.random() * 640, Math.random() * 400, Math.random() * 1.8, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                const planetGrad = ctx.createLinearGradient(250, 120, 390, 280);
+                planetGrad.addColorStop(0, '#38bdf8');
+                planetGrad.addColorStop(0.5, '#6366f1');
+                planetGrad.addColorStop(1, '#1e1b4b');
+                ctx.beginPath();
+                ctx.arc(320, 200, 75, 0, Math.PI * 2);
+                ctx.fillStyle = planetGrad;
+                ctx.fill();
+
+                ctx.save();
+                ctx.translate(320, 200);
+                ctx.rotate(-0.35);
+                ctx.strokeStyle = 'rgba(244, 114, 182, 0.75)';
+                ctx.lineWidth = 8;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 145, 28, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+
+            } else if (p.includes('gato') || p.includes('perro') || p.includes('animal') || p.includes('robot')) {
+                const bg = ctx.createLinearGradient(0, 0, 640, 400);
+                bg.addColorStop(0, '#1e293b');
+                bg.addColorStop(1, '#0f172a');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, 640, 400);
+
+                ctx.beginPath();
+                ctx.arc(320, 210, 130, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.15)';
+                ctx.fill();
+
+                ctx.fillStyle = '#334155';
+                ctx.beginPath();
+                ctx.moveTo(235, 170); ctx.lineTo(255, 95); ctx.lineTo(300, 145); ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(405, 170); ctx.lineTo(385, 95); ctx.lineTo(340, 145); ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(320, 215, 90, 0, Math.PI * 2);
+                ctx.fillStyle = '#475569';
+                ctx.fill();
+
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath(); ctx.arc(288, 205, 14, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(352, 205, 14, 0, Math.PI * 2); ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath(); ctx.arc(292, 201, 5, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(356, 201, 5, 0, Math.PI * 2); ctx.fill();
+
+                ctx.fillStyle = '#f472b6';
+                ctx.beginPath();
+                ctx.moveTo(313, 230); ctx.lineTo(327, 230); ctx.lineTo(320, 239); ctx.fill();
+
+            } else {
+                const sky = ctx.createLinearGradient(0, 0, 0, 260);
+                sky.addColorStop(0, '#1e1b4b');
+                sky.addColorStop(0.45, '#9d174d');
+                sky.addColorStop(0.8, '#f97316');
+                sky.addColorStop(1, '#fde047');
+                ctx.fillStyle = sky;
+                ctx.fillRect(0, 0, 640, 260);
+
+                ctx.beginPath();
+                ctx.arc(320, 215, 48, 0, Math.PI * 2);
+                ctx.fillStyle = '#fef08a';
+                ctx.fill();
+
+                ctx.fillStyle = '#4c1d95';
+                ctx.beginPath();
+                ctx.moveTo(0, 260); ctx.lineTo(140, 130); ctx.lineTo(290, 230);
+                ctx.lineTo(440, 115); ctx.lineTo(640, 250); ctx.lineTo(640, 260);
+                ctx.fill();
+
+                ctx.fillStyle = '#1e1b4b';
+                ctx.beginPath();
+                ctx.moveTo(0, 260); ctx.lineTo(90, 175); ctx.lineTo(220, 260);
+                ctx.moveTo(360, 260); ctx.lineTo(520, 155); ctx.lineTo(640, 260);
+                ctx.fill();
+
+                const lake = ctx.createLinearGradient(0, 260, 0, 400);
+                lake.addColorStop(0, '#fb923c');
+                lake.addColorStop(0.4, '#4c1d95');
+                lake.addColorStop(1, '#090d16');
+                ctx.fillStyle = lake;
+                ctx.fillRect(0, 260, 640, 140);
+
+                ctx.fillStyle = 'rgba(254, 240, 138, 0.35)';
+                for (let y = 270; y < 390; y += 12) {
+                    const w = 90 - (y - 260) * 0.45;
+                    ctx.fillRect(320 - w / 2 + Math.sin(y) * 8, y, w, 3);
+                }
+            }
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+            ctx.font = '600 12px Inter, sans-serif';
+            ctx.fillText('Copilot Image Creator', 16, 384);
+
+            return canvas.toDataURL('image/png');
+        }
+
+        // =========================================================================
+        // 7. GENERADOR DE CÓDIGO INTELIGENTE
+        // =========================================================================
+        function generateCodeSnippet(prompt) {
+            const p = prompt.toLowerCase();
+
+            if (p.includes('python')) {
+                return {
+                    language: 'python',
+                    explanation: 'Aquí tienes un script limpio y comentado en **Python** listo para ejecutar:',
+                    code: `# Script generado por Microsoft Copilot
+def analizar_datos(numeros):
+    """Calcula estadísticas básicas de una lista de números."""
+    if not numeros:
+        return None
+
+    total = sum(numeros)
+    promedio = total / len(numeros)
+    maximo = max(numeros)
+
+    return {
+        "total": total,
+        "promedio": round(promedio, 2),
+        "maximo": maximo
     }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      overflow: hidden;
-      user-select: none;
-    }
+datos = [12, 45, 78, 23, 56, 89]
+resultado = analizar_datos(datos)
+print(f"Resultados del análisis: {resultado}")`
+                };
+            }
 
-    .copilot-shell {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100%;
-    }
+            if (p.includes('javascript') || p.includes('js') || p.includes('función') || p.includes('funcion')) {
+                return {
+                    language: 'javascript',
+                    explanation: 'Aquí tienes el código en **JavaScript moderno (ES6+)** con manejo asíncrono:',
+                    code: `// Función generada por Microsoft Copilot
+async function obtenerDatosUsuario(usuarioId) {
+    try {
+        console.log(\`Cargando perfil #\${usuarioId}...\`);
 
-    .copilot-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 12px;
-      background: #f1f5f9;
-      border-bottom: 1px solid #e2e8f0;
-    }
+        const respuesta = await new Promise(resolve =>
+            setTimeout(() => resolve({
+                id: usuarioId,
+                nombre: "Alex Rivera",
+                rol: "Desarrollador Full-Stack",
+                activo: true
+            }), 500)
+        );
 
-    .copilot-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #1e293b;
+        return respuesta;
+    } catch (error) {
+        console.error("Error al obtener datos:", error);
     }
+}
 
-    .copilot-badge {
-      font-size: 10px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(0, 103, 192, 0.12);
-      color: #0067c0;
-    }
+obtenerDatosUsuario(101).then(user => console.log(user));`
+                };
+            }
 
-    .copilot-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .copilot-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #1e293b;
-      font-size: 11px;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease;
-    }
-
-    .copilot-btn:hover {
-      background: #e2e8f0;
-    }
-
-    .copilot-viewport {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      height: 100%;
-      background: #ffffff;
-    }
-
-    #copilot-iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-      background: #ffffff;
-    }
-
-    .copilot-statusbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 4px 12px;
-      background: #f1f5f9;
-      border-top: 1px solid #e2e8f0;
-      font-size: 11px;
-      color: #475569;
-    }
-
-    .copilot-url {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-  </style>
+            return {
+                language: 'html',
+                explanation: 'Aquí tienes el código completo en **HTML y CSS** listo para usar. Puedes copiarlo o abrir su **Vista previa** directa:',
+                code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    font-family: system-ui, sans-serif;
+    color: white;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 28px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+  .btn {
+    margin-top: 16px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .btn:hover { transform: scale(1.05); }
+</style>
 </head>
 <body>
-  <div class="copilot-shell">
-    <div class="copilot-toolbar">
-      <div class="copilot-brand">
-        <span>✨</span>
-        <span>Microsoft Copilot</span>
-        <span class="copilot-badge">IFRAME</span>
-      </div>
-
-      <div class="copilot-actions">
-        <button id="btn-reload" class="copilot-btn" type="button" title="Recargar Copilot">
-          <span>↻</span>
-          <span>Recargar</span>
-        </button>
-        <a
-          class="copilot-btn"
-          href="https://copilot.microsoft.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Abrir en pestaña nueva"
-        >
-          <span>↗</span>
-          <span>Pestaña externa</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="copilot-viewport">
-      <iframe
-        id="copilot-iframe"
-        src="https://copilot.microsoft.com"
-        title="Microsoft Copilot"
-        allow="clipboard-read; clipboard-write; microphone"
-        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-      ></iframe>
-    </div>
-
-    <div class="copilot-statusbar">
-      <span id="status-url" class="copilot-url">https://copilot.microsoft.com</span>
-      <span id="status-state">Cargando...</span>
-    </div>
+  <div class="card">
+    <h2>Componente Copilot</h2>
+    <p style="color:#cbd5e1; font-size:14px;">Diseño moderno con efecto cristal y degradados suaves.</p>
+    <button class="btn" onclick="this.innerText='¡Activado! ✨'">Explorar</button>
   </div>
+</body>
+</html>`
+            };
+        }
 
-  <script>
-    const COPILOT_URL = "https://copilot.microsoft.com";
-    const iframeEl = document.getElementById("copilot-iframe");
-    const btnReload = document.getElementById("btn-reload");
-    const statusStateEl = document.getElementById("status-state");
+        // =========================================================================
+        // 8. RENDERIZADO DE MENSAJES EN EL DOM
+        // =========================================================================
+        function appendMessageToDOM(msg, animate = true) {
+            const wrapper = document.getElementById('messagesWrapper');
+            const div = document.createElement('div');
+            div.className = `flex w-full ${msg.role === 'user' ? 'justify-end' : 'justify-start'} ${animate ? 'msg-anim' : ''}`;
 
-    btnReload.addEventListener("click", () => {
-      statusStateEl.textContent = "Recargando...";
-      iframeEl.src = COPILOT_URL;
-    });
+            if (msg.role === 'user') {
+                div.innerHTML = `
+                    <div class="user-bubble max-w-[82%] sm:max-w-[72%] rounded-2xl rounded-tr-sm px-4 py-3 bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-lg border border-white/15 text-sm leading-relaxed">
+                        <div class="whitespace-pre-wrap break-words">${escapeHTML(msg.content)}</div>
+                        <div class="user-bubble-time text-[10px] text-blue-100/80 text-right mt-1">${msg.timestamp || ''}</div>
+                    </div>
+                `;
+            } else {
+                let extraContent = '';
 
-    iframeEl.addEventListener("load", () => {
-      statusStateEl.textContent = "Listo";
-    });
-  </script>
+                if (msg.type === 'image' && msg.imageUrl) {
+                    extraContent = `
+                        <div class="mt-3 rounded-2xl overflow-hidden border border-slate-300/30 bg-slate-950 shadow-xl">
+                            <img src="${msg.imageUrl}" alt="Imagen generada por Copilot" class="w-full max-w-md h-auto block">
+                            <div class="p-2.5 bg-slate-900/90 flex items-center justify-between gap-2">
+                                <span class="text-[11px] text-slate-200 truncate">Generado con Copilot Canvas</span>
+                                <a href="${msg.imageUrl}" download="copilot-art-${Date.now()}.png" class="px-3 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-medium transition-colors flex items-center gap-1.5 shrink-0">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+                                    </svg>
+                                    <span>Descargar PNG</span>
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                } else if (msg.type === 'code' && msg.code) {
+                    const codeId = 'code_' + Math.random().toString(36).substring(2, 9);
+                    const previewBtn = msg.language === 'html'
+                        ? `<button onclick="previewHTMLCode('${codeId}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-medium transition-colors cursor-pointer">Vista previa</button>`
+                        : '';
+
+                    extraContent = `
+                        <div class="mt-3 rounded-2xl overflow-hidden border border-slate-700 bg-[#0d1017] shadow-xl">
+                            <div class="px-3.5 py-2 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between">
+                                <span class="text-xs font-mono uppercase text-sky-400 font-semibold">${escapeHTML(msg.language)}</span>
+                                <div class="flex items-center gap-2">
+                                    ${previewBtn}
+                                    <button onclick="copyCodeBlock('${codeId}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 text-[11px] font-medium transition-colors flex items-center gap-1 cursor-pointer">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184"/>
+                                        </svg>
+                                        <span>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <pre class="p-3.5 overflow-x-auto text-xs font-mono text-slate-100 leading-relaxed"><code id="${codeId}">${escapeHTML(msg.code)}</code></pre>
+                        </div>
+                    `;
+                }
+
+                div.innerHTML = `
+                    <div class="flex items-start gap-3 max-w-[92%] sm:max-w-[84%]">
+                        <div class="w-8 h-8 rounded-xl glass-panel flex items-center justify-center shrink-0 mt-0.5">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 3C7.5 3 4 6.2 4 10.5C4 13.5 5.8 16 8.5 17.2L7 20.5C6.8 21 7.3 21.4 7.8 21.1L12.5 18.2C16.8 17.9 20 14.6 20 10.5C20 6.2 16.5 3 12 3Z" fill="#38BDF8"/>
+                                <path d="M14.5 5.5C11.2 5.5 8.5 7.9 8.5 11C8.5 14.1 11.2 16.5 14.5 16.5C17.8 16.5 20.5 14.1 20.5 11C20.5 7.9 17.8 5.5 14.5 5.5Z" fill="#818CF8"/>
+                            </svg>
+                        </div>
+                        <div class="assistant-bubble glass-panel rounded-2xl rounded-tl-sm px-4 py-3 text-sm leading-relaxed shadow-lg flex-1 min-w-0">
+                            <div class="break-words">${formatMarkdownSimple(msg.content)}</div>
+                            ${extraContent}
+                            <div class="assistant-meta flex items-center justify-between mt-2 pt-1.5 border-t border-white/10 text-[10px] text-slate-400">
+                                <span>Copilot · ${msg.timestamp || ''}</span>
+                                <button onclick="copyTextRaw(this)" data-text="${escapeAttr(msg.content)}" class="copy-reply-btn hover:text-white transition-colors font-medium cursor-pointer">Copiar respuesta</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            wrapper.appendChild(div);
+            scrollToBottom();
+        }
+
+        function showTypingIndicator(promptText) {
+            const id = 'typing_' + Date.now();
+            const wrapper = document.getElementById('messagesWrapper');
+            const label = isImageRequest(promptText)
+                ? 'Creando tu imagen en lienzo digital...'
+                : (isCodeRequest(promptText) ? 'Escribiendo y estructurando el código...' : 'Copilot está escribiendo...');
+
+            const div = document.createElement('div');
+            div.id = id;
+            div.className = 'flex items-start gap-3 msg-anim';
+            div.innerHTML = `
+                <div class="w-8 h-8 rounded-xl glass-panel flex items-center justify-center shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-500 animate-ping"></span>
+                </div>
+                <div class="assistant-bubble glass-panel rounded-2xl px-4 py-2.5 text-xs flex items-center gap-2">
+                    <span>${label}</span>
+                </div>
+            `;
+            wrapper.appendChild(div);
+            scrollToBottom();
+            return id;
+        }
+
+        function removeTypingIndicator(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function scrollToBottom() {
+            const container = document.getElementById('chatContainer');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // =========================================================================
+        // 9. UTILIDADES UI (SIDEBAR, MODALES, COPIADO, TEMA)
+        // =========================================================================
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobileOverlay');
+            const promptWrapper = document.getElementById('promptWrapper');
+
+            isSidebarOpen = !isSidebarOpen;
+
+            if (window.innerWidth < 768) {
+                if (isSidebarOpen) {
+                    sidebar.classList.remove('-translate-x-full');
+                    overlay.classList.remove('hidden');
+                } else {
+                    sidebar.classList.add('-translate-x-full');
+                    overlay.classList.add('hidden');
+                }
+            } else {
+                if (isSidebarOpen) {
+                    sidebar.classList.remove('md:hidden');
+                    promptWrapper.classList.add('md:left-72');
+                } else {
+                    sidebar.classList.add('md:hidden');
+                    promptWrapper.classList.remove('md:left-72');
+                }
+            }
+        }
+
+        function updateSidebarLayout() {
+            const promptWrapper = document.getElementById('promptWrapper');
+            if (window.innerWidth >= 768 && isSidebarOpen) {
+                promptWrapper.classList.add('md:left-72');
+            } else {
+                promptWrapper.classList.remove('md:left-72');
+            }
+        }
+
+        window.addEventListener('resize', updateSidebarLayout);
+
+        function openModal(type) {
+            const modal = document.getElementById('customModal');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+
+            if (type === 'discover') {
+                title.textContent = 'Descubre lo que Copilot puede hacer';
+                body.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div onclick="closeModal(); sendQuickPrompt('Genera una imagen de una galaxia espiral con planetas brillantes')" class="modal-option-card p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer transition-all">
+                            <div class="font-semibold text-sky-500 mb-1">🌌 Arte Espacial</div>
+                            <p class="modal-option-desc text-xs text-slate-300">Crea ilustraciones de planetas, nebulosas y estrellas al instante.</p>
+                        </div>
+                        <div onclick="closeModal(); sendQuickPrompt('Escribe un código en Python para analizar una lista de números')" class="modal-option-card p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer transition-all">
+                            <div class="font-semibold text-emerald-500 mb-1">🐍 Scripts en Python</div>
+                            <p class="modal-option-desc text-xs text-slate-300">Genera funciones limpias, comentadas y listas para ejecutar.</p>
+                        </div>
+                        <div onclick="closeModal(); sendQuickPrompt('Dibuja un gato futurista con ojos de neón')" class="modal-option-card p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer transition-all">
+                            <div class="font-semibold text-pink-500 mb-1">🐱 Personajes Digitales</div>
+                            <p class="modal-option-desc text-xs text-slate-300">Pide ilustraciones de mascotas o personajes estilizados.</p>
+                        </div>
+                        <div onclick="closeModal(); sendQuickPrompt('Dame 3 consejos de productividad para estudiar mejor')" class="modal-option-card p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer transition-all">
+                            <div class="font-semibold text-amber-500 mb-1">⚡ Productividad</div>
+                            <p class="modal-option-desc text-xs text-slate-300">Organiza tus ideas, proyectos y hábitos diarios.</p>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'library') {
+                title.textContent = 'Biblioteca de Imágenes Generadas';
+                if (savedImages.length === 0) {
+                    body.innerHTML = `<p class="modal-option-desc text-center text-slate-400 py-8">Aún no has generado imágenes. Pídeme que dibuje algo para guardarlo aquí.</p>`;
+                } else {
+                    body.innerHTML = `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${savedImages.map(img => `
+                                <div class="modal-option-card rounded-2xl overflow-hidden border border-white/10 bg-black/20">
+                                    <img src="${img.url}" class="w-full h-36 object-cover">
+                                    <div class="p-2.5 text-xs">
+                                        <div class="truncate font-medium">${escapeHTML(img.prompt)}</div>
+                                        <div class="modal-option-desc text-[10px] text-slate-400 mt-0.5">${img.date}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function previewHTMLCode(codeId) {
+            const codeEl = document.getElementById(codeId);
+            if (!codeEl) return;
+            const rawCode = codeEl.textContent;
+
+            const modal = document.getElementById('customModal');
+            document.getElementById('modalTitle').textContent = 'Vista previa en vivo (HTML/CSS)';
+            document.getElementById('modalBody').innerHTML = `
+                <iframe class="w-full h-80 rounded-2xl border border-slate-300 bg-slate-900" srcdoc="${escapeAttr(rawCode)}"></iframe>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyCodeBlock(codeId) {
+            const el = document.getElementById(codeId);
+            if (!el) return;
+            copyToClipboardFallback(el.textContent);
+            showToast('Código copiado al portapapeles');
+        }
+
+        function copyTextRaw(btn) {
+            const txt = btn.getAttribute('data-text');
+            copyToClipboardFallback(txt);
+            showToast('Respuesta copiada');
+        }
+
+        function copyToClipboardFallback(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Error al copiar:', err);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escapeAttr(str) {
+            return String(str).replace(/"/g, '&quot;');
+        }
+
+        function formatMarkdownSimple(str) {
+            let safe = escapeHTML(str);
+            safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            safe = safe.replace(/`(.*?)`/g, '<code class="inline-code px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs text-sky-300">$1</code>');
+            return safe.replace(/\n/g, '<br>');
+        }
+    </script>
 </body>
 </html>
