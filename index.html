@@ -3424,10 +3424,10 @@
         <button id="task-view-btn" class="taskbar-btn" title="Vista de tareas" aria-label="Vista de tareas">
           <img src="public/img/taskbar/task-view.png" alt="Vista de tareas">
         </button>
-        <button class="taskbar-btn" title="Teams" aria-label="Teams">
+        <button class="taskbar-btn" data-open-app="teams" title="Teams" aria-label="Teams">
           <img src="public/img/taskbar/teams.png" alt="Teams">
         </button>
-        <button class="taskbar-btn" title="Copilot" aria-label="Copilot">
+        <button class="taskbar-btn" data-open-app="copilot" title="Copilot" aria-label="Copilot">
           <img src="public/img/taskbar/copilot.svg" alt="Copilot">
         </button>
         <button class="taskbar-btn" data-open-app="edge" title="Microsoft Edge" aria-label="Microsoft Edge">
@@ -3497,6 +3497,8 @@
     ];
 
     const APPS_REGISTRY = [
+      { id: "teams", name: "Teams", icon: "public/img/taskbar/teams.png", fallbackIcon: "public/img/taskbar/home.png", src: "src/components/apps/teams/index.html" },
+      { id: "copilot", name: "Copilot", icon: "public/img/taskbar/copilot.svg", fallbackIcon: "public/img/taskbar/home.png", src: "src/components/apps/copilot/index.html" },
       { id: "explorer", name: "Explorador", icon: "public/img/taskbar/explorer.png", fallbackIcon: "public/img/taskbar/explorer.png", src: "src/components/apps/explorer/index.html" },
       { id: "edge", name: "Microsoft Edge", icon: "public/img/apps/icons/edge.png", fallbackIcon: "public/img/taskbar/edge.png", src: "src/components/apps/edge/index.html" },
       { id: "notepad", name: "Notepad", icon: "public/img/apps/icons/notepad.png", fallbackIcon: "public/img/taskbar/home.png", src: "src/components/apps/notepad/index.html" },
@@ -3607,7 +3609,6 @@
       let cascadeOffset = 0;
       let activeSettingsSection = "personalisation";
 
-      // Cargar datos guardados del OOBE si existen (respeta el nombre puesto en el setup)
       try {
         const savedOobe = JSON.parse(localStorage.getItem(OOBE_DATA_KEY) || "null");
         if (savedOobe && typeof savedOobe === "object") {
@@ -3644,7 +3645,6 @@
         }
       }
 
-      /* ==================== STARTUP & OOBE FLOW ==================== */
       const STARTUP_DURATION_MS = 2000;
       let startupTimerId = null;
 
@@ -4130,7 +4130,6 @@
         });
       }
 
-      /* ==================== WIDGETS BOARD SYNC & EVENTS ==================== */
       function syncWidgetsBoardData() {
         const now = new Date();
         const wbClock = document.getElementById("wb-clock-title");
@@ -4946,7 +4945,6 @@
 
       window.closeWin11SystemPanels = closeSystemPanels;
 
-      /* ==================== EVENTOS DE LA FLECHITA DE BANDEJA ==================== */
       if (trayChevronBtn && trayOverflowMenu) {
         trayChevronBtn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -4976,7 +4974,6 @@
         });
       }
 
-      /* ==================== EVENTOS DEL CLUSTER Y QUICK SETTINGS ==================== */
       if (trayClusterBtn && quickSettingsFlyout) {
         trayClusterBtn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -5052,7 +5049,6 @@
         applySystemDisplayAndTheme();
       });
 
-      /* ==================== CALENDARIO ==================== */
       const todayRef = new Date();
       let calYear = todayRef.getFullYear();
       let calMonth = todayRef.getMonth();
@@ -5178,7 +5174,6 @@
         renderCalendarFlyout();
       });
 
-      /* ==================== VENTANAS Y TASKBAR ==================== */
       function syncTaskbarAndTaskView() {
         document.querySelectorAll(".taskbar-btn[data-open-app]").forEach((btn) => {
           const appId = btn.dataset.openApp;
