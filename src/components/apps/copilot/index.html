@@ -9,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Fuente principal Inter y fondo desde la raíz del proyecto */
         body {
             font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: #090d16;
@@ -24,7 +23,6 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* Scrollbar personalizada */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -40,7 +38,6 @@
             background: rgba(148, 163, 184, 0.55);
         }
 
-        /* Superficies Glassmorphism en Modo Oscuro */
         .glass-panel {
             background: rgba(15, 23, 42, 0.78);
             backdrop-filter: blur(18px);
@@ -62,9 +59,7 @@
             box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.75), 0 0 18px rgba(56, 189, 248, 0.25);
         }
 
-        /* =====================================================================
-           MODO CLARO CON ALTO CONTRASTE EN TODOS LOS TEXTOS, BOTONES Y PANELES
-           ===================================================================== */
+        /* Modo claro de alto contraste */
         body.light-mode {
             background-color: #e2e8f0;
             background-image:
@@ -72,13 +67,6 @@
                 url('public/img/apps/copilot/background/background-image.jpg'),
                 linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
             color: #0f172a;
-        }
-
-        body.light-mode ::-webkit-scrollbar-thumb {
-            background: rgba(71, 85, 105, 0.35);
-        }
-        body.light-mode ::-webkit-scrollbar-thumb:hover {
-            background: rgba(51, 65, 85, 0.55);
         }
 
         body.light-mode .glass-panel {
@@ -113,56 +101,38 @@
             background-clip: initial;
             color: #0f172a;
         }
-        body.light-mode #welcomeSubtitle {
-            color: #334155;
+        body.light-mode #welcomeSubtitle,
+        body.light-mode .suggestion-desc,
+        body.light-mode .sidebar-section-label,
+        body.light-mode .assistant-meta,
+        body.light-mode .copy-reply-btn,
+        body.light-mode .modal-option-desc {
+            color: #475569;
         }
 
-        body.light-mode .suggestion-card {
-            background: rgba(255, 255, 255, 0.95);
-            border: 1px solid #cbd5e1;
-            color: #0f172a;
-        }
-        body.light-mode .suggestion-card:hover {
+        body.light-mode .suggestion-card,
+        body.light-mode .modal-card {
             background: #ffffff;
-            border-color: #6366f1;
-        }
-        body.light-mode .suggestion-title {
+            border: 1px solid #cbd5e1;
             color: #0f172a;
-        }
-        body.light-mode .suggestion-desc {
-            color: #475569;
         }
 
-        body.light-mode .sidebar-brand-text {
-            color: #0f172a;
-        }
-        body.light-mode .sidebar-section-label {
-            color: #475569;
-        }
-        body.light-mode .sidebar-count-badge {
-            background: #e2e8f0;
-            color: #0f172a;
-            border: 1px solid #cbd5e1;
-        }
-        body.light-mode .nav-secondary-btn {
+        body.light-mode .nav-secondary-btn,
+        body.light-mode .sidebar-footer-btn,
+        body.light-mode .header-pill,
+        body.light-mode .header-icon-btn,
+        body.light-mode .modal-option-card {
             background: #f8fafc;
             color: #0f172a;
             border: 1px solid #cbd5e1;
         }
-        body.light-mode .nav-secondary-btn:hover {
-            background: #eef2ff;
-            border-color: #818cf8;
-            color: #1e1b4b;
-        }
 
         body.light-mode .conv-item {
             color: #1e293b;
-            border: 1px solid transparent;
         }
         body.light-mode .conv-item:hover {
             background: #f1f5f9;
             color: #0f172a;
-            border-color: #cbd5e1;
         }
         body.light-mode .conv-item.active {
             background: #e0e7ff;
@@ -170,74 +140,11 @@
             font-weight: 600;
             border: 1px solid #a5b4fc;
         }
-        body.light-mode .conv-icon-muted {
-            color: #475569;
-        }
-        body.light-mode .conv-icon-active {
-            color: #4338ca;
-        }
-        body.light-mode .conv-delete-btn {
-            color: #475569;
-        }
-        body.light-mode .conv-delete-btn:hover {
-            background: #fee2e2;
-            color: #b91c1c;
-        }
 
-        body.light-mode .sidebar-footer-btn {
-            color: #0f172a;
-            background: rgba(248, 250, 252, 0.85);
-            border: 1px solid #e2e8f0;
-        }
-        body.light-mode .sidebar-footer-btn:hover {
-            background: #f1f5f9;
-            border-color: #cbd5e1;
-        }
         body.light-mode .clear-history-btn {
             color: #b91c1c;
             background: rgba(254, 242, 242, 0.9);
             border: 1px solid #fecaca;
-        }
-        body.light-mode .clear-history-btn:hover {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        body.light-mode .header-pill,
-        body.light-mode .header-icon-btn {
-            background: rgba(255, 255, 255, 0.94);
-            color: #0f172a;
-            border: 1px solid #cbd5e1;
-        }
-        body.light-mode .header-icon-btn:hover {
-            background: #f1f5f9;
-        }
-
-        body.light-mode .input-util-btn {
-            color: #334155;
-        }
-        body.light-mode .input-util-btn:hover {
-            background: #f1f5f9;
-            color: #0f172a;
-        }
-        body.light-mode .mic-idle-btn {
-            background: #e2e8f0;
-            color: #1e293b;
-            border: 1px solid #cbd5e1;
-        }
-        body.light-mode .mic-idle-btn:hover {
-            background: #cbd5e1;
-            color: #0f172a;
-        }
-
-        body.light-mode .user-bubble {
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.45);
-        }
-        body.light-mode .user-bubble-time {
-            color: rgba(255, 255, 255, 0.88);
         }
 
         body.light-mode .assistant-bubble {
@@ -246,56 +153,18 @@
             border: 1px solid #cbd5e1;
             box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.09);
         }
-        body.light-mode .assistant-bubble strong {
-            color: #0f172a;
-        }
+
         body.light-mode .assistant-bubble code.inline-code {
             background: #e0e7ff;
             color: #3730a3;
         }
-        body.light-mode .assistant-meta {
-            color: #475569;
-            border-top-color: #e2e8f0;
-        }
-        body.light-mode .copy-reply-btn {
-            color: #334155;
-        }
-        body.light-mode .copy-reply-btn:hover {
-            color: #0f172a;
-        }
 
-        body.light-mode .modal-card {
-            background: #ffffff;
-            color: #0f172a;
+        body.light-mode .mic-idle-btn {
+            background: #e2e8f0;
+            color: #1e293b;
             border: 1px solid #cbd5e1;
         }
-        body.light-mode .modal-header {
-            border-bottom-color: #e2e8f0;
-        }
-        body.light-mode .modal-title {
-            color: #0f172a;
-        }
-        body.light-mode .modal-close-btn {
-            color: #475569;
-        }
-        body.light-mode .modal-close-btn:hover {
-            background: #f1f5f9;
-            color: #0f172a;
-        }
-        body.light-mode .modal-option-card {
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            color: #0f172a;
-        }
-        body.light-mode .modal-option-card:hover {
-            background: #eef2ff;
-            border-color: #818cf8;
-        }
-        body.light-mode .modal-option-desc {
-            color: #475569;
-        }
 
-        /* Animaciones */
         @keyframes pulseGlow {
             0%, 100% { transform: scale(1); opacity: 0.92; }
             50% { transform: scale(1.06); opacity: 1; }
@@ -326,105 +195,73 @@
 </head>
 <body class="antialiased h-screen w-screen overflow-hidden flex selection:bg-indigo-500/30 selection:text-indigo-200">
 
-    <!-- Overlay móvil para cerrar barra lateral -->
-    <div id="mobileOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-30 hidden md:hidden transition-opacity"></div>
+    <!-- Overlay móvil -->
+    <div id="mobileOverlay" class="fixed inset-0 bg-black/60 z-30 hidden md:hidden"></div>
 
-    <!-- BARRA LATERAL (SIDEBAR) -->
-    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-72 glass-panel flex flex-col justify-between transition-all duration-300 ease-in-out transform -translate-x-full md:translate-x-0 border-r shrink-0">
-
-        <!-- Top Sidebar: Header + Botón Nueva Conversación -->
+    <!-- BARRA LATERAL -->
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-72 glass-panel flex flex-col justify-between transition-transform duration-300 ease-in-out transform -translate-x-full md:translate-x-0 border-r shrink-0">
         <div class="p-3.5 flex flex-col gap-3">
             <div class="flex items-center justify-between px-1">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center shadow-inner border border-white/15">
+                    <div class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center border border-white/15">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
-                            <defs>
-                                <linearGradient id="cp1" x1="2" y1="4" x2="14" y2="20" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#38BDF8"/>
-                                    <stop offset="0.5" stop-color="#818CF8"/>
-                                    <stop offset="1" stop-color="#F472B6"/>
-                                </linearGradient>
-                                <linearGradient id="cp2" x1="10" y1="4" x2="22" y2="20" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#34D399"/>
-                                    <stop offset="0.5" stop-color="#38BDF8"/>
-                                    <stop offset="1" stop-color="#6366F1"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M12 3C7.5 3 4 6.2 4 10.5C4 13.5 5.8 16 8.5 17.2L7 20.5C6.8 21 7.3 21.4 7.8 21.1L12.5 18.2C16.8 17.9 20 14.6 20 10.5C20 6.2 16.5 3 12 3Z" fill="url(#cp1)" fill-opacity="0.88"/>
-                            <path d="M14.5 5.5C11.2 5.5 8.5 7.9 8.5 11C8.5 14.1 11.2 16.5 14.5 16.5C17.8 16.5 20.5 14.1 20.5 11C20.5 7.9 17.8 5.5 14.5 5.5Z" fill="url(#cp2)" fill-opacity="0.92"/>
+                            <path d="M12 3C7.5 3 4 6.2 4 10.5C4 13.5 5.8 16 8.5 17.2L7 20.5C6.8 21 7.3 21.4 7.8 21.1L12.5 18.2C16.8 17.9 20 14.6 20 10.5C20 6.2 16.5 3 12 3Z" fill="#38BDF8"/>
+                            <path d="M14.5 5.5C11.2 5.5 8.5 7.9 8.5 11C8.5 14.1 11.2 16.5 14.5 16.5C17.8 16.5 20.5 14.1 20.5 11C20.5 7.9 17.8 5.5 14.5 5.5Z" fill="#818CF8"/>
                         </svg>
                     </div>
-                    <span class="font-semibold text-base tracking-tight sidebar-brand-text">Copilot</span>
+                    <span class="font-semibold text-base tracking-tight">Copilot</span>
                 </div>
-                <button onclick="toggleSidebar()" title="Contraer barra lateral" class="p-2 rounded-xl input-util-btn transition-colors cursor-pointer">
+                <button id="collapseSidebarBtn" type="button" title="Contraer barra lateral" class="p-2 rounded-xl hover:bg-white/10 transition-colors cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12"/>
                     </svg>
                 </button>
             </div>
 
-            <!-- Botón + Nueva conversación -->
-            <button onclick="createNewConversation(true)" class="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:via-indigo-500 hover:to-purple-500 text-white font-medium text-sm shadow-lg shadow-indigo-950/30 border border-white/20 transition-all active:scale-[0.98] cursor-pointer">
+            <button id="newChatSidebarBtn" type="button" class="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:brightness-110 text-white font-medium text-sm shadow-lg border border-white/20 transition-all active:scale-[0.98] cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
                 </svg>
                 <span class="truncate">+ Nueva conversación</span>
             </button>
 
-            <!-- Botones de Navegación Secundaria -->
             <div class="grid grid-cols-2 gap-1.5 pt-1">
-                <button onclick="openModal('discover')" class="nav-secondary-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 transition-colors cursor-pointer">
-                    <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/>
-                    </svg>
+                <button id="discoverBtn" type="button" class="nav-secondary-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 transition-colors cursor-pointer">
+                    <span>🌐</span>
                     <span class="truncate">Descubre</span>
                 </button>
-                <button onclick="openModal('library')" class="nav-secondary-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 transition-colors cursor-pointer">
-                    <svg class="w-4 h-4 text-purple-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
-                    </svg>
+                <button id="libraryBtn" type="button" class="nav-secondary-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 transition-colors cursor-pointer">
+                    <span>🖼️</span>
                     <span class="truncate">Biblioteca</span>
                 </button>
             </div>
         </div>
 
-        <!-- Lista de Conversaciones Guardadas (Debajo del botón + Nueva conversación) -->
         <div class="flex-1 overflow-y-auto px-3 py-2">
             <div class="flex items-center justify-between px-2 mb-2">
                 <span class="sidebar-section-label text-[11px] font-semibold uppercase tracking-wider text-slate-400">Recientes</span>
-                <span id="chatCountBadge" class="sidebar-count-badge text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-slate-200">0</span>
+                <span id="chatCountBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10">0</span>
             </div>
-            <div id="conversationList" class="flex flex-col gap-1">
-                <!-- Renderizado dinámico desde localStorage -->
-            </div>
+            <div id="conversationList" class="flex flex-col gap-1"></div>
         </div>
 
-        <!-- Bottom Sidebar: Tema y Ajustes -->
         <div class="p-3 border-t border-white/10 flex flex-col gap-1.5">
-            <button onclick="toggleTheme()" class="sidebar-footer-btn flex items-center justify-between w-full px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 transition-colors cursor-pointer">
-                <div class="flex items-center gap-2.5">
-                    <svg id="themeIcon" class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591 1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
-                    </svg>
-                    <span id="themeText">Modo Claro / Oscuro</span>
-                </div>
+            <button id="themeToggleBtn" type="button" class="sidebar-footer-btn flex items-center justify-between w-full px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 transition-colors cursor-pointer">
+                <span id="themeText">Modo Claro / Oscuro</span>
+                <span>🌓</span>
             </button>
-            <button onclick="clearAllHistory()" class="clear-history-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
-                </svg>
+            <button id="clearHistoryBtn" type="button" class="clear-history-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer">
+                <span>🗑️</span>
                 <span>Borrar historial</span>
             </button>
         </div>
     </aside>
 
-    <!-- ÁREA PRINCIPAL DE CHAT -->
+    <!-- ÁREA PRINCIPAL -->
     <main class="flex-1 flex flex-col h-full relative min-w-0">
-
-        <!-- Barra Superior Flotante -->
         <header class="h-14 px-4 flex items-center justify-between z-20 shrink-0">
             <div class="flex items-center gap-2">
-                <button id="openSidebarBtn" onclick="toggleSidebar()" class="header-icon-btn p-2 rounded-xl glass-panel hover:bg-white/15 transition-colors cursor-pointer">
+                <button id="openSidebarBtn" type="button" class="header-icon-btn p-2 rounded-xl glass-panel hover:bg-white/15 transition-colors cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
                     </svg>
@@ -435,38 +272,19 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
-                <button onclick="createNewConversation(true)" class="header-icon-btn p-2 sm:px-3 sm:py-1.5 rounded-xl glass-panel hover:bg-white/15 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer">
-                    <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
-                    </svg>
-                    <span class="hidden sm:inline">+ Nuevo chat</span>
-                </button>
-            </div>
+            <button id="newChatHeaderBtn" type="button" class="header-icon-btn p-2 sm:px-3 sm:py-1.5 rounded-xl glass-panel hover:bg-white/15 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer">
+                <span>+</span>
+                <span class="hidden sm:inline">Nuevo chat</span>
+            </button>
         </header>
 
-        <!-- Contenedor Scrollable de Mensajes -->
         <div id="chatContainer" class="flex-1 overflow-y-auto px-4 sm:px-8 pt-2 pb-28 scroll-smooth">
             <div id="messagesWrapper" class="max-w-3xl mx-auto flex flex-col gap-5">
-
-                <!-- Pantalla de Bienvenida (Se oculta cuando hay mensajes) -->
                 <div id="welcomeScreen" class="flex flex-col items-center justify-center text-center my-auto pt-8 sm:pt-14 pb-6 msg-anim">
                     <div class="w-16 h-16 rounded-2xl glass-panel flex items-center justify-center mb-5 shadow-2xl copilot-logo-anim">
                         <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none">
-                            <defs>
-                                <linearGradient id="cpMain1" x1="2" y1="4" x2="14" y2="20" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#38BDF8"/>
-                                    <stop offset="0.5" stop-color="#818CF8"/>
-                                    <stop offset="1" stop-color="#F472B6"/>
-                                </linearGradient>
-                                <linearGradient id="cpMain2" x1="10" y1="4" x2="22" y2="20" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#34D399"/>
-                                    <stop offset="0.5" stop-color="#38BDF8"/>
-                                    <stop offset="1" stop-color="#6366F1"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M12 3C7.5 3 4 6.2 4 10.5C4 13.5 5.8 16 8.5 17.2L7 20.5C6.8 21 7.3 21.4 7.8 21.1L12.5 18.2C16.8 17.9 20 14.6 20 10.5C20 6.2 16.5 3 12 3Z" fill="url(#cpMain1)" fill-opacity="0.9"/>
-                            <path d="M14.5 5.5C11.2 5.5 8.5 7.9 8.5 11C8.5 14.1 11.2 16.5 14.5 16.5C17.8 16.5 20.5 14.1 20.5 11C20.5 7.9 17.8 5.5 14.5 5.5Z" fill="url(#cpMain2)" fill-opacity="0.95"/>
+                            <path d="M12 3C7.5 3 4 6.2 4 10.5C4 13.5 5.8 16 8.5 17.2L7 20.5C6.8 21 7.3 21.4 7.8 21.1L12.5 18.2C16.8 17.9 20 14.6 20 10.5C20 6.2 16.5 3 12 3Z" fill="#38BDF8"/>
+                            <path d="M14.5 5.5C11.2 5.5 8.5 7.9 8.5 11C8.5 14.1 11.2 16.5 14.5 16.5C17.8 16.5 20.5 14.1 20.5 11C20.5 7.9 17.8 5.5 14.5 5.5Z" fill="#818CF8"/>
                         </svg>
                     </div>
                     <h1 id="welcomeTitle" class="text-2xl sm:text-3xl font-semibold tracking-tight mb-2 bg-gradient-to-r from-white via-sky-100 to-indigo-200 bg-clip-text text-transparent">
@@ -476,50 +294,46 @@
                         Tu compañero de IA para conversar, programar código al instante o generar ilustraciones únicas.
                     </p>
 
-                    <!-- Tarjetas de Sugerencias Rápidas -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl text-left">
-                        <button onclick="sendQuickPrompt('Genera una imagen de una ciudad cyberpunk de neón bajo la lluvia')" class="suggestion-card glass-panel hover:bg-white/15 p-3.5 rounded-2xl transition-all group cursor-pointer flex items-start gap-3">
-                            <span class="p-2 rounded-xl bg-pink-500/20 text-pink-500 group-hover:scale-110 transition-transform">🎨</span>
+                        <button type="button" data-prompt="Genera una imagen de una ciudad cyberpunk de neón bajo la lluvia" class="suggestion-card glass-panel hover:bg-white/15 p-3.5 rounded-2xl transition-all cursor-pointer flex items-start gap-3">
+                            <span class="p-2 rounded-xl bg-pink-500/20 text-pink-500">🎨</span>
                             <div>
-                                <div class="suggestion-title text-xs font-semibold mb-0.5">Crear una imagen</div>
+                                <div class="text-xs font-semibold mb-0.5">Crear una imagen</div>
                                 <div class="suggestion-desc text-xs text-slate-300/80 line-clamp-1">Ciudad cyberpunk de neón bajo la lluvia</div>
                             </div>
                         </button>
 
-                        <button onclick="sendQuickPrompt('Haz un código en HTML y CSS de una tarjeta moderna con efecto cristal')" class="suggestion-card glass-panel hover:bg-white/15 p-3.5 rounded-2xl transition-all group cursor-pointer flex items-start gap-3">
-                            <span class="p-2 rounded-xl bg-sky-500/20 text-sky-500 group-hover:scale-110 transition-transform">💻</span>
+                        <button type="button" data-prompt="Haz un código en HTML de una calculadora moderna" class="suggestion-card glass-panel hover:bg-white/15 p-3.5 rounded-2xl transition-all cursor-pointer flex items-start gap-3">
+                            <span class="p-2 rounded-xl bg-sky-500/20 text-sky-500">💻</span>
                             <div>
-                                <div class="suggestion-title text-xs font-semibold mb-0.5">Escribir código</div>
-                                <div class="suggestion-desc text-xs text-slate-300/80 line-clamp-1">Tarjeta HTML/CSS con efecto glassmorphism</div>
+                                <div class="text-xs font-semibold mb-0.5">Escribir código</div>
+                                <div class="suggestion-desc text-xs text-slate-300/80 line-clamp-1">Calculadora moderna en HTML/CSS/JS</div>
                             </div>
                         </button>
 
-                        <button onclick="sendQuickPrompt('Cuéntame un dato curioso sobre el espacio y el universo')" class="suggestion-card glass-panel hover:bg-white/15 p-3.5 rounded-2xl transition-all group cursor-pointer flex items-start gap-3">
-                            <span class="p-2 rounded-xl bg-amber-500/20 text-amber-500 group-hover:scale-110 transition-transform">🌌</span>
+                        <button type="button" data-prompt="Cuéntame un dato curioso sobre el espacio y el universo" class="suggestion-card glass-panel hover:bg-white/15 p-3.5 rounded-2xl transition-all cursor-pointer flex items-start gap-3">
+                            <span class="p-2 rounded-xl bg-amber-500/20 text-amber-500">🌌</span>
                             <div>
-                                <div class="suggestion-title text-xs font-semibold mb-0.5">Explorar ideas</div>
+                                <div class="text-xs font-semibold mb-0.5">Explorar ideas</div>
                                 <div class="suggestion-desc text-xs text-slate-300/80 line-clamp-1">Dato curioso sobre el espacio y el universo</div>
                             </div>
                         </button>
 
-                        <button onclick="sendQuickPrompt('Dibuja un paisaje de montañas al atardecer con lago reflejando el cielo')" class="suggestion-card glass-panel hover:bg-white/15 p-3.5 rounded-2xl transition-all group cursor-pointer flex items-start gap-3">
-                            <span class="p-2 rounded-xl bg-emerald-500/20 text-emerald-500 group-hover:scale-110 transition-transform">🏔️</span>
+                        <button type="button" data-prompt="Dibuja un paisaje de bosque con lago reflejando el cielo" class="suggestion-card glass-panel hover:bg-white/15 p-3.5 rounded-2xl transition-all cursor-pointer flex items-start gap-3">
+                            <span class="p-2 rounded-xl bg-emerald-500/20 text-emerald-500">🌲</span>
                             <div>
-                                <div class="suggestion-title text-xs font-semibold mb-0.5">Ilustración artística</div>
-                                <div class="suggestion-desc text-xs text-slate-300/80 line-clamp-1">Paisaje de montañas al atardecer</div>
+                                <div class="text-xs font-semibold mb-0.5">Ilustración artística</div>
+                                <div class="suggestion-desc text-xs text-slate-300/80 line-clamp-1">Bosque con lago reflejando el cielo</div>
                             </div>
                         </button>
                     </div>
                 </div>
-
             </div>
         </div>
 
-        <!-- CAMPO DE ENTRADA (PROMPT BOX) ABAJO EN EL MEDIO A 5PX DEL BORDE INFERIOR -->
-        <div class="fixed left-0 md:left-72 right-0 z-20 flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-300" id="promptWrapper" style="bottom: 5px;">
+        <!-- CAMPO DE ENTRADA A 5PX DEL BORDE INFERIOR -->
+        <div id="promptWrapper" class="fixed left-0 md:left-72 right-0 z-20 flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-300" style="bottom: 5px;">
             <div class="w-full max-w-3xl pointer-events-auto">
-
-                <!-- Indicador de grabación de audio (oculto por defecto) -->
                 <div id="voiceRecordingBanner" class="hidden mb-2 mx-auto w-fit px-4 py-1.5 rounded-full glass-panel border border-sky-400/40 flex items-center gap-3 text-xs shadow-lg">
                     <div class="flex items-center gap-1 h-4">
                         <span class="w-1 bg-sky-500 rounded-full voice-bar"></span>
@@ -527,73 +341,64 @@
                         <span class="w-1 bg-purple-500 rounded-full voice-bar"></span>
                         <span class="w-1 bg-pink-500 rounded-full voice-bar"></span>
                     </div>
-                    <span>Escuchando voz... (Simulación de audio activa)</span>
-                    <button onclick="stopVoiceSimulation()" class="text-rose-500 hover:underline font-semibold ml-1 cursor-pointer">Detener</button>
+                    <span>Escuchando voz...</span>
+                    <button id="stopVoiceBtn" type="button" class="text-rose-500 hover:underline font-semibold ml-1 cursor-pointer">Detener</button>
                 </div>
 
-                <!-- Caja principal de entrada estilo Microsoft Copilot -->
-                <div class="glass-input rounded-[26px] p-1.5 sm:p-2 flex items-end gap-1.5 transition-all">
-
-                    <!-- Botón (+) Adjuntar / Acciones rápidas -->
+                <form id="promptForm" class="glass-input rounded-[26px] p-1.5 sm:p-2 flex items-end gap-1.5 transition-all">
                     <div class="relative">
-                        <button onclick="toggleAttachMenu()" title="Más opciones" class="input-util-btn w-10 h-10 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+                        <button id="attachBtn" type="button" title="Más opciones" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors shrink-0 cursor-pointer">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
                             </svg>
                         </button>
                         <div id="attachMenu" class="hidden absolute bottom-12 left-0 w-56 glass-panel rounded-2xl p-1.5 shadow-2xl z-30">
-                            <button onclick="insertPromptPrefix('Genera una imagen de: '); toggleAttachMenu();" class="nav-secondary-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-left transition-colors cursor-pointer">
+                            <button type="button" data-prefix="Genera una imagen de: " class="attach-prefix-btn nav-secondary-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-left transition-colors cursor-pointer">
                                 <span>🎨</span>
                                 <span>Generar imagen con IA</span>
                             </button>
-                            <button onclick="insertPromptPrefix('Escribe un código en '); toggleAttachMenu();" class="nav-secondary-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-left transition-colors cursor-pointer">
+                            <button type="button" data-prefix="Haz un código en HTML de " class="attach-prefix-btn nav-secondary-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-left transition-colors cursor-pointer">
                                 <span>💻</span>
                                 <span>Generar fragmento de código</span>
                             </button>
-                            <button onclick="sendQuickPrompt('Cuéntame un chiste bueno de programación'); toggleAttachMenu();" class="nav-secondary-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-left transition-colors cursor-pointer">
+                            <button type="button" data-quick="Cuéntame un chiste bueno de programación" class="attach-quick-btn nav-secondary-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-left transition-colors cursor-pointer">
                                 <span>😄</span>
                                 <span>Contar un chiste</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Textarea autoexpandible -->
                     <textarea
                         id="promptInput"
                         rows="1"
                         placeholder="Pregúntame cualquier cosa..."
                         class="flex-1 bg-transparent border-0 focus:ring-0 focus:outline-none text-sm sm:text-[15px] placeholder-slate-400 resize-none py-2.5 px-1 max-h-36 leading-relaxed"
-                        oninput="handleInputChange(this)"
-                        onkeydown="handleKeyDown(event)"
                     ></textarea>
 
-                    <!-- Botón Dinámico Derecha: Audio/Micrófono cuando está vacío -> Flechita arriba al escribir -->
                     <button
                         id="actionBtn"
-                        onclick="handleActionClick()"
+                        type="submit"
                         title="Usar micrófono"
                         class="mic-idle-btn w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 shrink-0 cursor-pointer"
                     >
-                        <svg id="micIcon" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg id="micIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/>
                         </svg>
-                        <svg id="sendIcon" class="w-5 h-5 hidden transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <svg id="sendIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5L12 3m0 0l7.5 7.5M12 3v18"/>
                         </svg>
                     </button>
-
-                </div>
+                </form>
             </div>
         </div>
-
     </main>
 
-    <!-- MODAL PARA DESCUBRE / BIBLIOTECA / VISTA PREVIA DE CÓDIGO -->
+    <!-- MODAL -->
     <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
         <div class="modal-card glass-panel w-full max-w-2xl rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[85vh] flex flex-col">
-            <div class="modal-header flex items-center justify-between pb-3 border-b border-white/10">
-                <h3 id="modalTitle" class="modal-title text-base font-semibold">Título</h3>
-                <button onclick="closeModal()" class="modal-close-btn p-1.5 rounded-xl transition-colors cursor-pointer">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                <h3 id="modalTitle" class="text-base font-semibold">Título</h3>
+                <button id="closeModalBtn" type="button" class="p-1.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
@@ -603,454 +408,183 @@
         </div>
     </div>
 
-    <!-- NOTIFICACIÓN TOAST -->
-    <div id="toast" class="fixed top-5 right-5 z-50 hidden px-4 py-2.5 rounded-2xl glass-panel text-xs font-medium shadow-xl transition-all">
+    <!-- TOAST -->
+    <div id="toast" class="fixed top-5 right-5 z-50 hidden px-4 py-2.5 rounded-2xl glass-panel text-xs font-medium shadow-xl">
         Mensaje copiado
     </div>
 
     <script>
-        // =========================================================================
-        // 1. BANCO MASIVO DE MÁS DE 260 RESPUESTAS VARIADAS POR CATEGORÍAS
-        // =========================================================================
-        const RESPONSES_DB = {
-            saludos: [
-                "¡Hola! Qué gusto saludarte. ¿En qué aventura creativa o técnica nos embarcaremos hoy?",
-                "¡Muy buenas! Aquí Copilot listo para ayudarte con ideas, código, imágenes o una buena charla.",
-                "¡Hola! ¿Cómo va tu día? Dime qué tienes en mente y lo resolvemos juntos.",
-                "¡Hey! Qué alegría verte por aquí. ¿Qué quieres crear o descubrir hoy?",
-                "¡Saludos! Estoy a tu completa disposición. Pregúntame lo que necesites.",
-                "¡Hola! Listo y con los motores encendidos. ¿Por dónde empezamos?",
-                "¡Buenas! Siempre es un buen momento para aprender algo nuevo o programar algo genial. ¿Qué hacemos?",
-                "¡Hola, hola! Soy Copilot. Puedo dibujar paisajes, escribir código en segundos o responder tus dudas.",
-                "¡Qué tal! Todo listo por aquí. Cuéntame, ¿en qué puedo echarte una mano?",
-                "¡Hola! Bienvenido de nuevo. ¿Tienes algún proyecto interesante entre manos hoy?",
-                "¡Qué alegría leerte! ¿Arrancamos con una idea nueva, una duda de código o un dibujo?",
-                "¡Hola! Aquí estoy, con café virtual listo. ¿Qué te trae por este chat hoy?",
-                "¡Buenas vibras! Dime qué necesitas y buscamos la mejor solución paso a paso.",
-                "¡Hola! ¿Qué tal estuvo tu jornada? Si quieres crear o resolver algo, este es el lugar.",
-                "¡Qué tal va todo por ahí? Cuéntame en qué te apoyo hoy."
-            ],
-            identidad: [
-                "Soy Microsoft Copilot, tu compañero de inteligencia artificial diseñado para potenciar tu creatividad, ayudarte a programar y responder tus preguntas.",
-                "Me llamo Copilot. Piensa en mí como tu copiloto digital: tú llevas el timón y yo te ayudo con el mapa, el código y las ideas.",
-                "Soy un asistente de IA capaz de conversar de forma natural, escribir código funcional y generar arte digital en tiempo real.",
-                "Estoy construido para ser rápido, útil y creativo. Puedo ayudarte desde redactar un correo hasta diseñar una interfaz web.",
-                "Soy Copilot, una interfaz inteligente pensada para hacer tu flujo de trabajo más fluido, divertido y productivo.",
-                "Mi rol es acompañarte en tus ideas: puedo explicar conceptos complejos, armar prototipos de código o ilustrar escenas.",
-                "Soy tu asistente Copilot, siempre disponible para lluvia de ideas, depuración de código y exploración creativa."
-            ],
-            programacion: [
-                "En desarrollo web, separar la estructura semántica (HTML), la presentación (CSS) y el comportamiento (JavaScript) hace que tu proyecto sea mucho más fácil de escalar.",
-                "Si estás depurando un bug, aislar el problema en un ejemplo mínimo reproducible suele revelar la causa en pocos minutos.",
-                "En JavaScript moderno, `async/await` junto con `try/catch` permite escribir código asíncrono legible y manejar errores sin anidar demasiados callbacks.",
-                "Cuando trabajes con CSS Grid o Flexbox, define primero el eje principal y el comportamiento responsivo antes de ajustar márgenes finos.",
-                "En Git, hacer commits pequeños y descriptivos facilita muchísimo revisar el historial o revertir un cambio específico si algo falla.",
-                "En SQL, filtrar primero con `WHERE` antes de hacer `JOIN` o agregaciones pesadas puede mejorar drásticamente el rendimiento de tus consultas.",
-                "En React, mantener el estado lo más cerca posible de donde se usa evita re-renderizados innecesarios y simplifica el flujo de datos.",
-                "Una buena función debe tener una responsabilidad clara, nombres descriptivos para sus variables y manejar casos límite como arrays vacíos o valores nulos.",
-                "Al construir formularios, valida tanto en el cliente para dar feedback inmediato como en el servidor para proteger la integridad de los datos.",
-                "Si un componente crece demasiado, dividirlo en subcomponentes reutilizables mejora la legibilidad y el mantenimiento del código.",
-                "Para animaciones fluidas en la web, priorizar `transform` y `opacity` suele aprovechar mejor la aceleración por hardware.",
-                "Usar `const` por defecto en JavaScript y reservar `let` solo cuando el valor vaya a reasignarse previene reasignaciones accidentales.",
-                "Antes de optimizar una pieza de código por rendimiento, mide dónde está realmente el cuello de botella.",
-                "Documentar el *porqué* de una decisión técnica no obvia ahorra muchísimo tiempo a tu yo del futuro o a tu equipo.",
-                "En Python, las list comprehensions son muy expresivas para transformaciones simples, pero si la lógica se vuelve compleja, un bucle claro suele ser mejor."
-            ],
-            chistes: [
-                "¿Cuál es el colmo de un programador? Que su esposa le diga: 'Ve al supermercado y trae un litro de leche; si hay huevos, trae doce'... y regrese con doce litros de leche.",
-                "¿Por qué los programadores prefieren el modo oscuro? Porque la luz atrae a los bugs.",
-                "Hay 10 tipos de personas en el mundo: las que entienden binario y las que no.",
-                "Un SQL entra a un bar, se acerca a dos mesas y pregunta: '¿Me puedo unir (JOIN)?'",
-                "¿Qué le dice un bit al otro? Nos vemos en el bus.",
-                "¿Cómo se llama el campeón de buceo japonés? Tokofondo. ¿Y el subcampeón? Kasitoko.",
-                "¿Por qué el libro de matemáticas estaba triste? Porque tenía demasiados problemas.",
-                "¿Qué hace una abeja en el gimnasio? ¡Zum-ba!",
-                "Un médico le dice a su paciente: 'Le tengo una buena noticia y una mala. La mala es que le quedan 24 horas de vida'. '¿Y la buena?'. 'Que se lo digo hoy y no ayer'.",
-                "¿Cuál es la fruta más divertida? La naranja... ¡ja, ja, ja!",
-                "¿Por qué los pájaros no usan Facebook? Porque ya tienen Twitter.",
-                "¿Qué le dice un Jaguar a otro Jaguar? Jaguar you?",
-                "¿Por qué el desarrollador frontend se cayó? Porque no encontró su `</div>` de cierre.",
-                "¿Qué le dice una pared a otra pared? 'Nos vemos en la esquina'.",
-                "¿Por qué el tomate se puso rojo? Porque vio al aderezo de ensalada.",
-                "¿Qué hace un pez en una computadora? ¡Navega por internet!"
-            ],
-            curiosidades: [
-                "¿Sabías que en Venus un día dura más que un año? Tarda más en girar sobre su propio eje que en dar la vuelta alrededor del Sol.",
-                "Los pulpos tienen tres corazones, nueve cerebros y la sangre de color azul debido a que usan cobre en lugar de hierro para transportar oxígeno.",
-                "La miel nunca se echa a perder. Se han encontrado tarros de miel de más de 3.000 años en tumbas egipcias que aún son perfectamente comestibles.",
-                "En el espacio exterior los metales pueden soldarse solos si entran en contacto, un fenómeno conocido como 'soldadura en frío'.",
-                "El cerebro humano genera suficiente electricidad como para encender una bombilla LED pequeña de unos 20 vatios.",
-                "Las huellas dactilares de los koalas son tan parecidas a las de los humanos que incluso han llegado a confundirse en investigaciones forenses.",
-                "Un rayo es cinco veces más caliente que la superficie del Sol, alcanzando temperaturas de hasta 30.000 grados Celsius.",
-                "Las nutrias marinas se toman de las manos mientras duermen para no separarse arrastradas por la corriente del agua.",
-                "El sonido viaja unas 4 veces más rápido en el agua que en el aire.",
-                "Hay más estrellas en el universo observable que granos de arena en todas las playas de la Tierra.",
-                "Los flamencos no nacen rosas; su color proviene de los betacarotenos presentes en las algas y camarones que comen.",
-                "El primer 'bug' informático real fue una polilla atrapada en un relé de la computadora Harvard Mark II en 1947.",
-                "Saturno tiene una densidad media menor que la del agua: en teoría, si existiera un océano gigantesco capaz de contenerlo, flotaría.",
-                "Las jirafas tienen exactamente el mismo número de vértebras en el cuello que los humanos: siete, pero cada una es mucho más larga.",
-                "La luz del Sol tarda aproximadamente 8 minutos y 20 segundos en llegar hasta la Tierra.",
-                "Las ballenas azules emiten sonidos tan potentes que pueden escucharse a cientos de kilómetros bajo el océano.",
-                "El bambú puede crecer decenas de centímetros en un solo día bajo condiciones favorables, lo que lo convierte en una de las plantas de crecimiento más rápido."
-            ],
-            historia_arte: [
-                "En la historia del arte, el cambio de perspectiva lineal en el Renacimiento permitió representar la profundidad tridimensional en superficies planas.",
-                "La imprenta de tipos móviles de Gutenberg en el siglo XV aceleró enormemente la difusión del conocimiento y la lectura en Europa.",
-                "El impresionismo buscó capturar la luz cambiante y la impresión inmediata de un instante más que los detalles rígidos del estudio.",
-                "La fotografía nació combinando principios ópticos de la cámara oscura con procesos químicos para fijar la luz.",
-                "El diseño gráfico moderno unió tipografía, retícula y composición para comunicar mensajes claros tanto en papel como en pantallas.",
-                "Muchas grandes invenciones nacieron de la intersección entre curiosidad científica y necesidad práctica cotidiana.",
-                "El color influye directamente en el estado de ánimo y la jerarquía visual de cualquier obra o interfaz.",
-                "A lo largo de la historia, los mapas pasaron de ser ilustraciones simbólicas a herramientas geográficas y digitales de alta precisión."
-            ],
-            tecnologia: [
-                "La inteligencia artificial generativa está transformando la manera en que creamos software, arte y contenido digital en tiempo real.",
-                "HTML5 Canvas permite renderizar gráficos 2D y animaciones complejas directamente en el navegador sin necesidad de plugins externos.",
-                "El almacenamiento local (`localStorage`) es ideal para guardar preferencias e historial de usuario directamente en el navegador de forma instantánea.",
-                "El diseño Glassmorphism combina transparencias, desenfoque de fondo (`backdrop-filter`) y bordes sutiles para crear profundidad visual.",
-                "JavaScript moderno (ES6+) permite construir aplicaciones web completas y reactivas con una velocidad impresionante.",
-                "La computación cuántica utiliza qubits que pueden representar 0 y 1 simultáneamente gracias a la superposición cuántica.",
-                "CSS Grid y Flexbox revolucionaron el diseño web responsivo, permitiendo adaptar cualquier interfaz a móviles y escritorios con facilidad.",
-                "Los sistemas operativos modernos integran asistentes inteligentes directamente en el escritorio para agilizar tareas cotidianas.",
-                "La ciberseguridad moderna se basa en el principio de 'Confianza Cero' (Zero Trust), verificando cada solicitud sin importar su origen.",
-                "El formato WebP y SVG han optimizado enormemente la carga de gráficos en la web moderna manteniendo una nitidez perfecta.",
-                "Las APIs permiten que distintos servicios y aplicaciones intercambien datos de forma estandarizada y segura.",
-                "El diseño responsivo empieza por asegurar que el contenido sea legible y usable en pantallas pequeñas antes de expandirlo a monitores grandes."
-            ],
-            productividad: [
-                "Consejo de productividad: Usa la técnica Pomodoro (25 minutos de enfoque total + 5 minutos de descanso) para evitar la fatiga mental.",
-                "Divide los proyectos grandes en tareas pequeñas de menos de 15 minutos; empezar será mucho más fácil y ganarás impulso rápido.",
-                "La regla de los 2 minutos: si una tarea te lleva menos de dos minutos hacerla, hazla ahora mismo en lugar de posponerla.",
-                "Mantener un espacio de trabajo digital limpio y organizado reduce la carga cognitiva y mejora tu concentración.",
-                "Anotar tus tres prioridades principales antes de empezar el día te ayuda a mantener el foco en lo que realmente importa.",
-                "Desactivar las notificaciones no esenciales durante bloques de trabajo profundo puede duplicar tu velocidad de ejecución.",
-                "Aprender atajos de teclado en tu editor de código y navegador te ahorrará decenas de horas a lo largo del año.",
-                "Dormir bien es la mejor herramienta de productividad: consolida la memoria y mejora la resolución creativa de problemas.",
-                "Cerrar pestañas del navegador que no estás usando en ese momento ayuda a mantener la mente enfocada en una sola tarea.",
-                "Revisar tu progreso al final del día te permite celebrar avances y dejar listo el primer paso de mañana."
-            ],
-            filosofia_motivacion: [
-                "El mejor momento para plantar un árbol fue hace 20 años. El segundo mejor momento es hoy.",
-                "La creatividad es simplemente conectar cosas que antes parecían no tener relación entre sí.",
-                "No tienes que ser un experto para empezar, pero tienes que empezar para convertirte en un experto.",
-                "Cada gran aplicación o obra de arte comenzó siendo una pantalla en blanco y una primera idea.",
-                "Los errores son solo datos disfrazados: cada fallo te acerca un paso más a la solución correcta.",
-                "La curiosidad es el motor más poderoso del aprendizaje humano. Nunca dejes de hacerte preguntas.",
-                "La simplicidad es la máxima sofisticación, tanto en la vida como en el diseño de software.",
-                "Avanzar un 1% cada día puede parecer poco hoy, pero en un año te transforma por completo.",
-                "La paciencia y la constancia suelen superar a los impulsos pasajeros cuando construyes algo que importa.",
-                "A veces dar un paso atrás y cambiar de perspectiva es lo que desbloquea la solución más clara."
-            ],
-            clima_tiempo: [
-                "Aunque no tengo un termómetro en tu ventana, siempre es un clima perfecto para programar con una buena bebida caliente o fresca al lado.",
-                "Si el día está nublado o lluvioso, es la excusa ideal para quedarse creando proyectos geniales en la computadora.",
-                "Recuerda tomar agua y descansar la vista unos minutos si llevas mucho tiempo frente a la pantalla.",
-                "Un paseo corto o estirar las piernas entre sesiones de trabajo ayuda a refrescar las ideas."
-            ],
-            gratitud_despedida: [
-                "¡De nada! Para eso estoy aquí. Si se te ocurre algo más dentro de esta misma conversación, solo escríbelo.",
-                "¡Con mucho gusto! Me encanta poder ayudarte. ¿Quieres probar algo más aquí mismo?",
-                "¡Un placer! Aquí seguiré cuando me necesites. ¡Mucho éxito con lo que estás haciendo!",
-                "¡No hay de qué! Si quieres generar una imagen o probar algún código, dime cuando quieras.",
-                "¡Hasta pronto! Tus conversaciones quedan guardadas en la barra lateral para cuando regreses.",
-                "¡Gracias a ti por charlar! Cuando quieras continuar o empezar otro tema, aquí estoy."
-            ],
-            respuestas_generales: [
-                "Buen punto. Si lo llevamos a la práctica, lo ideal es probar una versión sencilla primero y luego ir puliendo los detalles.",
-                "Tiene sentido lo que planteas. Podemos verlo desde un enfoque práctico, creativo o técnico según lo que necesites ahora.",
-                "Es una línea interesante para explorar. Si quieres, dime qué objetivo final buscas y armamos un plan corto.",
-                "Me gusta cómo lo enfocas. A veces el mayor avance llega al cambiar un pequeño detalle del planteamiento inicial.",
-                "Claro, podemos seguir tirando de ese hilo. ¿Prefieres ejemplos concretos, ideas rápidas o un esquema ordenado?",
-                "Interesante planteamiento. Si quieres probarlo con código o con una ilustración, solo dime qué te gustaría ver.",
-                "Totalmente válido. Ir paso a paso suele evitar complicaciones innecesarias cuando estás construyendo algo.",
-                "Buena idea. Tener claro el resultado esperado desde el principio ayuda mucho a elegir las herramientas adecuadas.",
-                "Acompaño ese criterio. Muchas veces lo más útil es tener algo funcionando y luego refinarlo con calma.",
-                "Suena bien como punto de partida. Si quieres darle una vuelta más creativa, podemos combinar dos ideas distintas.",
-                "Exacto, ahí está el detalle. Ajustar ese aspecto suele mejorar bastante el resultado final.",
-                "Podemos abordarlo de forma directa: primero lo esencial y después los extras que le den personalidad.",
-                "Qué buen tema para seguir desarrollando. Cuéntame qué parte te llama más la atención en este momento.",
-                "Es un enfoque sólido. Si necesitas compararlo con otra alternativa, también podemos revisar pros y contras.",
-                "Me parece una buena dirección. Seguimos en este mismo chat cuando quieras añadir más contexto.",
-                "Tiene lógica. A veces simplificar el problema es la forma más rápida de encontrar una buena salida.",
-                "Gran observación. Si quieres llevarlo a un ejemplo real, dime qué escenario tienes en mente.",
-                "De acuerdo con esa lectura. Podemos ir ajustándolo según cómo evolucione lo que estás probando.",
-                "Es una pregunta con bastante jugo. ¿Te gustaría una respuesta breve y directa o algo más detallado?",
-                "Buen ángulo. Si lo convertimos en una lista de pasos, queda mucho más fácil de ejecutar.",
-                "Sí, encaja bien. Podemos probar esa idea ahora mismo y ver cómo se comporta.",
-                "Interesante giro. A veces salir de lo habitual abre opciones que no habías considerado.",
-                "Muy razonable. Cuidar los pequeños detalles marca bastante la diferencia en el resultado.",
-                "Me parece bien. Dime qué quieres hacer a continuación y seguimos avanzando juntos."
-            ]
-        };
+        const STORAGE_KEY = 'copilot_clone_conversations_v1';
+        const ACTIVE_CHAT_KEY = 'copilot_clone_active_chat_v1';
+        const THEME_KEY = 'copilot_clone_theme_v1';
+        const IMAGES_KEY = 'copilot_clone_images_v1';
 
-        // Banco adicional de más de 150 respuestas nuevas y variadas para superar ampliamente las 250 respuestas
-        const EXTRA_RESPONSES_DB = {
-            programacion: [
-                "En CSS, las variables personalizadas (`--mi-color`) te permiten cambiar temas completos de forma limpia y centralizada.",
-                "Cuando trabajes con JSON o `localStorage`, envuelve `JSON.parse` en un bloque `try/catch` para que datos corruptos no rompan tu app.",
-                "Evita mutar directamente el estado anterior cuando trabajes con arrays u objetos inmutables; crea copias actualizadas con spread o métodos puros.",
-                "En JavaScript, `Array.prototype.map`, `filter` y `reduce` expresan con claridad qué transformación estás haciendo sobre una colección.",
-                "Si un evento se dispara muchas veces seguidas (como `scroll` o `resize`), considera usar debounce o `requestAnimationFrame` según el caso.",
-                "Una buena separación entre lógica de negocio y manipulación del DOM hace que sea mucho más sencillo probar y refactorizar tu código.",
-                "Al nombrar funciones booleanas, prefijos como `is`, `has`, `can` o `should` dejan claro qué devuelve la función de un vistazo.",
-                "En HTML semántico, usar etiquetas como `<main>`, `<nav>`, `<aside>`, `<header>` y `<article>` mejora la accesibilidad y la estructura del documento.",
-                "Si una consulta o petición tarda más de lo esperado, mostrar un estado de carga claro mejora mucho la experiencia del usuario.",
-                "Para evitar bugs sutiles con fechas y zonas horarias, estandariza formatos en ISO o maneja timestamps de forma explícita.",
-                "En Git, usar ramas para features o correcciones mantiene `main` estable mientras experimentas con nuevas ideas.",
-                "Cuando escribas expresiones regulares, pruébalas con casos borde y textos vacíos para asegurarte de que no fallen inesperadamente.",
-                "En Python, los diccionarios son ideales para búsquedas rápidas por clave y para agrupar datos estructurados de forma legible.",
-                "Si un archivo crece demasiado y cuesta encontrar funciones, es una buena señal para modularizar o agrupar responsabilidades.",
-                "Manejar los estados de error y de vacío (empty states) es tan importante como diseñar el flujo principal cuando todo sale bien.",
-                "En TypeScript o JSDoc, tipar entradas y salidas de funciones ayuda a detectar incompatibilidades antes de ejecutar el código.",
-                "Antes de instalar una librería pesada para una tarea pequeña, evalúa si puedes resolverlo con pocas líneas nativas sin dependencias extra.",
-                "Los nombres cortos como `x` o `i` funcionan bien en bucles o coordenadas, pero en lógica de negocio los nombres explícitos ahorran confusión.",
-                "Al trabajar con iframes o sandboxes, ten en cuenta las restricciones de origen y permisos del navegador.",
-                "Revisar tu propio diff antes de guardar un cambio suele atrapar `console.log` olvidados, variables sin usar o detalles de formato."
-            ],
-            ciencia_naturaleza: [
-                "La fotosíntesis permite que las plantas transformen energía lumínica, agua y dióxido de carbono en glucosa y oxígeno.",
-                "La gravedad mantiene en órbita a los planetas alrededor del Sol y a la Luna alrededor de la Tierra.",
-                "El agua es una de las pocas sustancias que se expande al congelarse, razón por la cual el hielo flota sobre el agua líquida.",
-                "Los arrecifes de coral albergan una enorme diversidad marina a pesar de ocupar una fracción pequeña del fondo oceánico.",
-                "En óptica, el arcoíris se forma cuando la luz solar se refracta y refleja dentro de gotas de agua suspendidas en el aire.",
-                "La atmósfera terrestre actúa como un escudo que regula la temperatura y filtra buena parte de la radiación dañina del espacio.",
-                "Las auroras polares ocurren cuando partículas cargadas del viento solar interactúan con el campo magnético y los gases de la atmósfera alta.",
-                "El ADN contiene las instrucciones genéticas que guían el desarrollo y funcionamiento de los organismos vivos.",
-                "Las placas tectónicas se mueven lentamente sobre el manto terrestre y moldean montañas, volcanes y océanos a lo largo de millones de años.",
-                "El ciclo del agua conecta océanos, nubes, ríos y acuíferos en un movimiento constante impulsado por el calor solar.",
-                "Los murciélagos son los únicos mamíferos capaces de volar de forma sostenida y muchos usan ecolocalización para orientarse.",
-                "La velocidad de la luz en el vacío es de unos 300.000 kilómetros por segundo, el límite más rápido conocido en el universo.",
-                "Los bosques actúan como reguladores del clima local, reteniendo humedad y aportando sombra y biodiversidad.",
-                "El magnetismo y la electricidad están profundamente conectados, un principio base de motores, generadores y transformadores.",
-                "En química, los catalizadores aceleran reacciones sin consumirse en el proceso."
-            ],
-            tecnologia: [
-                "El contraste de color suficiente entre texto y fondo es clave para que una interfaz sea cómoda de leer tanto de día como de noche.",
-                "Las animaciones cortas y sutiles (entre 150ms y 300ms) suelen sentirse ágiles sin entorpecer la interacción del usuario.",
-                "El diseño mobile-first obliga a priorizar lo esencial y adaptar las columnas y controles a pantallas táctiles.",
-                "Los atajos de teclado como `Enter` para enviar y `Shift + Enter` para salto de línea hacen que chatear sea mucho más cómodo.",
-                "Un buen sistema de diseño mantiene coherentes los radios de borde, espaciados, sombras y jerarquías tipográficas.",
-                "La latencia percibida importa mucho: responder rápido o mostrar indicadores de progreso mantiene la interfaz viva.",
-                "Guardar preferencias como el tema claro u oscuro en el navegador evita que el usuario tenga que reconfigurarlas en cada visita.",
-                "Las imágenes vectoriales (SVG) se ven nítidas a cualquier resolución y ocupan muy poco espacio para iconos y logotipos.",
-                "El contraste suave en bordes y superficies ayuda a separar zonas sin necesidad de líneas pesadas.",
-                "La accesibilidad web beneficia a todas las personas: buenos tamaños de fuente, foco visible y textos claros marcan la diferencia.",
-                "Los componentes modulares permiten reutilizar piezas como modales, tarjetas y botones sin duplicar estructura.",
-                "Un diseño limpio deja respirar el contenido con suficiente margen y espacio en blanco."
-            ],
-            productividad: [
-                "Empieza la mañana con una tarea manejable pero útil para generar impulso antes de pasar a lo más pesado.",
-                "Si sientes bloqueo frente a un problema, cambia de entorno o escribe en borrador sin juzgar la calidad al principio.",
-                "Agrupar tareas similares (como responder mensajes o revisar pendientes) reduce el costo de cambiar de contexto.",
-                "Definir cuándo termina una sesión de trabajo ayuda a descansar de verdad sin quedarse con la sensación de pendientes infinitos.",
-                "Usar listas cortas y realistas para hoy evita frustración por metas imposibles de terminar en una sola jornada.",
-                "Tener una plantilla o estructura base para proyectos repetitivos te ahorra configurar todo desde cero cada vez.",
-                "Anotar una idea rápida en cuanto surge libera memoria mental para seguir concentrado en lo que estabas haciendo.",
-                "Hacer pausas activas cortas mejora la atención sostenida más que seguir forzando la vista cansada.",
-                "Priorizar lo urgente y lo importante de forma separada evita que lo inmediato tape lo que realmente mueve el proyecto.",
-                "Revisar qué salió bien esta semana te da un marco claro para ajustar el ritmo de la siguiente."
-            ],
-            filosofia_motivacion: [
-                "Terminar algo bueno y funcional hoy suele ser mejor que perseguir una perfección que nunca se publica.",
-                "La claridad muchas veces aparece mientras escribes o construyes, no antes de empezar.",
-                "Cada proyecto terminado te deja experiencia real que aplica al siguiente, incluso si cambia de rumbo.",
-                "Aprender a decir 'no' a distracciones temporales es decir 'sí' a lo que quieres construir.",
-                "La curiosidad transforma un obstáculo difícil en un rompecabezas interesante.",
-                "El progreso no siempre es lineal; a veces asimilas conceptos en silencio antes de ver el salto.",
-                "Cuidar tu energía es tan importante como gestionar tu reloj.",
-                "Una buena pregunta a tiempo puede ahorrar horas de trabajo en la dirección equivocada.",
-                "La confianza se construye cumpliendo pequeños compromisos contigo mismo día tras día.",
-                "Cambiar de enfoque a mitad de camino no es fracasar: es adaptar el rumbo con nueva información."
-            ],
-            cultura_creatividad: [
-                "Para una lluvia de ideas rápida, escribe diez opciones sin filtrar ninguna y luego elige las dos o tres más prometedoras.",
-                "Combinar dos temáticas opuestas —como naturaleza y tecnología o clásico y minimalista— suele dar ideas muy originales.",
-                "En narrativa y diseño, empezar por el conflicto o por el punto focal atrae la atención desde el primer segundo.",
-                "Dar un nombre concreto a un proyecto o personaje ayuda a imaginarlo con más nitidez.",
-                "Si un diseño se ve saturado, quitar un elemento decorativo o un color suele devolverle el equilibrio.",
-                "Contar una idea en una sola frase clara te obliga a quedarte con su esencia.",
-                "Los contrastes marcados entre luces y sombras o entre títulos y cuerpo de texto crean ritmo visual.",
-                "Experimentar con paletas de tres colores bien elegidos suele funcionar mejor que usar demasiados tonos a la vez.",
-                "Un buen título resume el valor de la idea sin sonar exagerado ni vago.",
-                "A veces la mejor inspiración viene de observar cómo otros resolvieron un problema parecido en otro campo."
-            ],
-            chistes: [
-                "¿Qué le dice un archivo a otro archivo? 'No me presiones, que me comprimo'.",
-                "¿Por qué la computadora fue al médico? Porque tenía un virus.",
-                "¿Cuál es el colmo de un electricista? Que su esposa le diga que no le sigue la corriente.",
-                "¿Qué hace un semáforo en medio del océano? Nada... solo cambia de color por si pasa un barco.",
-                "¿Por qué el teclado nunca se cansa? Porque siempre tiene muchas teclas a mano.",
-                "¿Qué le dice un cero a un ocho? '¡Qué cinturón tan bonito tienes!'",
-                "¿Por qué los relojes son tan buenos amigos? Porque siempre están ahí cuando pasa el tiempo.",
-                "¿Cuál es el baile favorito de un programador? El `while` loop... hasta que se rompe.",
-                "¿Qué hace una llave en el espacio? Abre una galaxia.",
-                "¿Por qué el teléfono estaba cansado? Porque tenía demasiadas llamadas pendientes."
-            ],
-            respuestas_generales: [
-                "Me parece un planteamiento muy claro. Si quieres, podemos desglosarlo en puntos breves para verlo más fácil.",
-                "Es una idea con potencial. ¿Te gustaría enfocarla hacia algo rápido y práctico o explorar variantes más creativas?",
-                "Buen punto. A veces probar con un ejemplo pequeño aclara mucho más que darle vueltas en teoría.",
-                "Tiene sentido lo que comentas. Podemos ir ajustando el enfoque según lo que necesites en cada paso.",
-                "Interesante propuesta. Si quieres que lo llevemos a código o a una ilustración, dime exactamente qué buscas.",
-                "Me gusta la dirección que toma. ¿Qué parte te gustaría resolver primero?",
-                "Es un enfoque equilibrado. Empezar por lo central y luego sumar detalles suele dar buenos resultados.",
-                "Qué buena pregunta. Si quieres, te doy una respuesta directa y luego vemos cómo aplicarla.",
-                "Totalmente entendible. A veces lo más sano es ir paso a paso sin cargarse de más.",
-                "Buena lectura del tema. Podemos seguir profundizando en este mismo chat cuando quieras.",
-                "Suena como una base sólida. Si quieres probar alternativas, aquí tengo varias ideas listas.",
-                "Muy buen detalle. Ese tipo de matices suele hacer que algo funcione mucho mejor en la práctica.",
-                "De acuerdo. Si lo convertimos en un plan corto, será más sencillo avanzar hoy mismo.",
-                "Es un tema versátil. Puede verse desde el lado técnico, visual o cotidiano según prefieras.",
-                "Me parece acertado. Dime qué quieres hacer ahora y le damos forma.",
-                "Buena intuición. A veces comprobarlo en la práctica confirma si vale la pena seguir por ahí.",
-                "Claro, tiene sentido. Podemos mantenerlo simple al principio y ampliarlo después.",
-                "Qué buen aporte. Si quieres sumar otro dato o ejemplo, escríbelo aquí mismo.",
-                "Es una forma práctica de verlo. Así evitas complicarte antes de tiempo.",
-                "Muy buena observación. ¿Quieres que lo revisemos desde otro ángulo también?",
-                "Me gusta esa idea. Tiene frescura y se puede adaptar fácilmente a distintos contextos.",
-                "Es un punto clave. Tener eso resuelto ahorra muchos rodeos más adelante.",
-                "Buen camino. Sigamos avanzando sobre esta misma conversación.",
-                "Tiene mucho sentido. Si quieres, armamos un ejemplo concreto para ilustrarlo.",
-                "Qué interesante. A veces una pregunta sencilla abre una conversación muy productiva.",
-                "Me parece bien pensado. Lo importante es que se adapte a lo que necesitas hoy.",
-                "Buen enfoque. Ir probando y corrigiendo sobre la marcha es parte natural del proceso.",
-                "Exacto, por ahí va. Si quieres darle más detalle, cuéntame un poco más del contexto.",
-                "Es una alternativa muy válida. Podemos compararla con otra opción si te ayuda a decidir.",
-                "Genial, lo tomamos así. ¿Qué te gustaría explorar en el siguiente mensaje?",
-                "Buena reflexión. Tomarse un momento para ordenar las ideas siempre rinde.",
-                "Tiene lógica y es fácil de poner en marcha. ¿Empezamos por algún punto en concreto?",
-                "Me parece una gran iniciativa. Cualquier duda o idea que surja, la vemos aquí mismo.",
-                "Buen planteamiento. Mantenerlo claro y directo suele ser la mejor estrategia.",
-                "Interesante. Si quieres que lo hagamos más visual o más técnico, avísame.",
-                "Totalmente. Dar el primer paso con algo concreto ayuda a ganar claridad rápido.",
-                "Buen criterio. Así el resultado final queda mucho más coherente.",
-                "Me gusta cómo se conecta con lo anterior. Seguimos construyendo sobre esto.",
-                "Es una buena base para empezar. Cuando quieras, lo llevamos al siguiente nivel.",
-                "Muy claro. Si necesitas ejemplos, listas o código para probarlo, pídelo sin problema.",
-                "Buen punto de partida. Vamos viendo cómo encaja cada pieza.",
-                "Tiene sentido práctico. No hace falta complicarlo más de lo necesario.",
-                "Qué buena idea para experimentar. A veces probar algo distinto sorprende para bien.",
-                "De acuerdo con eso. Si quieres ajustar algún detalle, lo vemos enseguida.",
-                "Es un enfoque limpio. Facilita entender qué pasa en cada etapa.",
-                "Buen ángulo para analizarlo. ¿Prefieres ir al grano o revisar opciones?",
-                "Me parece bien. Todo queda guardado en este chat para que puedas retomarlo.",
-                "Buena observación. Cuidar la claridad desde el inicio siempre ayuda.",
-                "Es una propuesta interesante. Podemos darle forma en un par de pasos.",
-                "Excelente punto. Sigamos con lo que tengas en mente.",
-                "Tiene bastante sentido. Si lo ponemos a prueba, veremos rápido qué funciona mejor.",
-                "Buena manera de plantearlo. Así queda bien enfocado.",
-                "Me gusta. Es directo, útil y fácil de adaptar.",
-                "Buen paso. ¿Qué otro aspecto quieres revisar sobre este tema?",
-                "Es una idea flexible. Sirve tanto para empezar rápido como para crecer después.",
-                "Muy bien pensado. Tener un norte claro ayuda mucho a avanzar.",
-                "Buen detalle para no pasar por alto. Así evitamos sorpresas después.",
-                "Me parece muy razonable. Seguimos aquí mismo cuando quieras continuar."
-            ]
-        };
+        const BASE_RESPONSES = [
+            "¡Hola! Qué gusto saludarte. ¿En qué te ayudo hoy?",
+            "¡Muy buenas! Aquí Copilot listo para conversar, programar o crear imágenes.",
+            "Soy Microsoft Copilot, tu compañero para ideas, código y consultas rápidas.",
+            "¿Por qué los programadores prefieren el modo oscuro? Porque la luz atrae a los bugs.",
+            "En el espacio exterior dos metales similares pueden soldarse al contacto: se llama soldadura en frío.",
+            "La técnica Pomodoro (25 min de enfoque + 5 min de descanso) ayuda a mantener el ritmo.",
+            "Divide los problemas grandes en pasos pequeños y verifica cada parte antes de avanzar."
+        ];
 
-        // Fusionar todas las respuestas en un banco único de más de 260 respuestas
-        const ALL_RESPONSES = Object.values(RESPONSES_DB)
-            .concat(Object.values(EXTRA_RESPONSES_DB))
-            .flat();
-
-        // Nuevas categorías temáticas adicionales
-        const EXTENDED_TOPICS_DB = {
+        const EXTENDED_TOPICS = {
             videojuegos: [
-                "En diseño de videojuegos, el 'core loop' es la acción principal que el jugador repite constantemente y que debe sentirse divertida desde el primer minuto.",
-                "Los juegos indie suelen destacar por arriesgarse con mecánicas originales, direcciones artísticas únicas y narrativas más personales.",
-                "Un buen tutorial no te llena de texto: te enseña a jugar con el propio nivel de forma natural e intuitiva.",
-                "La música adaptativa en videojuegos cambia según la tensión del momento, elevando muchísimo la inmersión.",
-                "El balance en juegos competitivos busca que haya múltiples estrategias viables sin que una sola domine todo.",
-                "Los roguelikes mantienen la frescura combinando niveles procedurales con mejoras permanentes o desbloqueables.",
-                "Un buen feedback visual y sonoro (como un pequeño temblor de cámara o chispas) hace que cada acción tenga peso."
+                "En diseño de videojuegos, el core loop debe sentirse claro y divertido desde el primer minuto.",
+                "Los juegos indie destacan por arriesgar con mecánicas originales y direcciones artísticas propias.",
+                "El feedback visual y sonoro hace que cada acción tenga peso real."
             ],
             musica: [
-                "La teoría musical no es una regla rígida, sino un mapa que ayuda a entender por qué ciertas combinaciones de acordes generan tensión o calma.",
-                "El ritmo es el esqueleto de casi cualquier canción: un buen groove puede sostener una pieza entera.",
-                "La dinámica (alternar momentos suaves y fuertes) es lo que le da vida y emoción a una interpretación musical.",
-                "El uso del silencio entre notas puede ser tan expresivo como tocar muchas notas seguidas.",
-                "En producción musical, la ecualización sirve para abrir espacio entre instrumentos y evitar que se tapen entre sí.",
-                "Escuchar géneros muy distintos al tuyo es una de las mejores formas de encontrar ideas frescas para componer."
+                "La dinámica entre pasajes suaves y fuertes le da emoción a cualquier composición.",
+                "El silencio entre notas puede ser tan expresivo como una melodía rápida."
             ],
             astronomia: [
-                "La Vía Láctea es solo una de los cientos de miles de millones de galaxias que existen en el universo observable.",
-                "Los agujeros negros no son aspiradoras cósmicas: solo atrapan aquello que cruza su horizonte de sucesos.",
-                "Las estrellas de neutrones son tan densas que una cucharadita de su materia pesaría cientos de millones de toneladas en la Tierra.",
-                "Júpiter actúa como un gran escudo gravitacional en el sistema solar, desviando muchos cometas y asteroides.",
-                "Cuando observamos galaxias lejanas con telescopios, en realidad estamos mirando hacia el pasado por el tiempo que tardó la luz en viajar.",
-                "Los exoplanetas en la 'zona habitable' son mundos donde la temperatura podría permitir agua líquida en superficie."
+                "La luz del Sol tarda unos 8 minutos y 20 segundos en llegar a la Tierra.",
+                "Júpiter ayuda a desviar o capturar muchos objetos que cruzan el sistema solar."
             ],
             matematicas: [
-                "La secuencia de Fibonacci aparece tanto en matemáticas como en patrones naturales de espirales, semillas y pétalos.",
-                "El número Pi (π) es irracional e infinito: relaciona la circunferencia de cualquier círculo con su diámetro.",
-                "Los números primos son los ladrillos básicos de la aritmética y la base de gran parte de la criptografía moderna.",
-                "En probabilidad, la intuición humana suele engañarse fácilmente; por eso verificar con datos y fórmulas ahorra errores.",
-                "Las matrices y el álgebra lineal son el corazón de los gráficos 3D, los videojuegos y la inteligencia artificial.",
-                "El teorema de Pitágoras es una de las relaciones geométricas más útiles para calcular distancias en cualquier plano."
+                "Los números primos son la base de gran parte de la criptografía moderna.",
+                "La sucesión de Fibonacci aparece en patrones geométricos y naturales."
             ],
-            diseno_ui_ux: [
-                "La jerarquía visual guía la mirada del usuario: tamaño, peso tipográfico y contraste definen qué se lee primero.",
-                "Una buena regla de UX es reducir la fricción: menos clics y menos texto innecesario para completar una tarea.",
-                "Los estados de interacción (hover, focus, active, disabled) confirman al usuario que la interfaz responde.",
-                "El espacio en blanco no es espacio vacío: ayuda a agrupar elementos relacionados y reduce la fatiga visual.",
-                "Mantener consistencia en bordes redondeados, sombras e iconos hace que toda la aplicación se sienta sólida.",
-                "Probar un diseño en pantallas pequeñas desde el principio evita que luego todo quede apretado en móvil."
+            uiux: [
+                "La jerarquía visual guía la mirada mediante contraste, tamaño y espaciado.",
+                "Reducir la fricción en formularios y botones mejora la tasa de finalización."
             ]
         };
 
-        // Generador combinatorio de más de 750 respuestas adicionales reales en español
         function buildMassiveResponseBank() {
-            const extras = [];
+            const bank = [...BASE_RESPONSES];
             const temas = [
-                "desarrollo web", "programación en JavaScript", "diseño de interfaces", "productividad personal",
-                "ciencia cotidiana", "creatividad digital", "lógica y algoritmos", "arquitectura de software",
-                "aprendizaje continuo", "automatización de tareas", "proyectos personales", "tecnología moderna",
-                "resolución de problemas", "organización de ideas", "prototipado rápido", "optimización de rendimiento",
-                "calidad de código", "experiencia de usuario", "trabajo en equipo", "exploración de ideas"
+                "desarrollo web", "JavaScript", "diseño UI/UX", "productividad", "ciencia",
+                "algoritmos", "arquitectura de software", "automatización", "HTML y CSS",
+                "bases de datos", "seguridad web", "testing", "rendimiento", "accesibilidad",
+                "creatividad", "trabajo en equipo", "documentación", "git", "apis", "educación"
             ];
-            const enfoques = [
-                "empezar con una versión mínima funcional",
-                "dividir el reto en pasos pequeños y claros",
-                "probar hipótesis rápido y medir resultados",
-                "mantener la estructura simple y legible",
-                "priorizar el impacto real sobre los adornos",
-                "documentar solo lo que aporte contexto real",
-                "cuidar los detalles que el usuario sí nota",
-                "aprender iterando sobre cada versión",
-                "buscar referencias distintas para inspirarte",
-                "automatizar lo repetitivo cuando sea posible"
+            const acciones = [
+                "empezar con un prototipo simple",
+                "medir antes de optimizar",
+                "mantener nombres claros y descriptivos",
+                "manejar errores con try/catch",
+                "probar en pantallas móviles primero",
+                "validar entradas del usuario",
+                "evitar duplicar lógica innecesaria",
+                "documentar decisiones no obvias"
             ];
             const cierres = [
-                "suele dar mejores resultados a largo plazo.",
-                "te ahorra horas de retrabajo después.",
-                "hace que todo avance con mucha más fluidez.",
-                "convierte un problema grande en algo manejable.",
-                "marca una diferencia notable en el resultado final.",
-                "te permite mantener el ritmo sin bloquearte.",
-                "es una estrategia sólida en cualquier escenario.",
-                "facilita muchísimo escalar el proyecto mañana."
+                "suele ahorrar mucho tiempo después.",
+                "facilita el mantenimiento del proyecto.",
+                "mejora la experiencia del usuario.",
+                "reduce errores difíciles de rastrear."
             ];
 
             for (let i = 0; i < temas.length; i++) {
-                for (let j = 0; j < enfoques.length; j++) {
-                    const k = (i + j) % cierres.length;
-                    extras.push(`En ${temas[i]}, ${enfoques[j]} ${cierres[k]}`);
-                    if (extras.length < 780 && (i + j) % 2 === 0) {
-                        const k2 = (i * 3 + j) % cierres.length;
-                        extras.push(`Un consejo práctico sobre ${temas[i]}: ${enfoques[j]} ${cierres[k2]}`);
-                    }
-                    if (extras.length < 780 && (i + j) % 3 === 0) {
-                        extras.push(`Si te interesa mejorar en ${temas[i]}, recuerda que ${enfoques[j]} ayuda mucho desde el primer día.`);
-                    }
+                for (let j = 0; j < acciones.length; j++) {
+                    const c = cierres[(i + j) % cierres.length];
+                    bank.push(`En ${temas[i]}, ${acciones[j]} ${c}`);
+                    bank.push(`Consejo de ${temas[i]}: ${acciones[j]} ${c}`);
+                    bank.push(`Si trabajas en ${temas[i]}, recuerda ${acciones[j]} para avanzar mejor.`);
                 }
             }
 
-            Object.values(EXTENDED_TOPICS_DB).flat().forEach(t => extras.push(t));
-            return extras;
+            Object.values(EXTENDED_TOPICS).flat().forEach(item => bank.push(item));
+            return bank;
         }
 
-        const GENERATED_750_PLUS = buildMassiveResponseBank();
-        ALL_RESPONSES.push(...GENERATED_750_PLUS);
+        const ALL_RESPONSES = buildMassiveResponseBank();
+
+        let conversations = [];
+        let activeChatId = null;
+        let savedImages = [];
+        let isSidebarOpen = false;
+        let isRecording = false;
+        let voiceTimeout = null;
+        const usedReplyIndicesByChat = new Map();
+
+        function safeStorageGet(key) {
+            try {
+                return localStorage.getItem(key);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function safeStorageSet(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch (e) {
+                console.warn('No se pudo guardar en localStorage:', e);
+            }
+        }
+
+        function saveToStorage() {
+            safeStorageSet(STORAGE_KEY, JSON.stringify(conversations));
+            if (activeChatId) {
+                safeStorageSet(ACTIVE_CHAT_KEY, activeChatId);
+            }
+            safeStorageSet(IMAGES_KEY, JSON.stringify(savedImages.slice(0, 16)));
+        }
+
+        function loadFromStorage() {
+            try {
+                const rawChats = safeStorageGet(STORAGE_KEY);
+                const parsed = rawChats ? JSON.parse(rawChats) : [];
+                conversations = Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                conversations = [];
+            }
+
+            try {
+                const rawImgs = safeStorageGet(IMAGES_KEY);
+                const parsedImgs = rawImgs ? JSON.parse(rawImgs) : [];
+                savedImages = Array.isArray(parsedImgs) ? parsedImgs : [];
+            } catch (e) {
+                savedImages = [];
+            }
+
+            const savedActive = safeStorageGet(ACTIVE_CHAT_KEY);
+            if (savedActive && conversations.some(c => c.id === savedActive)) {
+                activeChatId = savedActive;
+            } else if (conversations.length > 0) {
+                activeChatId = conversations[0].id;
+            } else {
+                activeChatId = null;
+            }
+        }
+
+        function applyTheme(theme) {
+            const isLight = theme === 'light';
+            document.body.classList.toggle('light-mode', isLight);
+            const themeText = document.getElementById('themeText');
+            if (themeText) {
+                themeText.textContent = isLight ? 'Modo Oscuro' : 'Modo Claro';
+            }
+            safeStorageSet(THEME_KEY, isLight ? 'light' : 'dark');
+        }
+
+        function toggleTheme() {
+            const isLight = document.body.classList.contains('light-mode');
+            applyTheme(isLight ? 'dark' : 'light');
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobileOverlay');
+            isSidebarOpen = !isSidebarOpen;
+            if (isSidebarOpen) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function ensureActiveConversation(titleFallback = 'Nueva conversación') {
+            let chat = conversations.find(c => c.id === activeChatId);
+            if (!chat) {
+                const newId = 'chat_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
+                chat = {
                     id: newId,
                     title: titleFallback,
                     createdAt: new Date().toISOString(),
@@ -1064,9 +598,6 @@
             return chat;
         }
 
-        // =========================================================================
-        // 3. GESTIÓN DE CONVERSACIONES (SIDEBAR + LOCALSTORAGE)
-        // =========================================================================
         function createNewConversation(shouldFocus = true) {
             const newId = 'chat_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
             const newChat = {
@@ -1087,7 +618,8 @@
                 toggleSidebar();
             }
             if (shouldFocus) {
-                document.getElementById('promptInput').focus();
+                const input = document.getElementById('promptInput');
+                if (input) input.focus();
             }
         }
 
@@ -1112,15 +644,12 @@
                 welcome.classList.remove('hidden');
             } else {
                 welcome.classList.add('hidden');
-                chat.messages.forEach(msg => {
-                    appendMessageToDOM(msg, false);
-                });
+                chat.messages.forEach(msg => appendMessageToDOM(msg, false));
                 scrollToBottom();
             }
         }
 
-        function deleteConversation(event, id) {
-            event.stopPropagation();
+        function deleteConversation(id) {
             conversations = conversations.filter(c => c.id !== id);
             usedReplyIndicesByChat.delete(id);
 
@@ -1152,42 +681,42 @@
         function renderSidebarList() {
             const listEl = document.getElementById('conversationList');
             const badge = document.getElementById('chatCountBadge');
-            badge.textContent = conversations.length;
+            badge.textContent = String(conversations.length);
             listEl.innerHTML = '';
 
             conversations.forEach(chat => {
                 const isActive = chat.id === activeChatId;
                 const item = document.createElement('div');
-                item.onclick = () => {
-                    loadConversation(chat.id);
-                    if (window.innerWidth < 768) toggleSidebar();
-                };
                 item.className = `conv-item group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs cursor-pointer transition-all ${
                     isActive
-                    ? 'active bg-white/15 text-white font-medium border border-white/15 shadow-sm'
-                    : 'text-slate-300 hover:bg-white/10 hover:text-white border border-transparent'
+                        ? 'active bg-white/15 text-white font-medium border border-white/15'
+                        : 'text-slate-300 hover:bg-white/10 hover:text-white border border-transparent'
                 }`;
+                item.addEventListener('click', () => {
+                    loadConversation(chat.id);
+                    if (window.innerWidth < 768 && isSidebarOpen) toggleSidebar();
+                });
 
-                item.innerHTML = `
-                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                        <svg class="w-4 h-4 shrink-0 ${isActive ? 'conv-icon-active text-sky-400' : 'conv-icon-muted text-slate-400'}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/>
-                        </svg>
-                        <span class="truncate">${escapeHTML(chat.title)}</span>
-                    </div>
-                    <button onclick="deleteConversation(event, '${chat.id}')" title="Eliminar chat" class="conv-delete-btn opacity-0 group-hover:opacity-100 p-1 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-opacity cursor-pointer">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                `;
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'truncate flex-1';
+                titleSpan.textContent = chat.title;
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.title = 'Eliminar chat';
+                delBtn.className = 'opacity-70 hover:opacity-100 p-1 rounded-lg hover:bg-rose-500/20 text-rose-400 cursor-pointer';
+                delBtn.textContent = '✕';
+                delBtn.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    deleteConversation(chat.id);
+                });
+
+                item.appendChild(titleSpan);
+                item.appendChild(delBtn);
                 listEl.appendChild(item);
             });
         }
 
-        // =========================================================================
-        // 4. CONTROL DEL CAMPO DE ENTRADA (MICRÓFONO <-> FLECHA ENVIAR)
-        // =========================================================================
         function handleInputChange(textarea) {
             textarea.style.height = 'auto';
             textarea.style.height = Math.min(textarea.scrollHeight, 144) + 'px';
@@ -1200,34 +729,15 @@
             if (hasText) {
                 micIcon.classList.add('hidden');
                 sendIcon.classList.remove('hidden');
-                actionBtn.classList.remove('mic-idle-btn', 'bg-white/10', 'text-slate-200', 'hover:bg-white/20');
-                actionBtn.classList.add('bg-gradient-to-tr', 'from-blue-600', 'to-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/30', 'hover:brightness-110');
-                actionBtn.title = "Enviar mensaje";
+                actionBtn.classList.remove('mic-idle-btn');
+                actionBtn.classList.add('bg-gradient-to-tr', 'from-blue-600', 'to-indigo-600', 'text-white');
+                actionBtn.title = 'Enviar mensaje';
             } else {
                 sendIcon.classList.add('hidden');
                 micIcon.classList.remove('hidden');
-                actionBtn.classList.remove('bg-gradient-to-tr', 'from-blue-600', 'to-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/30', 'hover:brightness-110');
-                actionBtn.classList.add('mic-idle-btn', 'bg-white/10', 'text-slate-200', 'hover:bg-white/20');
-                actionBtn.title = "Mandar audio";
-            }
-        }
-
-        function handleKeyDown(e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                const input = document.getElementById('promptInput');
-                if (input.value.trim().length > 0) {
-                    sendMessage();
-                }
-            }
-        }
-
-        function handleActionClick() {
-            const input = document.getElementById('promptInput');
-            if (input.value.trim().length > 0) {
-                sendMessage();
-            } else {
-                toggleVoiceSimulation();
+                actionBtn.classList.remove('bg-gradient-to-tr', 'from-blue-600', 'to-indigo-600', 'text-white');
+                actionBtn.classList.add('mic-idle-btn');
+                actionBtn.title = 'Usar micrófono';
             }
         }
 
@@ -1237,24 +747,20 @@
                 return;
             }
             isRecording = true;
-            const banner = document.getElementById('voiceRecordingBanner');
-            banner.classList.remove('hidden');
-
-            const samplePhrases = [
-                "Genera una imagen de un astronauta explorando un bosque luminoso",
-                "Haz un código en JavaScript para calcular números primos",
-                "Cuéntame un dato curioso sobre el océano",
-                "Crea un paisaje futurista al atardecer"
+            document.getElementById('voiceRecordingBanner').classList.remove('hidden');
+            const samples = [
+                'Genera una imagen de un bosque con lago reflejando el cielo',
+                'Haz un código en HTML de una calculadora moderna',
+                'Cuéntame un dato curioso sobre el espacio y el universo',
+                'Dibuja un castillo de fantasía en la noche'
             ];
-
             voiceTimeout = setTimeout(() => {
-                const randomPhrase = samplePhrases[Math.floor(Math.random() * samplePhrases.length)];
                 const input = document.getElementById('promptInput');
-                input.value = randomPhrase;
+                input.value = samples[Math.floor(Math.random() * samples.length)];
                 handleInputChange(input);
                 stopVoiceSimulation();
                 showToast('Voz transcrita al campo de texto');
-            }, 2400);
+            }, 2200);
         }
 
         function stopVoiceSimulation() {
@@ -1270,20 +776,299 @@
             sendMessage();
         }
 
-        function insertPromptPrefix(prefix) {
-            const input = document.getElementById('promptInput');
-            input.value = prefix;
-            input.focus();
-            handleInputChange(input);
+        function isImageRequest(text) {
+            const t = text.toLowerCase();
+            return /(genera|crea|dibuja|haz|diseña|pinta|ilustra).*(imagen|dibujo|ilustración|ilustracion|paisaje|foto|retrato|arte|bosque|océano|oceano|desierto|castillo|abstracto)/i.test(t);
         }
 
-        function toggleAttachMenu() {
-            document.getElementById('attachMenu').classList.toggle('hidden');
+        function isCodeRequest(text) {
+            const t = text.toLowerCase();
+            return /(código|codigo|programa|script|html|css|javascript|python|calculadora|reloj|cronómetro|cronometro|to-do|todo|contraseña|password|neón|neon|login|loader)/i.test(t);
         }
 
-        // =========================================================================
-        // 5. ENVÍO DE MENSAJES EN LA CONVERSACIÓN ACTIVA (activeChatId)
-        // =========================================================================
+        function hasDirectCategoryMatch(prompt) {
+            const lower = prompt.toLowerCase();
+            return /^(hola|buenas|hey|qué tal|que tal|saludos|holi)/i.test(lower) ||
+                /(chiste|broma|curioso|curiosidad|espacio|universo|ciencia|productividad|consejo|tip|videojuego|juego|música|musica|astronomía|astronomia|matemática|matematica|ux|ui|gracias|adiós|adios)/i.test(lower) ||
+                (/^[\d\s\+\-\*\/\(\)\.]+$/.test(lower) && /[\+\-\*\/]/.test(lower));
+        }
+
+        function pickNonRepeating(pool, chatId, existingMessages) {
+            if (!usedReplyIndicesByChat.has(chatId)) {
+                usedReplyIndicesByChat.set(chatId, new Set());
+            }
+            const usedSet = usedReplyIndicesByChat.get(chatId);
+            const recent = new Set(
+                (existingMessages || [])
+                    .filter(m => m.role === 'assistant' && m.type === 'text')
+                    .slice(-8)
+                    .map(m => m.content)
+            );
+            const candidates = pool
+                .map((text, idx) => ({ text, idx }))
+                .filter(item => !usedSet.has(item.idx) && !recent.has(item.text));
+
+            if (candidates.length === 0) {
+                usedSet.clear();
+                const idx = Math.floor(Math.random() * pool.length);
+                usedSet.add(idx);
+                return pool[idx];
+            }
+            const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+            usedSet.add(chosen.idx);
+            return chosen.text;
+        }
+
+        function renderCanvasImage(prompt) {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 640;
+                canvas.height = 400;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return '';
+                const p = prompt.toLowerCase();
+
+                if (p.includes('bosque')) {
+                    const g = ctx.createLinearGradient(0, 0, 0, 400);
+                    g.addColorStop(0, '#064e3b');
+                    g.addColorStop(0.6, '#047857');
+                    g.addColorStop(1, '#0f172a');
+                    ctx.fillStyle = g;
+                    ctx.fillRect(0, 0, 640, 400);
+                    for (let i = 0; i < 16; i++) {
+                        const x = i * 44;
+                        const h = 120 + (i % 4) * 30;
+                        ctx.fillStyle = i % 2 === 0 ? '#065f46' : '#10b981';
+                        ctx.beginPath();
+                        ctx.moveTo(x, 280 - h);
+                        ctx.lineTo(x - 35, 280);
+                        ctx.lineTo(x + 35, 280);
+                        ctx.fill();
+                    }
+                    ctx.fillStyle = '#0ea5e9';
+                    ctx.fillRect(0, 280, 640, 120);
+                } else if (p.includes('océano') || p.includes('oceano') || p.includes('playa')) {
+                    ctx.fillStyle = '#0284c7';
+                    ctx.fillRect(0, 0, 640, 230);
+                    ctx.fillStyle = '#fef08a';
+                    ctx.beginPath(); ctx.arc(510, 85, 36, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#0369a1';
+                    ctx.fillRect(0, 230, 640, 170);
+                } else if (p.includes('desierto') || p.includes('pirámide') || p.includes('piramide')) {
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.fillRect(0, 0, 640, 260);
+                    ctx.fillStyle = '#b45309';
+                    ctx.beginPath(); ctx.moveTo(120, 270); ctx.lineTo(250, 120); ctx.lineTo(380, 270); ctx.fill();
+                    ctx.fillStyle = '#d97706';
+                    ctx.fillRect(0, 260, 640, 140);
+                } else if (p.includes('castillo')) {
+                    ctx.fillStyle = '#1e1b4b';
+                    ctx.fillRect(0, 0, 640, 400);
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillRect(220, 170, 200, 200);
+                    ctx.fillRect(295, 95, 50, 275);
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.fillRect(312, 125, 16, 26);
+                } else if (p.includes('abstracto') || p.includes('geométrico') || p.includes('geometrico')) {
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillRect(0, 0, 640, 400);
+                    const cols = ['#38bdf8', '#818cf8', '#f472b6', '#34d399', '#fbbf24'];
+                    for (let i = 0; i < 16; i++) {
+                        ctx.fillStyle = cols[i % cols.length];
+                        ctx.globalAlpha = 0.65;
+                        ctx.beginPath();
+                        ctx.arc((i * 73) % 640, (i * 59) % 400, 28 + (i % 5) * 14, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.globalAlpha = 1;
+                } else {
+                    const sky = ctx.createLinearGradient(0, 0, 0, 400);
+                    sky.addColorStop(0, '#090218');
+                    sky.addColorStop(0.5, '#3b0764');
+                    sky.addColorStop(1, '#0f172a');
+                    ctx.fillStyle = sky;
+                    ctx.fillRect(0, 0, 640, 400);
+                    for (let i = 0; i < 16; i++) {
+                        const h = 110 + (i % 5) * 35;
+                        ctx.fillStyle = '#111827';
+                        ctx.fillRect(i * 40, 400 - h, 36, h);
+                        ctx.strokeStyle = i % 2 === 0 ? '#ec4899' : '#38bdf8';
+                        ctx.strokeRect(i * 40, 400 - h, 36, h);
+                    }
+                }
+
+                ctx.fillStyle = 'rgba(255,255,255,0.75)';
+                ctx.font = '600 13px Inter, sans-serif';
+                ctx.fillText('Copilot Canvas', 16, 382);
+                return canvas.toDataURL('image/png');
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function generateCodeSnippet(prompt) {
+            const p = prompt.toLowerCase();
+            if (p.includes('calculadora')) {
+                return {
+                    language: 'html',
+                    explanation: 'Aquí tienes una **calculadora funcional** en HTML/CSS/JS:',
+                    code: `<!DOCTYPE html><html><body style="background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0"><div style="background:#1e293b;padding:16px;border-radius:12px"><input id="d" readonly style="width:200px;padding:8px;font-size:18px;margin-bottom:8px;text-align:right"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><button onclick="a('7')">7</button><button onclick="a('8')">8</button><button onclick="a('9')">9</button><button onclick="a('+')">+</button><button onclick="a('4')">4</button><button onclick="a('5')">5</button><button onclick="a('6')">6</button><button onclick="a('-')">-</button><button onclick="a('1')">1</button><button onclick="a('2')">2</button><button onclick="a('3')">3</button><button onclick="c()">=</button><button onclick="d.value=''">C</button><button onclick="a('0')">0</button></div></div><script>const d=document.getElementById('d');const a=v=>d.value+=v;const c=()=>{try{d.value=Function('return '+d.value)()}catch{d.value='Err'}}<\/script></body></html>`
+                };
+            }
+            if (p.includes('reloj')) {
+                return {
+                    language: 'html',
+                    explanation: 'Aquí tienes un **reloj digital en tiempo real**:',
+                    code: `<!DOCTYPE html><html><body style="background:#090d16;color:#38bdf8;font-family:monospace;font-size:42px;display:flex;justify-content:center;align-items:center;height:100vh;margin:0"><div id="clock"></div><script>const u=()=>clock.textContent=new Date().toLocaleTimeString();u();setInterval(u,1000);<\/script></body></html>`
+                };
+            }
+            if (p.includes('cronómetro') || p.includes('cronometro')) {
+                return {
+                    language: 'html',
+                    explanation: 'Aquí tienes un **cronómetro interactivo**:',
+                    code: `<!DOCTYPE html><html><body style="background:#0f172a;color:#fff;font-family:sans-serif;text-align:center;padding-top:60px"><h1 id="t">0.0s</h1><button onclick="start()">Iniciar</button><button onclick="stop()">Pausar</button><button onclick="reset()">Reset</button><script>let s=0,id=null;const start=()=>{if(!id)id=setInterval(()=>{s+=0.1;t.textContent=s.toFixed(1)+'s'},100)};const stop=()=>{clearInterval(id);id=null};const reset=()=>{stop();s=0;t.textContent='0.0s'}<\/script></body></html>`
+                };
+            }
+            if (p.includes('to-do') || p.includes('todo')) {
+                return {
+                    language: 'html',
+                    explanation: 'Aquí tienes una **To-Do List** funcional:',
+                    code: `<!DOCTYPE html><html><body style="background:#0f172a;color:#fff;font-family:sans-serif;padding:24px"><input id="i" placeholder="Nueva tarea"><button onclick="add()">Agregar</button><ul id="l"></ul><script>function add(){if(!i.value.trim())return;const li=document.createElement('li');li.textContent=i.value;li.onclick=()=>li.remove();l.appendChild(li);i.value=''}<\/script></body></html>`
+                };
+            }
+            if (p.includes('contraseña') || p.includes('password')) {
+                return {
+                    language: 'html',
+                    explanation: 'Aquí tienes un **generador de contraseñas**:',
+                    code: `<!DOCTYPE html><html><body style="background:#0f172a;color:#fff;font-family:monospace;text-align:center;padding-top:60px"><div id="p" style="font-size:24px;margin-bottom:16px">---</div><button onclick="gen()">Generar</button><script>function gen(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';let r='';for(let i=0;i<14;i++)r+=chars[Math.floor(Math.random()*chars.length)];p.textContent=r}<\/script></body></html>`
+                };
+            }
+            if (p.includes('neón') || p.includes('neon')) {
+                return {
+                    language: 'html',
+                    explanation: 'Aquí tienes un **botón neón** en HTML y CSS:',
+                    code: `<!DOCTYPE html><html><body style="background:#050816;display:flex;justify-content:center;align-items:center;height:100vh;margin:0"><button style="padding:14px 28px;border:2px solid #38bdf8;background:transparent;color:#38bdf8;border-radius:12px;box-shadow:0 0 20px #38bdf8;font-size:18px">Neón</button></body></html>`
+                };
+            }
+            if (p.includes('login')) {
+                return {
+                    language: 'html',
+                    explanation: 'Aquí tienes un **formulario de login**:',
+                    code: `<!DOCTYPE html><html><body style="background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0"><form onsubmit="event.preventDefault();document.getElementById('m').textContent='OK'" style="background:#1e293b;padding:24px;border-radius:14px;display:flex;flex-direction:column;gap:10px"><input placeholder="Correo" required><input type="password" placeholder="Clave" required><button>Entrar</button><div id="m"></div></form></body></html>`
+                };
+            }
+            if (p.includes('loader')) {
+                return {
+                    language: 'html',
+                    explanation: 'Aquí tienes un **loader CSS**:',
+                    code: `<!DOCTYPE html><html><head><style>body{background:#0f172a;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.s{width:48px;height:48px;border:5px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}</style></head><body><div class="s"></div></body></html>`
+                };
+            }
+            return {
+                language: 'javascript',
+                explanation: 'Ejemplo limpio en **JavaScript**:',
+                code: `function saludar(nombre) {\n  return \`Hola, \${nombre}! Listo para programar.\`;\n}\nconsole.log(saludar('Copilot'));`
+            };
+        }
+
+        function generateAIResponse(prompt, chatId, existingMessages) {
+            const lower = prompt.toLowerCase();
+            const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            if (isImageRequest(lower)) {
+                const imgUrl = renderCanvasImage(prompt);
+                if (imgUrl) {
+                    savedImages.unshift({ prompt, url: imgUrl, date: new Date().toLocaleDateString() });
+                    savedImages = savedImages.slice(0, 16);
+                }
+                return {
+                    role: 'assistant',
+                    type: 'image',
+                    content: `Aquí tienes la imagen generada para: **"${prompt}"**`,
+                    imageUrl: imgUrl,
+                    timestamp
+                };
+            }
+
+            if (isCodeRequest(lower)) {
+                const snippet = generateCodeSnippet(prompt);
+                return {
+                    role: 'assistant',
+                    type: 'code',
+                    content: snippet.explanation,
+                    language: snippet.language,
+                    code: snippet.code,
+                    timestamp
+                };
+            }
+
+            if (/^[\d\s\+\-\*\/\(\)\.]+$/.test(lower) && /[\+\-\*\/]/.test(lower)) {
+                try {
+                    const result = Function('"use strict";return (' + lower + ')')();
+                    return {
+                        role: 'assistant',
+                        type: 'text',
+                        content: `El resultado de \`${lower}\` es **${result}**.`,
+                        timestamp
+                    };
+                } catch (e) {}
+            }
+
+            let pool = ALL_RESPONSES;
+            if (lower.includes('videojuego') || lower.includes('juego')) pool = EXTENDED_TOPICS.videojuegos;
+            else if (lower.includes('música') || lower.includes('musica')) pool = EXTENDED_TOPICS.musica;
+            else if (lower.includes('astronomía') || lower.includes('astronomia')) pool = EXTENDED_TOPICS.astronomia;
+            else if (lower.includes('matemática') || lower.includes('matematica')) pool = EXTENDED_TOPICS.matematicas;
+            else if (lower.includes('ux') || lower.includes('ui')) pool = EXTENDED_TOPICS.uiux;
+
+            return {
+                role: 'assistant',
+                type: 'text',
+                content: pickNonRepeating(pool, chatId, existingMessages),
+                timestamp
+            };
+        }
+
+        async function resolveFallbackWithWikipediaOrGoogle(query) {
+            const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const encoded = encodeURIComponent(query.trim());
+            const googleUrl = `https://www.google.com/search?q=${encoded}`;
+            const wikiSearchUrl = `https://es.wikipedia.org/w/index.php?search=${encoded}`;
+
+            try {
+                const res = await fetch(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encoded}&format=json&origin=*&srlimit=1`);
+                if (res.ok) {
+                    const data = await res.json();
+                    const hit = data && data.query && data.query.search && data.query.search[0];
+                    if (hit && hit.title) {
+                        const cleanSnippet = String(hit.snippet || '').replace(/<[^>]+>/g, '');
+                        const pageUrl = `https://es.wikipedia.org/wiki/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`;
+                        return {
+                            role: 'assistant',
+                            type: 'search',
+                            content: `Esto encontré en **Wikipedia** sobre **"${hit.title}"**:\n${cleanSnippet}...`,
+                            googleUrl,
+                            wikiUrl: pageUrl,
+                            wikiLabel: `Ver "${hit.title}" en Wikipedia`,
+                            timestamp
+                        };
+                    }
+                }
+            } catch (e) {
+                console.warn('Error consultando Wikipedia:', e);
+            }
+
+            return {
+                role: 'assistant',
+                type: 'search',
+                content: 'Pregúntamelo de otra forma, no entendí bien, porque no soy una ia real.',
+                googleUrl,
+                wikiUrl: wikiSearchUrl,
+                wikiLabel: 'Buscar en Wikipedia',
+                timestamp
+            };
+        }
+
         function sendMessage() {
             const input = document.getElementById('promptInput');
             const text = input.value.trim();
@@ -1298,8 +1083,7 @@
 
             if (chat.messages.length === 0) {
                 chat.title = text.length > 34 ? text.substring(0, 34) + '...' : text;
-                const welcomeEl = document.getElementById('welcomeScreen');
-                if (welcomeEl) welcomeEl.classList.add('hidden');
+                document.getElementById('welcomeScreen').classList.add('hidden');
             }
 
             const userMsg = {
@@ -1318,15 +1102,16 @@
                 appendMessageToDOM(userMsg, true);
             }
 
-            const typingId = activeChatId === targetChatId ? showTypingIndicator(text) : null;
-            const delay = isImageRequest(text) ? 1100 : (isCodeRequest(text) ? 800 : 500);
+            const typingId = activeChatId === targetChatId ? showTypingIndicator() : null;
+            const delay = isImageRequest(text) ? 700 : 350;
 
             setTimeout(async () => {
                 let aiResponse;
                 if (isImageRequest(text) || isCodeRequest(text) || hasDirectCategoryMatch(text)) {
-                    aiResponse = generateAIResponse(text, targetChatId, conversations.find(c => c.id === targetChatId)?.messages || []);
+                    const currentChat = conversations.find(c => c.id === targetChatId);
+                    aiResponse = generateAIResponse(text, targetChatId, currentChat ? currentChat.messages : []);
                 } else {
-                    aiResponse = await resolveFallbackWithWikipediaOrGoogle(text, targetChatId);
+                    aiResponse = await resolveFallbackWithWikipediaOrGoogle(text);
                 }
 
                 if (typingId) removeTypingIndicator(typingId);
@@ -1345,656 +1130,6 @@
             }, delay);
         }
 
-        function hasDirectCategoryMatch(prompt) {
-            const lower = prompt.toLowerCase();
-            return /^(hola|buenas|hey|qué tal|que tal|saludos|holi|buenos días|buenas tardes|buenas noches)/i.test(lower) ||
-                /(quién eres|quien eres|qué eres|que eres|tu nombre|cómo te llamas|como te llamas)/i.test(lower) ||
-                /(chiste|broma|hazme reír|hazme reir|gracioso)/i.test(lower) ||
-                /(curioso|curiosidad|sabías que|sabias que|dato|espacio|universo|planeta|animal|ciencia|naturaleza|océano|oceano)/i.test(lower) ||
-                /(historia|arte|pintura|diseño|diseno|color|creatividad|idea)/i.test(lower) ||
-                /(tecnología|tecnologia|ia|inteligencia artificial|computadora|internet|web|software|windows|interfaz)/i.test(lower) ||
-                /(productividad|consejo|tip|estudiar|concentrar|trabajo|tiempo|organizar|hábito|habito)/i.test(lower) ||
-                /(motívame|motivame|frase|filosofía|filosofia|vida|éxito|exito|ánimo|animo)/i.test(lower) ||
-                /(clima|tiempo|lluvia|sol|frío|frio|calor)/i.test(lower) ||
-                /(gracias|muchas gracias|adiós|adios|nos vemos|chao|genial|excelente)/i.test(lower) ||
-                /(qué hora|que hora|fecha|qué día|que dia)/i.test(lower) ||
-                /(videojuego|juego|gamer|música|musica|canción|cancion|astronomía|astronomia|matemática|matematica|ux|ui)/i.test(lower) ||
-                (/^[\d\s\+\-\*\/\(\)\.]+$/.test(lower) && /[\+\-\*\/]/.test(lower));
-        }
-
-        async function resolveFallbackWithWikipediaOrGoogle(query, chatId) {
-            const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            const encoded = encodeURIComponent(query.trim());
-            const googleUrl = `https://www.google.com/search?q=${encoded}`;
-            const wikiSearchUrl = `https://es.wikipedia.org/w/index.php?search=${encoded}`;
-
-            try {
-                const res = await fetch(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encoded}&format=json&origin=*&srlimit=1`);
-                if (res.ok) {
-                    const data = await res.json();
-                    const hit = data?.query?.search?.[0];
-                    if (hit && hit.title) {
-                        const cleanSnippet = hit.snippet.replace(/<[^>]+>/g, '');
-                        const pageUrl = `https://es.wikipedia.org/wiki/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`;
-                        return {
-                            role: 'assistant',
-                            type: 'search',
-                            content: `Esto encontré en **Wikipedia** sobre **"${hit.title}"**:\n${cleanSnippet}...`,
-                            googleUrl,
-                            wikiUrl: pageUrl,
-                            wikiLabel: `Ver "${hit.title}" en Wikipedia`,
-                            timestamp
-                        };
-                    }
-                }
-            } catch (e) {
-                console.warn('No se pudo consultar Wikipedia:', e);
-            }
-
-            return {
-                role: 'assistant',
-                type: 'search',
-                content: 'Pregúntamelo de otra forma, no entendí bien, porque no soy una ia real.',
-                googleUrl,
-                wikiUrl: wikiSearchUrl,
-                wikiLabel: 'Buscar en Wikipedia',
-                timestamp
-            };
-        }
-
-        function isImageRequest(text) {
-            const t = text.toLowerCase();
-            return /(genera|crea|dibuja|haz|diseña|pinta|ilustra).*(imagen|dibujo|ilustración|ilustracion|paisaje|foto|retrato|arte|cuadro|wallpaper|fondo)/i.test(t) ||
-                   t.startsWith('dibuja ') || t.startsWith('genera una imagen') || t.startsWith('crea una imagen');
-        }
-
-        function isCodeRequest(text) {
-            const t = text.toLowerCase();
-            return /(código|codigo|programa|script|función|funcion|html|css|javascript|python|java|c\+\+|react|sql|algoritmo|botón|boton|formulario|navbar|calculadora|reloj|todo|to-do|snake|serpiente|contraseña|password|contador|login|cronómetro|cronometro|loader|paleta|open-meteo)/i.test(t);
-        }
-            }, delay);
-        }
-
-        function isImageRequest(text) {
-            const t = text.toLowerCase();
-            return /(genera|crea|dibuja|haz|diseña|pinta|ilustra).*(imagen|dibujo|ilustración|ilustracion|paisaje|foto|retrato|arte|cuadro|wallpaper|fondo)/i.test(t) ||
-                   t.startsWith('dibuja ') || t.startsWith('genera una imagen') || t.startsWith('crea una imagen');
-        }
-
-        function isCodeRequest(text) {
-            const t = text.toLowerCase();
-            return /(código|codigo|programa|script|función|funcion|html|css|javascript|python|java|c\+\+|react|sql|algoritmo|botón|boton|formulario|navbar)/i.test(t);
-        }
-
-        function pickNonRepeating(pool, chatId, existingMessages) {
-            if (!Array.isArray(pool) || pool.length === 0) return "";
-            if (!usedReplyIndicesByChat.has(chatId)) {
-                usedReplyIndicesByChat.set(chatId, new Set());
-            }
-            const usedSet = usedReplyIndicesByChat.get(chatId);
-            const recentTexts = new Set(
-                (existingMessages || [])
-                    .filter(m => m.role === 'assistant' && m.type === 'text')
-                    .slice(-8)
-                    .map(m => m.content)
-            );
-
-            const candidates = pool
-                .map((text, idx) => ({ text, idx }))
-                .filter(item => !usedSet.has(item.idx) && !recentTexts.has(item.text));
-
-            if (candidates.length === 0) {
-                usedSet.clear();
-                const fallbackCandidates = pool
-                    .map((text, idx) => ({ text, idx }))
-                    .filter(item => !recentTexts.has(item.text));
-                const list = fallbackCandidates.length > 0 ? fallbackCandidates : pool.map((text, idx) => ({ text, idx }));
-                const chosen = list[Math.floor(Math.random() * list.length)];
-                usedSet.add(chosen.idx);
-                return chosen.text;
-            }
-
-            const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-            usedSet.add(chosen.idx);
-            return chosen.text;
-        }
-
-        function generateAIResponse(prompt, chatId, existingMessages = []) {
-            const lower = prompt.toLowerCase();
-            const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-            if (isImageRequest(lower)) {
-                const imageDataUrl = generateProceduralArtwork(prompt);
-                savedImages.unshift({ prompt, url: imageDataUrl, date: new Date().toLocaleDateString() });
-                if (savedImages.length > 16) savedImages.pop();
-                return {
-                    role: 'assistant',
-                    type: 'image',
-                    content: `Aquí tienes la imagen que he creado basada en tu descripción: **"${prompt}"**`,
-                    imageUrl: imageDataUrl,
-                    promptText: prompt,
-                    timestamp
-                };
-            }
-
-            if (isCodeRequest(lower)) {
-                const codeObj = generateCodeSnippet(prompt);
-                return {
-                    role: 'assistant',
-                    type: 'code',
-                    content: codeObj.explanation,
-                    language: codeObj.language,
-                    code: codeObj.code,
-                    timestamp
-                };
-            }
-
-            let pool = null;
-
-            if (/^(hola|buenas|hey|qué tal|que tal|saludos|holi|buenos días|buenas tardes|buenas noches)/i.test(lower)) {
-                pool = RESPONSES_DB.saludos;
-            } else if (/(quién eres|quien eres|qué eres|que eres|tu nombre|cómo te llamas|como te llamas)/i.test(lower)) {
-                pool = RESPONSES_DB.identidad;
-            } else if (/(chiste|broma|hazme reír|hazme reir|gracioso)/i.test(lower)) {
-                pool = RESPONSES_DB.chistes.concat(EXTRA_RESPONSES_DB.chistes);
-            } else if (/(curioso|curiosidad|sabías que|sabias que|dato|espacio|universo|planeta|animal|ciencia|naturaleza|océano|oceano)/i.test(lower)) {
-                pool = RESPONSES_DB.curiosidades.concat(EXTRA_RESPONSES_DB.ciencia_naturaleza);
-            } else if (/(historia|arte|pintura|diseño|diseno|color|creatividad|idea)/i.test(lower)) {
-                pool = RESPONSES_DB.historia_arte.concat(EXTRA_RESPONSES_DB.cultura_creatividad);
-            } else if (/(tecnología|tecnologia|ia|inteligencia artificial|computadora|internet|web|software|windows|interfaz)/i.test(lower)) {
-                pool = RESPONSES_DB.tecnologia.concat(EXTRA_RESPONSES_DB.tecnologia);
-            } else if (/(productividad|consejo|tip|estudiar|concentrar|trabajo|tiempo|organizar|hábito|habito)/i.test(lower)) {
-                pool = RESPONSES_DB.productividad.concat(EXTRA_RESPONSES_DB.productividad);
-            } else if (/(motívame|motivame|frase|filosofía|filosofia|vida|éxito|exito|ánimo|animo)/i.test(lower)) {
-                pool = RESPONSES_DB.filosofia_motivacion.concat(EXTRA_RESPONSES_DB.filosofia_motivacion);
-            } else if (/(clima|tiempo|lluvia|sol|frío|frio|calor)/i.test(lower)) {
-                pool = RESPONSES_DB.clima_tiempo;
-            } else if (/(videojuego|juego|gamer)/i.test(lower)) {
-                pool = EXTENDED_TOPICS_DB.videojuegos;
-            } else if (/(música|musica|canción|cancion)/i.test(lower)) {
-                pool = EXTENDED_TOPICS_DB.musica;
-            } else if (/(astronomía|astronomia)/i.test(lower)) {
-                pool = EXTENDED_TOPICS_DB.astronomia;
-            } else if (/(matemática|matematica)/i.test(lower)) {
-                pool = EXTENDED_TOPICS_DB.matematicas;
-            } else if (/(ux|ui)/i.test(lower)) {
-                pool = EXTENDED_TOPICS_DB.diseno_ui_ux;
-            } else if (/(gracias|muchas gracias|adiós|adios|nos vemos|chao|genial|excelente)/i.test(lower)) {
-                pool = RESPONSES_DB.gratitud_despedida;
-            } else if (/(qué hora|que hora|fecha|qué día|que dia)/i.test(lower)) {
-                const now = new Date();
-                return {
-                    role: 'assistant',
-                    type: 'text',
-                    content: `Ahora mismo son las **${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}** del **${now.toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}**.`,
-                    timestamp
-                };
-            } else if (/^[\d\s\+\-\*\/\(\)\.]+$/.test(lower) && /[\+\-\*\/]/.test(lower)) {
-                try {
-                    const res = Function('"use strict";return (' + lower + ')')();
-                    return {
-                        role: 'assistant',
-                        type: 'text',
-                        content: `El resultado de \`${lower}\` es **${res}**.`,
-                        timestamp
-                    };
-                } catch {
-                    pool = ALL_RESPONSES;
-                }
-            } else {
-                pool = ALL_RESPONSES;
-            }
-
-            const replyText = pickNonRepeating(pool, chatId, existingMessages);
-
-            return {
-                role: 'assistant',
-                type: 'text',
-                content: replyText,
-                timestamp
-            };
-        }
-
-        // =========================================================================
-        // 6. GENERADOR DE ARTE PROCEDURAL EN HTML5 CANVAS (IMÁGENES)
-        // =========================================================================
-        function generateProceduralArtwork(prompt) {
-            const canvas = document.createElement('canvas');
-            canvas.width = 640;
-            canvas.height = 400;
-            const ctx = canvas.getContext('2d');
-            const p = prompt.toLowerCase();
-
-            if (p.includes('cyberpunk') || p.includes('ciudad') || p.includes('neón') || p.includes('neon') || p.includes('futur')) {
-                const sky = ctx.createLinearGradient(0, 0, 0, 400);
-                sky.addColorStop(0, '#090218');
-                sky.addColorStop(0.5, '#1e0b3b');
-                sky.addColorStop(1, '#3b0764');
-                ctx.fillStyle = sky;
-                ctx.fillRect(0, 0, 640, 400);
-
-                ctx.beginPath();
-                ctx.arc(480, 100, 52, 0, Math.PI * 2);
-                const moonGrad = ctx.createLinearGradient(480, 48, 480, 152);
-                moonGrad.addColorStop(0, '#f43f5e');
-                moonGrad.addColorStop(1, '#f59e0b');
-                ctx.fillStyle = moonGrad;
-                ctx.fill();
-
-                for (let i = 0; i < 18; i++) {
-                    const w = 35 + Math.random() * 45;
-                    const h = 110 + Math.random() * 210;
-                    const x = i * 38 - 10;
-                    const y = 400 - h;
-                    ctx.fillStyle = i % 2 === 0 ? '#0f172a' : '#111827';
-                    ctx.fillRect(x, y, w, h);
-
-                    ctx.strokeStyle = i % 3 === 0 ? '#ec4899' : '#38bdf8';
-                    ctx.lineWidth = 1.5;
-                    ctx.strokeRect(x, y, w, h);
-
-                    for (let wy = y + 12; wy < 380; wy += 16) {
-                        for (let wx = x + 6; wx < x + w - 8; wx += 10) {
-                            if (Math.random() > 0.35) {
-                                ctx.fillStyle = Math.random() > 0.5 ? '#38bdf8' : '#f472b6';
-                                ctx.fillRect(wx, wy, 5, 8);
-                            }
-                        }
-                    }
-                }
-                ctx.strokeStyle = 'rgba(186, 230, 253, 0.25)';
-                ctx.lineWidth = 1;
-                for (let r = 0; r < 90; r++) {
-                    const rx = Math.random() * 640;
-                    const ry = Math.random() * 400;
-                    ctx.beginPath();
-                    ctx.moveTo(rx, ry);
-                    ctx.lineTo(rx - 4, ry + 14);
-                    ctx.stroke();
-                }
-
-            } else if (p.includes('espacio') || p.includes('galaxia') || p.includes('astronauta') || p.includes('planeta') || p.includes('estrella')) {
-                const space = ctx.createRadialGradient(320, 200, 20, 320, 200, 420);
-                space.addColorStop(0, '#1e1b4b');
-                space.addColorStop(0.5, '#0f172a');
-                space.addColorStop(1, '#020617');
-                ctx.fillStyle = space;
-                ctx.fillRect(0, 0, 640, 400);
-
-                const neb = ctx.createRadialGradient(240, 180, 10, 240, 180, 190);
-                neb.addColorStop(0, 'rgba(168, 85, 247, 0.45)');
-                neb.addColorStop(0.6, 'rgba(56, 189, 248, 0.2)');
-                neb.addColorStop(1, 'transparent');
-                ctx.fillStyle = neb;
-                ctx.fillRect(0, 0, 640, 400);
-
-                for (let s = 0; s < 180; s++) {
-                    ctx.fillStyle = `rgba(255, 255, 255, ${0.3 + Math.random() * 0.7})`;
-                    ctx.beginPath();
-                    ctx.arc(Math.random() * 640, Math.random() * 400, Math.random() * 1.8, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                const planetGrad = ctx.createLinearGradient(250, 120, 390, 280);
-                planetGrad.addColorStop(0, '#38bdf8');
-                planetGrad.addColorStop(0.5, '#6366f1');
-                planetGrad.addColorStop(1, '#1e1b4b');
-                ctx.beginPath();
-                ctx.arc(320, 200, 75, 0, Math.PI * 2);
-                ctx.fillStyle = planetGrad;
-                ctx.fill();
-
-                ctx.save();
-                ctx.translate(320, 200);
-                ctx.rotate(-0.35);
-                ctx.strokeStyle = 'rgba(244, 114, 182, 0.75)';
-                ctx.lineWidth = 8;
-                ctx.beginPath();
-                ctx.ellipse(0, 0, 145, 28, 0, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
-
-            } else if (p.includes('gato') || p.includes('perro') || p.includes('animal') || p.includes('robot')) {
-                const bg = ctx.createLinearGradient(0, 0, 640, 400);
-                bg.addColorStop(0, '#1e293b');
-                bg.addColorStop(1, '#0f172a');
-                ctx.fillStyle = bg;
-                ctx.fillRect(0, 0, 640, 400);
-
-                ctx.beginPath();
-                ctx.arc(320, 210, 130, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(56, 189, 248, 0.15)';
-                ctx.fill();
-
-                ctx.fillStyle = '#334155';
-                ctx.beginPath();
-                ctx.moveTo(235, 170); ctx.lineTo(255, 95); ctx.lineTo(300, 145); ctx.fill();
-                ctx.beginPath();
-                ctx.moveTo(405, 170); ctx.lineTo(385, 95); ctx.lineTo(340, 145); ctx.fill();
-
-                ctx.beginPath();
-                ctx.arc(320, 215, 90, 0, Math.PI * 2);
-                ctx.fillStyle = '#475569';
-                ctx.fill();
-
-                ctx.fillStyle = '#38bdf8';
-                ctx.beginPath(); ctx.arc(288, 205, 14, 0, Math.PI * 2); ctx.fill();
-                ctx.beginPath(); ctx.arc(352, 205, 14, 0, Math.PI * 2); ctx.fill();
-
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath(); ctx.arc(292, 201, 5, 0, Math.PI * 2); ctx.fill();
-                ctx.beginPath(); ctx.arc(356, 201, 5, 0, Math.PI * 2); ctx.fill();
-
-                ctx.fillStyle = '#f472b6';
-                ctx.beginPath();
-                ctx.moveTo(313, 230); ctx.lineTo(327, 230); ctx.lineTo(320, 239); ctx.fill();
-
-            } else if (p.includes('bosque') || p.includes('árbol') || p.includes('arbol') || p.includes('naturaleza')) {
-                const sky = ctx.createLinearGradient(0, 0, 0, 400);
-                sky.addColorStop(0, '#064e3b');
-                sky.addColorStop(0.55, '#065f46');
-                sky.addColorStop(1, '#022c22');
-                ctx.fillStyle = sky;
-                ctx.fillRect(0, 0, 640, 400);
-                for (let i = 0; i < 16; i++) {
-                    const x = i * 44;
-                    const h = 140 + (i % 4) * 35;
-                    ctx.fillStyle = i % 2 === 0 ? '#047857' : '#059669';
-                    ctx.beginPath();
-                    ctx.moveTo(x, 400 - h);
-                    ctx.lineTo(x - 36, 400);
-                    ctx.lineTo(x + 36, 400);
-                    ctx.fill();
-                }
-
-            } else if (p.includes('océano') || p.includes('oceano') || p.includes('playa') || p.includes('mar')) {
-                const sky = ctx.createLinearGradient(0, 0, 0, 220);
-                sky.addColorStop(0, '#0284c7');
-                sky.addColorStop(1, '#bae6fd');
-                ctx.fillStyle = sky;
-                ctx.fillRect(0, 0, 640, 220);
-                ctx.fillStyle = '#fef08a';
-                ctx.beginPath(); ctx.arc(510, 80, 38, 0, Math.PI * 2); ctx.fill();
-                const sea = ctx.createLinearGradient(0, 220, 0, 400);
-                sea.addColorStop(0, '#0369a1');
-                sea.addColorStop(1, '#0c4a6e');
-                ctx.fillStyle = sea;
-                ctx.fillRect(0, 220, 640, 180);
-                ctx.strokeStyle = 'rgba(255,255,255,0.4)';
-                ctx.lineWidth = 3;
-                for (let w = 0; w < 6; w++) {
-                    ctx.beginPath();
-                    ctx.moveTo(0, 250 + w * 26);
-                    ctx.bezierCurveTo(180, 240 + w * 26, 420, 265 + w * 26, 640, 250 + w * 26);
-                    ctx.stroke();
-                }
-
-            } else if (p.includes('desierto') || p.includes('pirámide') || p.includes('piramide')) {
-                const sky = ctx.createLinearGradient(0, 0, 0, 260);
-                sky.addColorStop(0, '#f59e0b');
-                sky.addColorStop(1, '#fef3c7');
-                ctx.fillStyle = sky;
-                ctx.fillRect(0, 0, 640, 260);
-                ctx.fillStyle = '#b45309';
-                ctx.beginPath(); ctx.moveTo(110, 270); ctx.lineTo(250, 110); ctx.lineTo(390, 270); ctx.fill();
-                ctx.fillStyle = '#92400e';
-                ctx.beginPath(); ctx.moveTo(310, 280); ctx.lineTo(420, 155); ctx.lineTo(530, 280); ctx.fill();
-                ctx.fillStyle = '#d97706';
-                ctx.fillRect(0, 260, 640, 140);
-
-            } else if (p.includes('castillo') || p.includes('fantasía') || p.includes('fantasia')) {
-                const sky = ctx.createLinearGradient(0, 0, 0, 400);
-                sky.addColorStop(0, '#1e1b4b');
-                sky.addColorStop(1, '#581c87');
-                ctx.fillStyle = sky;
-                ctx.fillRect(0, 0, 640, 400);
-                ctx.fillStyle = '#0f172a';
-                ctx.fillRect(220, 180, 200, 180);
-                ctx.fillRect(190, 130, 50, 230);
-                ctx.fillRect(400, 130, 50, 230);
-                ctx.fillRect(295, 100, 50, 260);
-                ctx.fillStyle = '#38bdf8';
-                ctx.fillRect(312, 130, 16, 26);
-
-            } else if (p.includes('abstracto') || p.includes('geométrico') || p.includes('geometrico')) {
-                ctx.fillStyle = '#0f172a';
-                ctx.fillRect(0, 0, 640, 400);
-                const colors = ['#38bdf8', '#818cf8', '#f472b6', '#34d399', '#fbbf24'];
-                for (let i = 0; i < 18; i++) {
-                    ctx.fillStyle = colors[i % colors.length];
-                    ctx.globalAlpha = 0.65;
-                    ctx.beginPath();
-                    ctx.arc(Math.random() * 640, Math.random() * 400, 20 + Math.random() * 65, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                ctx.globalAlpha = 1;
-
-            } else {
-                const sky = ctx.createLinearGradient(0, 0, 0, 260);
-                sky.addColorStop(0, '#1e1b4b');
-                sky.addColorStop(0.45, '#9d174d');
-                sky.addColorStop(0.8, '#f97316');
-                sky.addColorStop(1, '#fde047');
-                ctx.fillStyle = sky;
-                ctx.fillRect(0, 0, 640, 260);
-
-                ctx.beginPath();
-                ctx.arc(320, 215, 48, 0, Math.PI * 2);
-                ctx.fillStyle = '#fef08a';
-                ctx.fill();
-
-                ctx.fillStyle = '#4c1d95';
-                ctx.beginPath();
-                ctx.moveTo(0, 260); ctx.lineTo(140, 130); ctx.lineTo(290, 230);
-                ctx.lineTo(440, 115); ctx.lineTo(640, 250); ctx.lineTo(640, 260);
-                ctx.fill();
-
-                ctx.fillStyle = '#1e1b4b';
-                ctx.beginPath();
-                ctx.moveTo(0, 260); ctx.lineTo(90, 175); ctx.lineTo(220, 260);
-                ctx.moveTo(360, 260); ctx.lineTo(520, 155); ctx.lineTo(640, 260);
-                ctx.fill();
-
-                const lake = ctx.createLinearGradient(0, 260, 0, 400);
-                lake.addColorStop(0, '#fb923c');
-                lake.addColorStop(0.4, '#4c1d95');
-                lake.addColorStop(1, '#090d16');
-                ctx.fillStyle = lake;
-                ctx.fillRect(0, 260, 640, 140);
-
-                ctx.fillStyle = 'rgba(254, 240, 138, 0.35)';
-                for (let y = 270; y < 390; y += 12) {
-                    const w = 90 - (y - 260) * 0.45;
-                    ctx.fillRect(320 - w / 2 + Math.sin(y) * 8, y, w, 3);
-                }
-            }
-
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
-            ctx.font = '600 12px Inter, sans-serif';
-            ctx.fillText('Copilot Image Creator', 16, 384);
-
-            return canvas.toDataURL('image/png');
-        }
-
-        // =========================================================================
-        // 7. GENERADOR DE CÓDIGO INTELIGENTE
-        // =========================================================================
-        function generateCodeSnippet(prompt) {
-            const p = prompt.toLowerCase();
-
-            if (p.includes('calculadora')) {
-                return {
-                    language: 'html',
-                    explanation: 'Aquí tienes una **calculadora funcional** en HTML, CSS y JS:',
-                    code: `<!DOCTYPE html><html lang="es"><head><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;font-family:sans-serif}.calc{background:#1e293b;padding:16px;border-radius:16px;width:230px}input{width:100%;padding:10px;font-size:20px;margin-bottom:10px;border-radius:8px;border:none;text-align:right;box-sizing:border-box}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}button{padding:12px;border:none;border-radius:8px;background:#334155;color:#fff;cursor:pointer}button.op{background:#4f46e5}</style></head><body><div class="calc"><input id="d" readonly><div class="grid"><button onclick="a('7')">7</button><button onclick="a('8')">8</button><button onclick="a('9')">9</button><button class="op" onclick="a('/')">/</button><button onclick="a('4')">4</button><button onclick="a('5')">5</button><button onclick="a('6')">6</button><button class="op" onclick="a('*')">*</button><button onclick="a('1')">1</button><button onclick="a('2')">2</button><button onclick="a('3')">3</button><button class="op" onclick="a('-')">-</button><button onclick="d.value=''">C</button><button onclick="a('0')">0</button><button class="op" onclick="c()">=</button><button class="op" onclick="a('+')">+</button></div></div><script>const d=document.getElementById('d');const a=v=>d.value+=v;const c=()=>{try{d.value=Function('return '+d.value)()}catch{d.value='Error'}};<\/script></body></html>`
-                };
-            }
-
-            if (p.includes('reloj')) {
-                return {
-                    language: 'html',
-                    explanation: 'Aquí tienes un **reloj digital en tiempo real**:',
-                    code: `<!DOCTYPE html><html lang="es"><head><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#090d16;color:#38bdf8;font-family:monospace;font-size:48px}</style></head><body><div id="t"></div><script>const u=()=>document.getElementById('t').textContent=new Date().toLocaleTimeString();u();setInterval(u,1000);<\/script></body></html>`
-                };
-            }
-
-            if (p.includes('cronómetro') || p.includes('cronometro')) {
-                return {
-                    language: 'html',
-                    explanation: 'Aquí tienes un **cronómetro interactivo**:',
-                    code: `<!DOCTYPE html><html lang="es"><head><style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f172a;color:#fff;font-family:sans-serif}#time{font-size:44px;margin-bottom:14px}button{padding:8px 16px;margin:4px;border:none;border-radius:8px;background:#4f46e5;color:#fff;cursor:pointer}</style></head><body><div id="time">0.0s</div><div><button onclick="s()">Iniciar</button><button onclick="p()">Pausar</button><button onclick="r()">Reset</button></div><script>let t=0,i=null;const d=document.getElementById('time');function s(){if(!i)i=setInterval(()=>{t+=0.1;d.textContent=t.toFixed(1)+'s'},100)}function p(){clearInterval(i);i=null}function r(){p();t=0;d.textContent='0.0s'}<\/script></body></html>`
-                };
-            }
-
-            if (p.includes('to-do') || p.includes('todo') || p.includes('tarea')) {
-                return {
-                    language: 'html',
-                    explanation: 'Aquí tienes una **lista de tareas (To-Do List)** funcional:',
-                    code: `<!DOCTYPE html><html lang="es"><head><style>body{margin:0;padding:24px;background:#0f172a;color:#fff;font-family:sans-serif}input,button{padding:8px 12px;border-radius:8px;border:none}button{background:#4f46e5;color:#fff;cursor:pointer}li{margin:8px 0;cursor:pointer}</style></head><body><h3>Mis Tareas</h3><input id="inp" placeholder="Nueva tarea"><button onclick="add()">Agregar</button><ul id="l"></ul><script>function add(){const v=inp.value.trim();if(!v)return;const li=document.createElement('li');li.textContent=v;li.onclick=()=>li.remove();l.appendChild(li);inp.value='';}<\/script></body></html>`
-                };
-            }
-
-            if (p.includes('contraseña') || p.includes('password')) {
-                return {
-                    language: 'html',
-                    explanation: 'Aquí tienes un **generador de contraseñas seguras**:',
-                    code: `<!DOCTYPE html><html lang="es"><head><style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f172a;color:#fff;font-family:monospace}button{margin-top:12px;padding:10px 18px;border:none;border-radius:8px;background:#10b981;color:#fff;cursor:pointer}</style></head><body><h2 id="pw">Pulsa generar</h2><button onclick="g()">Generar contraseña</button><script>function g(){const c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%';let s='';for(let i=0;i<14;i++)s+=c[Math.floor(Math.random()*c.length)];pw.textContent=s}<\/script></body></html>`
-                };
-            }
-
-            if (p.includes('neón') || p.includes('neon') || p.includes('botón') || p.includes('boton')) {
-                return {
-                    language: 'html',
-                    explanation: 'Aquí tienes un **botón neón animado** en HTML y CSS:',
-                    code: `<!DOCTYPE html><html lang="es"><head><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#050816}.btn{padding:14px 32px;font-size:18px;color:#38bdf8;background:transparent;border:2px solid #38bdf8;border-radius:12px;cursor:pointer;box-shadow:0 0 18px rgba(56,189,248,.5);transition:.25s}.btn:hover{background:#38bdf8;color:#050816;box-shadow:0 0 36px #38bdf8}</style></head><body><button class="btn">Botón Neón</button></body></html>`
-                };
-            }
-
-            if (p.includes('login') || p.includes('formulario')) {
-                return {
-                    language: 'html',
-                    explanation: 'Aquí tienes un **formulario de login moderno**:',
-                    code: `<!DOCTYPE html><html lang="es"><head><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;font-family:sans-serif}form{background:#1e293b;padding:24px;border-radius:16px;width:260px;color:#fff}input,button{width:100%;padding:10px;margin-top:10px;border-radius:8px;border:none;box-sizing:border-box}button{background:#4f46e5;color:#fff;cursor:pointer}</style></head><body><form onsubmit="event.preventDefault();alert('Sesión iniciada')"><h3>Iniciar sesión</h3><input type="email" placeholder="Correo" required><input type="password" placeholder="Contraseña" required><button>Entrar</button></form></body></html>`
-                };
-            }
-
-            if (p.includes('loader') || p.includes('carga')) {
-                return {
-                    language: 'html',
-                    explanation: 'Aquí tienes una **animación de carga (loader)** en CSS puro:',
-                    code: `<!DOCTYPE html><html lang="es"><head><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a}.sp{width:48px;height:48px;border:5px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}</style></head><body><div class="sp"></div></body></html>`
-                };
-            }
-
-            if (p.includes('python')) {
-                return {
-                    language: 'python',
-                    explanation: 'Aquí tienes un script limpio y comentado en **Python** listo para ejecutar:',
-                    code: `# Script generado por Microsoft Copilot
-def analizar_datos(numeros):
-    """Calcula estadísticas básicas de una lista de números."""
-    if not numeros:
-        return None
-
-    total = sum(numeros)
-    promedio = total / len(numeros)
-    maximo = max(numeros)
-
-    return {
-        "total": total,
-        "promedio": round(promedio, 2),
-        "maximo": maximo
-    }
-
-datos = [12, 45, 78, 23, 56, 89]
-resultado = analizar_datos(datos)
-print(f"Resultados del análisis: {resultado}")`
-                };
-            }
-
-            if (p.includes('javascript') || p.includes('js') || p.includes('función') || p.includes('funcion')) {
-                return {
-                    language: 'javascript',
-                    explanation: 'Aquí tienes el código en **JavaScript moderno (ES6+)** con manejo asíncrono:',
-                    code: `// Función generada por Microsoft Copilot
-async function obtenerDatosUsuario(usuarioId) {
-    try {
-        console.log(\`Cargando perfil #\${usuarioId}...\`);
-
-        const respuesta = await new Promise(resolve =>
-            setTimeout(() => resolve({
-                id: usuarioId,
-                nombre: "Alex Rivera",
-                rol: "Desarrollador Full-Stack",
-                activo: true
-            }), 500)
-        );
-
-        return respuesta;
-    } catch (error) {
-        console.error("Error al obtener datos:", error);
-    }
-}
-
-obtenerDatosUsuario(101).then(user => console.log(user));`
-                };
-            }
-
-            return {
-                language: 'html',
-                explanation: 'Aquí tienes el código completo en **HTML y CSS** listo para usar. Puedes copiarlo o abrir su **Vista previa** directa:',
-                code: `<!DOCTYPE html>
-<html lang="es">
-<head>
-<style>
-  body {
-    margin: 0;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #0f172a, #1e1b4b);
-    font-family: system-ui, sans-serif;
-    color: white;
-  }
-  .card {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 20px;
-    padding: 28px;
-    width: 300px;
-    text-align: center;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-  }
-  .btn {
-    margin-top: 16px;
-    padding: 10px 22px;
-    border: none;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #38bdf8, #818cf8);
-    color: white;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s;
-  }
-  .btn:hover { transform: scale(1.05); }
-</style>
-</head>
-<body>
-  <div class="card">
-    <h2>Componente Copilot</h2>
-    <p style="color:#cbd5e1; font-size:14px;">Diseño moderno con efecto cristal y degradados suaves.</p>
-    <button class="btn" onclick="this.innerText='¡Activado! ✨'">Explorar</button>
-  </div>
-</body>
-</html>`
-            };
-        }
-
-        // =========================================================================
-        // 8. RENDERIZADO DE MENSAJES EN EL DOM
-        // =========================================================================
         function appendMessageToDOM(msg, animate = true) {
             const wrapper = document.getElementById('messagesWrapper');
             const div = document.createElement('div');
@@ -2002,59 +1137,163 @@ obtenerDatosUsuario(101).then(user => console.log(user));`
 
             if (msg.role === 'user') {
                 div.innerHTML = `
-                    <div class="user-bubble max-w-[82%] sm:max-w-[72%] rounded-2xl rounded-tr-sm px-4 py-3 bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-lg border border-white/15 text-sm leading-relaxed">
+                    <div class="max-w-[82%] sm:max-w-[72%] rounded-2xl rounded-tr-sm px-4 py-3 bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-lg border border-white/15 text-sm leading-relaxed">
                         <div class="whitespace-pre-wrap break-words">${escapeHTML(msg.content)}</div>
-                        <div class="user-bubble-time text-[10px] text-blue-100/80 text-right mt-1">${msg.timestamp || ''}</div>
+                        <div class="text-[10px] text-blue-100/80 text-right mt-1">${escapeHTML(msg.timestamp || '')}</div>
                     </div>
                 `;
             } else {
-                let extraContent = '';
-
+                let extra = '';
                 if (msg.type === 'image' && msg.imageUrl) {
-                    extraContent = `
+                    extra = `
                         <div class="mt-3 rounded-2xl overflow-hidden border border-slate-300/30 bg-slate-950 shadow-xl">
-                            <img src="${msg.imageUrl}" alt="Imagen generada por Copilot" class="w-full max-w-md h-auto block">
+                            <img src="${escapeAttr(msg.imageUrl)}" alt="Imagen generada por Copilot" class="w-full max-w-md h-auto block">
                             <div class="p-2.5 bg-slate-900/90 flex items-center justify-between gap-2">
-                                <span class="text-[11px] text-slate-200 truncate">Generado con Copilot Canvas</span>
-                                <a href="${msg.imageUrl}" download="copilot-art-${Date.now()}.png" class="px-3 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-medium transition-colors flex items-center gap-1.5 shrink-0">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
-                                    </svg>
-                                    <span>Descargar PNG</span>
-                                </a>
+                                <span class="text-[11px] text-slate-200">Copilot Canvas</span>
+                                <a href="${escapeAttr(msg.imageUrl)}" download="copilot-art-${Date.now()}.png" class="px-3 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-medium">Descargar PNG</a>
                             </div>
                         </div>
                     `;
                 } else if (msg.type === 'code' && msg.code) {
                     const codeId = 'code_' + Math.random().toString(36).substring(2, 9);
                     const previewBtn = msg.language === 'html'
-                        ? `<button onclick="previewHTMLCode('${codeId}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-medium transition-colors cursor-pointer">Vista previa</button>`
+                        ? `<button type="button" data-preview-id="${codeId}" class="preview-code-btn px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-medium cursor-pointer">Vista previa</button>`
                         : '';
-
-                    extraContent = `
+                    extra = `
                         <div class="mt-3 rounded-2xl overflow-hidden border border-slate-700 bg-[#0d1017] shadow-xl">
                             <div class="px-3.5 py-2 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between">
                                 <span class="text-xs font-mono uppercase text-sky-400 font-semibold">${escapeHTML(msg.language)}</span>
                                 <div class="flex items-center gap-2">
                                     ${previewBtn}
-                                    <button onclick="copyCodeBlock('${codeId}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 text-[11px] font-medium transition-colors flex items-center gap-1 cursor-pointer">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184"/>
-                                        </svg>
-                                        <span>Copiar</span>
-                                    </button>
+                                    <button type="button" data-copy-id="${codeId}" class="copy-code-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 text-[11px] font-medium cursor-pointer">Copiar</button>
                                 </div>
                             </div>
                             <pre class="p-3.5 overflow-x-auto text-xs font-mono text-slate-100 leading-relaxed"><code id="${codeId}">${escapeHTML(msg.code)}</code></pre>
                         </div>
                     `;
                 } else if (msg.type === 'search') {
-                    extraContent = `
+                    extra = `
                         <div class="mt-3 flex flex-wrap gap-2">
-                            <a href="${escapeAttr(msg.googleUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors">Buscar en Google</a>
-                            <a href="${escapeAttr(msg.wikiUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-medium transition-colors">${escapeHTML(msg.wikiLabel || 'Buscar en Wikipedia')}</a>
+                            <a href="${escapeAttr(msg.googleUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium">Buscar en Google</a>
+                            <a href="${escapeAttr(msg.wikiUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-medium">${escapeHTML(msg.wikiLabel || 'Buscar en Wikipedia')}</a>
                         </div>
                     `;
+                }
+
+                div.innerHTML = `
+                    <div class="flex items-start gap-3 max-w-[90%] sm:max-w-[82%]">
+                        <div class="w-8 h-8 rounded-xl glass-panel flex items-center justify-center shrink-0 mt-0.5">✨</div>
+                        <div class="assistant-bubble glass-panel rounded-2xl rounded-tl-sm px-4 py-3 text-sm leading-relaxed flex-1 min-w-0">
+                            <div class="break-words">${formatMarkdownSimple(msg.content)}</div>
+                            ${extra}
+                            <div class="assistant-meta flex items-center justify-between text-[10px] text-slate-400 mt-2.5 pt-1.5 border-t border-white/5">
+                                <span>Copilot · ${escapeHTML(msg.timestamp || '')}</span>
+                                <button type="button" data-copy-text="${escapeAttr(msg.content)}" class="copy-reply-btn hover:underline cursor-pointer">Copiar respuesta</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                const copyCodeBtn = div.querySelector('.copy-code-btn');
+                if (copyCodeBtn) {
+                    copyCodeBtn.addEventListener('click', () => {
+                        const target = document.getElementById(copyCodeBtn.getAttribute('data-copy-id'));
+                        if (target) {
+                            copyToClipboardFallback(target.textContent);
+                            showToast('Código copiado');
+                        }
+                    });
+                }
+
+                const previewBtn = div.querySelector('.preview-code-btn');
+                if (previewBtn) {
+                    previewBtn.addEventListener('click', () => {
+                        const target = document.getElementById(previewBtn.getAttribute('data-preview-id'));
+                        if (target) previewHTMLCode(target.textContent);
+                    });
+                }
+
+                const copyReplyBtn = div.querySelector('.copy-reply-btn');
+                if (copyReplyBtn) {
+                    copyReplyBtn.addEventListener('click', () => {
+                        copyToClipboardFallback(copyReplyBtn.getAttribute('data-copy-text') || '');
+                        showToast('Respuesta copiada');
+                    });
+                }
+            }
+
+            wrapper.appendChild(div);
+            scrollToBottom();
+        }
+
+        function showTypingIndicator() {
+            const wrapper = document.getElementById('messagesWrapper');
+            const id = 'typing_' + Date.now();
+            const div = document.createElement('div');
+            div.id = id;
+            div.className = 'flex items-center gap-3 msg-anim';
+            div.innerHTML = `
+                <div class="w-8 h-8 rounded-xl glass-panel flex items-center justify-center shrink-0">✨</div>
+                <div class="glass-panel rounded-2xl px-4 py-3 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-sky-400 animate-bounce"></span>
+                    <span class="w-2 h-2 rounded-full bg-indigo-400 animate-bounce" style="animation-delay:0.15s"></span>
+                    <span class="w-2 h-2 rounded-full bg-purple-400 animate-bounce" style="animation-delay:0.3s"></span>
+                </div>
+            `;
+            wrapper.appendChild(div);
+            scrollToBottom();
+            return id;
+        }
+
+        function removeTypingIndicator(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function scrollToBottom() {
+            const container = document.getElementById('chatContainer');
+            if (container) container.scrollTop = container.scrollHeight;
+        }
+
+        function openModal(type) {
+            const modal = document.getElementById('customModal');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+
+            if (type === 'discover') {
+                title.textContent = 'Descubre lo que puedo hacer';
+                body.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" data-modal-prompt="Genera una imagen de un bosque con lago reflejando el cielo" class="modal-option-card p-3.5 rounded-2xl text-left cursor-pointer">
+                            <div class="font-semibold mb-1">🎨 Arte en Canvas</div>
+                            <div class="modal-option-desc text-xs">Bosque, océano, desierto, castillo o abstracto.</div>
+                        </button>
+                        <button type="button" data-modal-prompt="Haz un código en HTML de una calculadora moderna" class="modal-option-card p-3.5 rounded-2xl text-left cursor-pointer">
+                            <div class="font-semibold mb-1">💻 Código con Vista Previa</div>
+                            <div class="modal-option-desc text-xs">Calculadora, reloj, cronómetro, to-do, login y más.</div>
+                        </button>
+                    </div>
+                `;
+                body.querySelectorAll('[data-modal-prompt]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const p = btn.getAttribute('data-modal-prompt');
+                        closeModal();
+                        sendQuickPrompt(p);
+                    });
+                });
+            } else {
+                title.textContent = 'Biblioteca de Imágenes';
+                if (savedImages.length === 0) {
+                    body.innerHTML = '<p class="text-slate-400">Aún no has generado imágenes. Pide una en el chat.</p>';
+                } else {
+                    body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${
+                        savedImages.map(img => `
+                            <div class="rounded-2xl overflow-hidden border border-white/10 bg-slate-900">
+                                <img src="${escapeAttr(img.url)}" alt="${escapeAttr(img.prompt)}" class="w-full h-36 object-cover">
+                                <div class="p-2.5 text-xs text-slate-200 truncate">${escapeHTML(img.prompt)}</div>
+                            </div>
+                        `).join('')
+                    }</div>`;
                 }
             }
 
@@ -2062,11 +1301,7 @@ obtenerDatosUsuario(101).then(user => console.log(user));`
             modal.classList.add('flex');
         }
 
-        function previewHTMLCode(codeId) {
-            const codeEl = document.getElementById(codeId);
-            if (!codeEl) return;
-            const rawCode = codeEl.textContent;
-
+        function previewHTMLCode(rawCode) {
             const modal = document.getElementById('customModal');
             document.getElementById('modalTitle').textContent = 'Vista previa en vivo (HTML/CSS)';
             document.getElementById('modalBody').innerHTML = `
@@ -2082,19 +1317,6 @@ obtenerDatosUsuario(101).then(user => console.log(user));`
             modal.classList.remove('flex');
         }
 
-        function copyCodeBlock(codeId) {
-            const el = document.getElementById(codeId);
-            if (!el) return;
-            copyToClipboardFallback(el.textContent);
-            showToast('Código copiado al portapapeles');
-        }
-
-        function copyTextRaw(btn) {
-            const txt = btn.getAttribute('data-text');
-            copyToClipboardFallback(txt);
-            showToast('Respuesta copiada');
-        }
-
         function copyToClipboardFallback(text) {
             const textarea = document.createElement('textarea');
             textarea.value = text;
@@ -2104,8 +1326,8 @@ obtenerDatosUsuario(101).then(user => console.log(user));`
             textarea.select();
             try {
                 document.execCommand('copy');
-            } catch (err) {
-                console.error('Error al copiar:', err);
+            } catch (e) {
+                console.warn('No se pudo copiar:', e);
             }
             document.body.removeChild(textarea);
         }
@@ -2114,9 +1336,8 @@ obtenerDatosUsuario(101).then(user => console.log(user));`
             const toast = document.getElementById('toast');
             toast.textContent = message;
             toast.classList.remove('hidden');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 2200);
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
         }
 
         function escapeHTML(str) {
@@ -2137,6 +1358,90 @@ obtenerDatosUsuario(101).then(user => console.log(user));`
             safe = safe.replace(/`(.*?)`/g, '<code class="inline-code px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs text-sky-300">$1</code>');
             return safe.replace(/\n/g, '<br>');
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFromStorage();
+            applyTheme(safeStorageGet(THEME_KEY) || 'dark');
+
+            if (!activeChatId || conversations.length === 0) {
+                createNewConversation(false);
+            } else {
+                renderSidebarList();
+                loadConversation(activeChatId);
+            }
+
+            document.getElementById('mobileOverlay').addEventListener('click', toggleSidebar);
+            document.getElementById('collapseSidebarBtn').addEventListener('click', toggleSidebar);
+            document.getElementById('openSidebarBtn').addEventListener('click', toggleSidebar);
+            document.getElementById('newChatSidebarBtn').addEventListener('click', () => createNewConversation(true));
+            document.getElementById('newChatHeaderBtn').addEventListener('click', () => createNewConversation(true));
+            document.getElementById('discoverBtn').addEventListener('click', () => openModal('discover'));
+            document.getElementById('libraryBtn').addEventListener('click', () => openModal('library'));
+            document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+            document.getElementById('clearHistoryBtn').addEventListener('click', clearAllHistory);
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            document.getElementById('stopVoiceBtn').addEventListener('click', stopVoiceSimulation);
+
+            const attachBtn = document.getElementById('attachBtn');
+            const attachMenu = document.getElementById('attachMenu');
+            attachBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                attachMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.attach-prefix-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const input = document.getElementById('promptInput');
+                    input.value = btn.getAttribute('data-prefix') || '';
+                    input.focus();
+                    handleInputChange(input);
+                    attachMenu.classList.add('hidden');
+                });
+            });
+
+            document.querySelectorAll('.attach-quick-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    attachMenu.classList.add('hidden');
+                    sendQuickPrompt(btn.getAttribute('data-quick') || '');
+                });
+            });
+
+            document.querySelectorAll('.suggestion-card[data-prompt]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    sendQuickPrompt(btn.getAttribute('data-prompt') || '');
+                });
+            });
+
+            const promptInput = document.getElementById('promptInput');
+            promptInput.addEventListener('input', () => handleInputChange(promptInput));
+            promptInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    if (promptInput.value.trim().length > 0) {
+                        sendMessage();
+                    }
+                }
+            });
+
+            document.getElementById('promptForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (promptInput.value.trim().length > 0) {
+                    sendMessage();
+                } else {
+                    toggleVoiceSimulation();
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!attachMenu.contains(e.target) && e.target !== attachBtn) {
+                    attachMenu.classList.add('hidden');
+                }
+                const modal = document.getElementById('customModal');
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
     </script>
 </body>
 </html>
